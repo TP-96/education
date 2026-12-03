@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting Tool 3D — Tutorial</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/600.css">
+<style>
+:root{--ink:#1f1f1f;--grey:#6b6b6b;--line:#e3e6ec;--blue:#1f5fbf;--bluebg:#f3f5fa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Source Serif 4",Georgia,serif;color:var(--ink);background:#fff}
+.sans{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:100vh}
+@media (max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:58vh auto;height:auto}}
+#view{position:relative;overflow:hidden;background:linear-gradient(#fbfcfe,#eef1f6)}
+#view canvas{display:block}
+.hint{position:absolute;left:14px;bottom:12px;font-family:Archivo,sans-serif;font-size:12px;color:var(--grey);pointer-events:none}
+.lab3d{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.92);border:1px solid currentColor;white-space:nowrap}
+#err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:Archivo,sans-serif;color:#444;padding:30px;text-align:center;background:#fff}
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.top{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.top .k{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.06em;color:var(--grey);text-transform:uppercase}
+.top h1{font-family:Archivo,sans-serif;font-size:19px;font-weight:600;margin:3px 0 10px}
+.modes{display:flex;background:#f1f3f7;border-radius:8px;padding:3px}
+.modes button{flex:1;font-family:Archivo,sans-serif;font-size:14px;border:0;background:transparent;padding:7px;border-radius:6px;cursor:pointer;color:#444}
+.modes button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+.body{padding:16px 18px;overflow-y:auto;flex:1}
+/* tutorial */
+.stepk{font-family:Archivo,sans-serif;font-size:12px;color:var(--grey)}
+.bar{height:4px;background:#eceff4;border-radius:2px;margin:6px 0 14px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--blue);transition:width .3s}
+#tTitle{font-family:Archivo,sans-serif;font-size:21px;font-weight:600;margin:0 0 8px}
+#tText{font-size:16px;line-height:1.55}
+#tText p{margin:0 0 10px}
+.key{background:var(--bluebg);border-left:3px solid var(--blue);padding:9px 12px;margin:12px 0;font-size:15px}
+.chip{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.navb{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.btn{font-family:Archivo,sans-serif;font-size:14px;border-radius:6px;padding:9px 14px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue)}
+.btn.main{background:var(--blue);color:#fff;flex:1}
+.btn:disabled{opacity:.35;cursor:default}
+.replay{font-family:Archivo,sans-serif;font-size:13px;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+/* explore */
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;margin:2px 0 0;font-family:Archivo,sans-serif;font-size:13.5px;cursor:pointer}
+.row b{font-weight:600}
+.item{padding:6px 8px;border-radius:6px;margin-bottom:4px}
+.item.on{background:var(--bluebg)}
+input[type=range]{width:100%;accent-color:var(--blue);margin:4px 0 0}
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 12px}
+.views button{font-family:Archivo,sans-serif;font-size:12.5px;border:1px solid #d6d9e0;background:#fff;padding:6px 2px;border-radius:5px;cursor:pointer}
+.views button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sig{font-family:Archivo,sans-serif;font-size:13px;color:var(--grey);margin:10px 0 4px}
+.sig b{color:var(--ink);font-size:15px}
+.opts{font-family:Archivo,sans-serif;font-size:13px;display:flex;gap:14px;margin-top:8px;color:#444}
+#eInfo{font-size:15px;line-height:1.5}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="app">
+  <div id="view">
+    <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
+    <div id="err">This model needs an internet connection the first time it opens (it loads the free three.js 3D library).</div>
+  </div>
+  <div class="side">
+    <div class="top">
+      <div class="k">MECHENG 3C03 · 3D companion</div>
+      <h1>The single-point cutting tool</h1>
+      <div class="modes"><button id="mTut" class="on">Tutorial</button><button id="mExp">Explore</button></div>
+    </div>
+
+    <!-- tutorial -->
+    <div class="body" id="tut">
+      <div class="stepk" id="tStep"></div>
+      <div class="bar"><span id="tBar"></span></div>
+      <h2 id="tTitle"></h2>
+      <div id="tText"></div>
+      <button class="replay" id="tReplay">▶ replay animation</button>
+    </div>
+    <div class="navb" id="tNav"><button class="btn" id="tBack">Back</button><button class="btn main" id="tNext">Next</button></div>
+
+    <!-- explore -->
+    <div class="body" id="exp" style="display:none">
+      <div class="views" id="views">
+        <button data-v="iso" class="on">3D</button><button data-v="top">Top</button><button data-v="front">Front</button><button data-v="side">Side</button>
+      </div>
+      <div id="sliders"></div>
+      <div class="sig">Tool signature (BR–SR–ER–SRF–C<sub>e</sub>–C<sub>s</sub>–r)<br><b id="sig"></b></div>
+      <div class="opts"><label><input type="checkbox" id="oWork" checked> workpiece</label><label><input type="checkbox" id="oSpin" checked> spin</label><label><input type="checkbox" id="oAll"> show all angles</label></div>
+      <div class="key" id="eInfo">Tap an angle’s name to see it on the tool.</div>
+      <button class="btn" id="reset">Reset tool</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+const $=id=>document.getElementById(id);
+const D=Math.PI/180;
+
+// ---------------- angle definitions ----------------
+const A={
+ SCEA:{name:'Side cutting edge angle C<sub>s</sub>',min:0,max:40,step:1,def:15,col:'#6a3fa0',view:'top',unit:'°',
+   info:'Between the side (major) cutting edge and the line perpendicular to the feed, seen from above. Also called the lead angle. Thinner, wider chip: t = f cos C<sub>s</sub>, b = B / cos C<sub>s</sub>.'},
+ ECEA:{name:'End cutting edge angle C<sub>e</sub>',min:3,max:30,step:1,def:8,col:'#00897b',view:'top',unit:'°',
+   info:'Between the end (minor) cutting edge and the machined surface, seen from above. Stops the minor edge dragging on the finished surface.'},
+ NR:{name:'Nose radius r',min:0.4,max:3,step:0.1,def:1.2,col:'#8e24aa',view:'top',unit:' mm',
+   info:'Rounds the corner between the two edges. Larger r: stronger edge and smoother surface (R<sub>t</sub> ≈ f²/8r), but more radial force and vibration.'},
+ SR:{name:'Side rake',min:-15,max:30,step:1,def:14,col:'#e65100',view:'front',unit:'°',
+   info:'Tilt of the rake face across the tool, away from the side cutting edge. This is the rake angle the chip “feels”. Positive: soft materials, thin chip, less power, weaker tip. Negative: hard or brittle materials, strong edge.'},
+ SRF:{name:'Side relief',min:2,max:20,step:1,def:6,col:'#1f5fbf',view:'front',unit:'°',
+   info:'Clearance below the side cutting edge, so the flank does not rub the work. Too small: rubbing and heat. Too large: weak edge.'},
+ BR:{name:'Back rake',min:-10,max:20,step:1,def:8,col:'#c62828',view:'side',unit:'°',
+   info:'Tilt of the rake face along the shank, seen from the side. It steers the chip-flow direction (negative is common; positive sends the chip toward the machined surface).'},
+ ER:{name:'End relief',min:2,max:20,step:1,def:6,col:'#2e7d32',view:'side',unit:'°',
+   info:'Clearance below the end (minor) cutting edge, so the tool does not rub the newly machined surface.'}
+};
+const ORDER=['BR','SR','ER','SRF','ECEA','SCEA','NR'];
+const val={};ORDER.forEach(k=>val[k]=A[k].def);
+const fmt=k=>k==='NR'?val[k].toFixed(1):String(val[k]);
+
+// ---------------- tutorial script ----------------
+const chip=(c)=>`<span class="chip" style="background:${c}"></span>`;
+const STEPS=[
+ {t:'Meet the tool',view:'iso',work:true,spin:true,show:[],motion:false,
+  x:`<p>This is a <b>single-point turning tool</b> cutting a bar on a lathe. The bar spins; the tool slowly moves along it and peels off a layer as a chip.</p><p>Drag the picture to look around. Then press <b>Next</b>.</p>`},
+ {t:'Two motions',view:'iso',work:true,spin:true,show:[],motion:true,
+  x:`<p>The <b>primary motion</b> is the bar spinning: the surface sweeps down past the tool at the <b>cutting speed V</b>.</p><p>The <b>feed</b> is the tool creeping along the bar, a distance <i>f</i> for every revolution.</p><div class="key">V = πDN / 1000 (m/min), with D in mm and N in rev/min.</div>`},
+ {t:'Faces and edges',view:'faces',work:false,spin:false,show:[],motion:false,
+  x:`<p>${chip('#e8a29a')}<b>Rake face</b>: the top. The chip slides over it.</p><p>${chip('#8fb3e6')}<b>Side flank</b> and ${chip('#93cf9b')}<b>end flank</b>: the faces below the edges.</p><p>${chip('#c62828')}<b>Side (major) cutting edge</b>: does the cutting.<br>${chip('#1f5fbf')}<b>End (minor) cutting edge</b> and ${chip('#8e24aa')}<b>nose</b>: leave the finished surface.</p>`},
+ {t:'Side cutting edge angle',view:'top',work:false,spin:false,show:['SCEA'],anim:['SCEA',[15,0,35,15]],
+  x:`<p>Seen <b>from above</b>, the side cutting edge is tilted by <b>C<sub>s</sub></b> from the line square to the feed. Watch it change.</p><div class="key">t = f cos C<sub>s</sub> &nbsp;and&nbsp; b = B / cos C<sub>s</sub><br>The chip gets thinner and wider; its area stays f·B.</div><p>Benefits: the nose is protected, tool life goes up, and you can feed faster.</p>`},
+ {t:'End cutting edge angle',view:'top',work:false,spin:false,show:['ECEA'],anim:['ECEA',[8,3,25,8]],
+  x:`<p>Also from above: the <b>end cutting edge</b> is angled back by <b>C<sub>e</sub></b> from the machined surface.</p><p>Without it, the whole minor edge would drag on the surface you have just cut.</p>`},
+ {t:'Nose radius',view:'top',work:false,spin:false,show:['NR'],anim:['NR',[1.2,0.4,3,1.2]],
+  x:`<p>The corner is rounded with radius <b>r</b>. The nose leaves small scallops on the surface.</p><div class="key">Ideal roughness R<sub>t</sub> ≈ f² / 8r. Double r and the scallops are half as deep.</div><p>Small r: less vibration, weaker edge. Large r: stronger edge, better finish, more radial force.</p>`},
+ {t:'Side rake',view:'front',work:false,spin:false,show:['SR'],anim:['SR',[14,-12,28,14]],
+  x:`<p>Now look at the tool <b>from the front</b>. The rake face tilts across the tool by the <b>side rake</b>.</p><p><b>Positive</b> (leaning away from the chip): thin chips, low power, weaker tip; good for soft metals.<br><b>Negative</b>: a much stronger edge for hard or brittle metals, but thicker chips and more power.</p><div class="key">This is the rake angle α used in Merchant’s circle.</div>`},
+ {t:'Side relief',view:'front',work:false,spin:false,show:['SRF'],anim:['SRF',[6,2,16,6]],
+  x:`<p>Below the side cutting edge, the flank is ground back by the <b>side relief</b> angle, so it clears the work.</p><p>Too small: it rubs, heats and wears. Too large: the edge becomes thin and weak.</p><div class="key">Rake + wedge + relief = 90°. More relief or more rake leaves less steel behind the edge.</div>`},
+ {t:'Back rake',view:'side',work:false,spin:false,show:['BR'],anim:['BR',[8,-8,18,8]],
+  x:`<p>Turn to the <b>side view</b>, along the shank. The rake face also slopes this way: the <b>back rake</b>.</p><p>It mainly steers the direction the chip flows. Negative values are common; a positive one can send the chip into the machined surface.</p>`},
+ {t:'End relief',view:'side',work:false,spin:false,show:['ER'],anim:['ER',[6,2,16,6]],
+  x:`<p>Under the end cutting edge, the <b>end relief</b> keeps the tool from rubbing the surface it has just made.</p>`},
+ {t:'The tool signature',view:'iso',work:true,spin:true,show:'all',motion:false,
+  x:`<p>All seven numbers together are the <b>tool signature</b>, always in this order:</p><div class="key">Back rake – Side rake – End relief – Side relief – End cutting edge angle – Side cutting edge angle – Nose radius<br><b id="tSig"></b></div><p>So “8–14–6–6–8–15–1.2” fully describes this tool.</p>`},
+ {t:'Your turn',view:'iso',work:true,spin:true,show:[],motion:false,
+  x:`<p>Switch to <b>Explore</b> to change every angle yourself. Tap an angle’s name and the camera turns to the view where it is measured.</p><p>Try this: make the side rake negative and watch the edge get blunter.</p><p><button class="btn main" id="goExp" style="flex:none">Start exploring</button></p>`}
+];
+
+// ---------------- three.js setup ----------------
+const view=$('view');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));view.appendChild(renderer.domElement);
+const lr=new CSS2DRenderer();lr.domElement.style.position='absolute';lr.domElement.style.top='0';lr.domElement.style.pointerEvents='none';view.appendChild(lr.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(35,1,0.1,2000);camera.position.set(78,57,98);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(-2,-4,8);controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0xb8c0cc,1.6));
+const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(40,80,60);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.6);dl2.position.set(-60,-20,-40);scene.add(dl2);
+const toolG=new THREE.Group(),annG=new THREE.Group(),workG=new THREE.Group();scene.add(toolG,annG,workG);
+const W=14,H=12,ZB=46,LS=16;const v3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const rakeY=(x,z)=>-Math.tan(val.SR*D)*x-Math.tan(val.BR*D)*z;
+const onRake=(x,z)=>v3(x,rakeY(x,z),z);
+const toBottom=(p,d)=>p.clone().addScaledVector(d,(-H-p.y)/d.y);
+let geo={};
+
+function buildTool(){
+  toolG.clear();
+  const Cs=val.SCEA*D,Ce=val.ECEA*D,sr=val.SRF*D,er=val.ER*D,rn=val.NR;
+  const s2=[-Math.sin(Cs),Math.cos(Cs)],e2=[Math.cos(Ce),Math.sin(Ce)];
+  const hS=v3(Math.cos(Cs),0,Math.sin(Cs)),hE=v3(-Math.sin(Ce),0,Math.cos(Ce));
+  const dS=hS.clone().multiplyScalar(Math.sin(sr)).add(v3(0,-Math.cos(sr),0)).normalize();
+  const dE=hE.clone().multiplyScalar(Math.sin(er)).add(v3(0,-Math.cos(er),0)).normalize();
+  const th=Math.acos(s2[0]*e2[0]+s2[1]*e2[1]),L=rn/Math.tan(th/2);
+  const bis=[s2[0]+e2[0],s2[1]+e2[1]],bl=Math.hypot(...bis);bis[0]/=bl;bis[1]/=bl;
+  const cd=rn/Math.sin(th/2),Cn=[bis[0]*cd,bis[1]*cd];
+  const Ts=[s2[0]*L,s2[1]*L],Te=[e2[0]*L,e2[1]*L];
+  let a1=Math.atan2(Ts[1]-Cn[1],Ts[0]-Cn[0]),a2=Math.atan2(Te[1]-Cn[1],Te[0]-Cn[0]);
+  let span=a2-a1;while(span>Math.PI)span-=2*Math.PI;while(span<-Math.PI)span+=2*Math.PI;
+  const nose=[],noseB=[],N=14;
+  for(let i=0;i<=N;i++){const k=i/N,a=a1+span*k,p=onRake(Cn[0]+rn*Math.cos(a),Cn[1]+rn*Math.sin(a));nose.push(p);noseB.push(toBottom(p,dS.clone().lerp(dE,k).normalize()));}
+  const S=onRake(s2[0]*LS,s2[1]*LS),xl=S.x,xr=S.x+W,E=onRake(e2[0]*xr/Math.cos(Ce),e2[1]*xr/Math.cos(Ce));
+  const g=new ConvexGeometry([...nose,...noseB,S,E,toBottom(S,dS),toBottom(E,dE),onRake(xl,ZB),onRake(xr,ZB),v3(xl,-H,ZB),v3(xr,-H,ZB)]);
+  const nR=v3(Math.tan(val.SR*D),1,Math.tan(val.BR*D)).normalize();
+  const eS=S.clone().sub(nose[0]).normalize(),eE=E.clone().sub(nose[N]).normalize();
+  const nS=new THREE.Vector3().crossVectors(eS,dS).normalize();if(nS.dot(hS)>0)nS.negate();
+  const nE=new THREE.Vector3().crossVectors(eE,dE).normalize();if(nE.dot(hE)>0)nE.negate();
+  const pos=g.attributes.position,col=[],t=[v3(),v3(),v3()];
+  const cR=new THREE.Color('#e8a29a'),cS=new THREE.Color('#8fb3e6'),cE=new THREE.Color('#93cf9b'),cN=new THREE.Color('#c3a8e3'),cG=new THREE.Color('#c9ced6');
+  for(let i=0;i<pos.count;i+=3){for(let j=0;j<3;j++)t[j].fromBufferAttribute(pos,i+j);
+    const n=new THREE.Vector3().crossVectors(t[1].clone().sub(t[0]),t[2].clone().sub(t[0])).normalize();
+    const cen=t[0].clone().add(t[1]).add(t[2]).multiplyScalar(1/3);
+    let c=cG;if(n.dot(nR)>0.995)c=cR;else if(n.dot(nS)>0.995)c=cS;else if(n.dot(nE)>0.995)c=cE;else if(cen.z<LS*Math.cos(Cs)*0.5&&cen.x<xr-1&&n.y<0.5&&n.z<0.3)c=cN;
+    for(let j=0;j<3;j++)col.push(c.r,c.g,c.b);}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  toolG.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.55,metalness:0.15,flatShading:true})));
+  toolG.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,20),new THREE.LineBasicMaterial({color:0x56606e})));
+  const tube=(a,b,c)=>toolG.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(a,b),1,0.22,8),new THREE.MeshBasicMaterial({color:c})));
+  tube(nose[0],S,0xc62828);tube(nose[N],E,0x1f5fbf);
+  toolG.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(nose),24,0.22,8),new THREE.MeshBasicMaterial({color:0x8e24aa})));
+  geo={nose,S,E,dS,dE,hS,hE,Cn,xl,xr,tip:nose[Math.floor(N/2)]};
+}
+
+// annotations
+let showSet=[],showMotion=false;
+function arc(c,u,v,ang,r,color){const pts=[];for(let i=0;i<=40;i++){const t=ang*i/40;pts.push(c.clone().addScaledVector(u,r*Math.cos(t)).addScaledVector(v,r*Math.sin(t)));}
+  const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color,depthTest:false}));l.renderOrder=10;annG.add(l);return pts[20];}
+function ref(a,b,color){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineDashedMaterial({color,dashSize:0.8,gapSize:0.6,depthTest:false}));l.computeLineDistances();l.renderOrder=9;annG.add(l);}
+function seg(a,b,color){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color,depthTest:false}));l.renderOrder=10;annG.add(l);}
+function tag(pos,html,color){const d=document.createElement('div');d.className='lab3d';d.style.color=color;d.innerHTML=html;const o=new CSS2DObject(d);o.position.copy(pos);annG.add(o);}
+function buildAnn(){
+  annG.traverse(o=>{if(o.isCSS2DObject&&o.element.parentNode)o.element.parentNode.removeChild(o.element)});annG.clear();
+  const on=k=>showSet==='all'||showSet.includes(k);
+  const Ot=v3(0,2.2,0);
+  if(on('SCEA')){const c=A.SCEA.col;ref(Ot,Ot.clone().add(v3(0,0,13)),c);seg(Ot,Ot.clone().add(v3(-Math.sin(val.SCEA*D),0,Math.cos(val.SCEA*D)).multiplyScalar(13)),'#c62828');
+    tag(arc(Ot,v3(0,0,1),v3(-1,0,0),val.SCEA*D,10,c).add(v3(-1.5,0,1)),'C<sub>s</sub> = '+val.SCEA+'°',c);}
+  if(on('ECEA')){const c=A.ECEA.col;ref(Ot,Ot.clone().add(v3(14,0,0)),c);seg(Ot,Ot.clone().add(v3(Math.cos(val.ECEA*D),0,Math.sin(val.ECEA*D)).multiplyScalar(14)),'#1f5fbf');
+    tag(arc(Ot,v3(1,0,0),v3(0,0,1),val.ECEA*D,11,c).add(v3(1.5,0,0.5)),'C<sub>e</sub> = '+val.ECEA+'°',c);}
+  if(on('SR')){const c=A.SR.col,P=onRake(geo.xl+0.01,9);ref(P,P.clone().add(v3(11,0,0)),c);seg(P,P.clone().add(v3(11*Math.cos(val.SR*D),-11*Math.sin(val.SR*D),0)),c);
+    tag(arc(P,v3(1,0,0),v3(0,-1,0),val.SR*D,9,c).add(v3(1.5,0.8,0)),'side rake '+val.SR+'°',c);}
+  if(on('SRF')){const c=A.SRF.col,M=geo.nose[0].clone().lerp(geo.S,0.55);ref(M,M.clone().add(v3(0,-10,0)),c);seg(M,M.clone().addScaledVector(geo.dS,10),c);
+    tag(arc(M,v3(0,-1,0),geo.hS,val.SRF*D,8,c).add(v3(-3,-1,0)),'side relief '+val.SRF+'°',c);}
+  if(on('BR')){const c=A.BR.col,P=onRake(geo.xr-0.01,8);ref(P,P.clone().add(v3(0,0,14)),c);seg(P,P.clone().add(v3(0,-14*Math.sin(val.BR*D),14*Math.cos(val.BR*D))),c);
+    tag(arc(P,v3(0,0,1),v3(0,-1,0),val.BR*D,11,c).add(v3(0.5,1.2,1)),'back rake '+val.BR+'°',c);}
+  if(on('ER')){const c=A.ER.col,M=geo.nose[geo.nose.length-1].clone().lerp(geo.E,0.5);ref(M,M.clone().add(v3(0,-10,0)),c);seg(M,M.clone().addScaledVector(geo.dE,10),c);
+    tag(arc(M,v3(0,-1,0),geo.hE,val.ER*D,8,c).add(v3(0.5,-1,-2.5)),'end relief '+val.ER+'°',c);}
+  if(on('NR')){const c=A.NR.col,C=v3(geo.Cn[0],rakeY(geo.Cn[0],geo.Cn[1])+0.3,geo.Cn[1]);seg(C,geo.tip.clone().add(v3(0,0.3,0)),c);tag(C.clone().add(v3(2.5,3.5,3)),'r = '+val.NR.toFixed(1)+' mm',c);}
+  if(showMotion){annG.add(new THREE.ArrowHelper(v3(0,-1,0),v3(-1.5,9,-1.2),7,0x1f1f1f,1.6,1));annG.add(new THREE.ArrowHelper(v3(-1,0,0),v3(-6,6,14),8,0x1f1f1f,1.6,1));
+    tag(v3(-1.5,10.6,-1.2),'cutting speed V','#1f1f1f');tag(v3(-15.5,6,14),'feed f','#1f1f1f');}
+}
+
+let spinner;
+function buildWork(){
+  workG.clear();const Rm=14,d=3,Cs=val.SCEA*D,xs=geo.tip.x;
+  spinner=new THREE.Group();spinner.position.set(0,0,-Rm+geo.tip.z-0.05);workG.add(spinner);
+  const mat=new THREE.MeshStandardMaterial({color:0xdfe6f2,roughness:0.6,metalness:0.2,transparent:true,opacity:0.82}),lm=new THREE.LineBasicMaterial({color:0x8a97ad});
+  const xT=xs-d*Math.tan(Cs);
+  const add=(gm,x)=>{gm.rotateZ(Math.PI/2);const m=new THREE.Mesh(gm,mat);m.position.x=x;spinner.add(m);const e=new THREE.LineSegments(new THREE.EdgesGeometry(gm,1),lm);e.position.x=x;spinner.add(e);};
+  add(new THREE.CylinderGeometry(Rm,Rm,30,36,1,false),xs+15);
+  const cl=Math.max(xs-xT,0.3);add(new THREE.CylinderGeometry(Rm,Rm+d,cl,36,1,true),xs-cl/2);
+  add(new THREE.CylinderGeometry(Rm+d,Rm+d,34,36,1,false),xT-17);
+}
+let workOn=true,spinOn=true;
+function rebuild(){
+  buildTool();buildAnn();buildWork();workG.visible=workOn;
+  ORDER.forEach(k=>{const e=$('v_'+k);if(e)e.textContent=fmt(k)+A[k].unit;const s=$('s_'+k);if(s&&+s.value!==val[k])s.value=val[k];});
+  const sig=ORDER.map(fmt).join(' – ');$('sig').textContent=sig;const ts=$('tSig');if(ts)ts.textContent=sig;
+}
+
+// camera views
+const VIEWS={iso:[v3(78,57,98),v3(-2,-4,8)],top:[v3(3,62,8.01),v3(3,0,8)],front:[v3(5,-1,-42),v3(5,-4,6)],side:[v3(-48,-1,14),v3(0,-4,14)],faces:[v3(-33,18,-38),v3(0,-4,8)]};
+let tween=null;
+function goView(v){const [p,t]=VIEWS[v];tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p.clone(),t1:t.clone(),k:0};
+  document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
+
+// value animation
+let anim=null;
+function playAnim(key,frames){anim={key,frames,t:0,seg:1.4};}
+
+// ---------------- tutorial ----------------
+let step=0;
+function showStep(i){
+  step=Math.max(0,Math.min(STEPS.length-1,i));const s=STEPS[step];
+  ORDER.forEach(k=>val[k]=A[k].def);
+  showSet=s.show;showMotion=!!s.motion;workOn=s.work;spinOn=s.spin;
+  $('tStep').textContent=`Step ${step+1} of ${STEPS.length}`;$('tBar').style.width=((step+1)/STEPS.length*100)+'%';
+  $('tTitle').textContent=s.t;$('tText').innerHTML=s.x;
+  $('tReplay').style.display=s.anim?'':'none';
+  $('tBack').disabled=step===0;$('tNext').textContent=step===STEPS.length-1?'Restart':'Next';
+  rebuild();goView(s.view);
+  if(s.anim)setTimeout(()=>playAnim(s.anim[0],s.anim[1]),700);else anim=null;
+  const g=$('goExp');if(g)g.onclick=()=>setMode('exp');
+}
+$('tNext').onclick=()=>showStep(step===STEPS.length-1?0:step+1);
+$('tBack').onclick=()=>showStep(step-1);
+$('tReplay').onclick=()=>{const s=STEPS[step];if(s.anim)playAnim(s.anim[0],s.anim[1]);};
+document.addEventListener('keydown',e=>{if(mode!=='tut')return;if(e.key==='ArrowRight')showStep(step+1);if(e.key==='ArrowLeft')showStep(step-1);});
+
+// ---------------- explore ----------------
+let focus=null;
+const sl=$('sliders');
+ORDER.forEach(k=>{const a=A[k];const d=document.createElement('div');d.className='item';d.id='i_'+k;
+  d.innerHTML=`<div class="row"><span><span class="chip" style="background:${a.col}"></span>${a.name}</span><b id="v_${k}" style="color:${a.col}"></b></div><input type="range" id="s_${k}" min="${a.min}" max="${a.max}" step="${a.step}" value="${a.def}">`;
+  sl.appendChild(d);
+  d.querySelector('.row').onclick=()=>setFocus(k);
+  d.querySelector('input').oninput=e=>{val[k]=+e.target.value;if(focus!==k&&!$('oAll').checked)setFocus(k,false);rebuild();};
+});
+function setFocus(k,move=true){
+  focus=k;document.querySelectorAll('.item').forEach(e=>e.classList.toggle('on',e.id==='i_'+k));
+  if(!$('oAll').checked)showSet=[k];
+  $('eInfo').innerHTML=`<b style="color:${A[k].col}">${A[k].name}</b><br>${A[k].info}`;
+  if(move){goView(A[k].view);workOn=false;$('oWork').checked=false;}rebuild();
+}
+$('oAll').onchange=e=>{showSet=e.target.checked?'all':(focus?[focus]:[]);rebuild();};
+$('oWork').onchange=e=>{workOn=e.target.checked;workG.visible=workOn;};
+$('oSpin').onchange=e=>spinOn=e.target.checked;
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{goView(b.dataset.v);if(b.dataset.v!=='iso'){workOn=false;$('oWork').checked=false;workG.visible=false;}});
+$('reset').onclick=()=>{ORDER.forEach(k=>val[k]=A[k].def);rebuild();};
+
+// ---------------- modes ----------------
+let mode='tut';
+function setMode(m){mode=m;$('mTut').classList.toggle('on',m==='tut');$('mExp').classList.toggle('on',m==='exp');
+  $('tut').style.display=m==='tut'?'':'none';$('tNav').style.display=m==='tut'?'':'none';$('exp').style.display=m==='exp'?'':'none';
+  anim=null;
+  if(m==='tut')showStep(step);
+  else{ORDER.forEach(k=>val[k]=A[k].def);showMotion=false;workOn=$('oWork').checked;spinOn=$('oSpin').checked;showSet=$('oAll').checked?'all':(focus?[focus]:[]);rebuild();goView('iso');}
+}
+$('mTut').onclick=()=>setMode('tut');$('mExp').onclick=()=>setMode('exp');
+
+// ---------------- loop ----------------
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);lr.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+showStep(0);
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{
+  const dt=Math.min(clock.getDelta(),0.05);
+  if(tween){tween.k=Math.min(1,tween.k+dt*1.5);const e=1-Math.pow(1-tween.k,3);camera.position.lerpVectors(tween.p0,tween.p1,e);controls.target.lerpVectors(tween.t0,tween.t1,e);if(tween.k>=1)tween=null;}
+  if(anim){anim.t+=dt;const n=anim.frames.length-1,u=anim.t/anim.seg,i=Math.min(Math.floor(u),n-1),f=Math.min(1,u-i);
+    const e=0.5-0.5*Math.cos(Math.PI*f),a=anim.frames[i],b=anim.frames[i+1];let v=a+(b-a)*e;
+    v=anim.key==='NR'?Math.round(v*10)/10:Math.round(v);
+    if(v!==val[anim.key]){val[anim.key]=v;rebuild();}
+    if(u>=n){val[anim.key]=anim.frames[n];rebuild();anim=null;}}
+  if(spinner&&spinOn&&workOn)spinner.rotation.x+=dt*0.8;
+  controls.update();renderer.render(scene,camera);lr.render(scene,camera);
+});
+window.__ready=true;
+</script>
+<script>setTimeout(()=>{if(!window.__ready)document.getElementById('err').style.display='flex'},6000);</script>
+</body>
+</html>
