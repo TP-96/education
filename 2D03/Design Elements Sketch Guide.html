@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Elements sketch guide</title>
+<meta name="claude:search" content="A study sheet of every diagram a mechanical engineering design elements student may be asked to draw on the final exam, from levers and keyed joints to gearboxes, clutches, brakes, linkages, fasteners, bearings and jet engines. Each diagram is a clean labelled line drawing with what to label and what to say, and the ones asked on past tests are flagged. Looks like a printed exam booklet with red pen accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm study sheet; the drawings do the talking.
+   IDEA: the TA's model-answer pages for the sketch questions, in ink with red-pen forces.
+   PICTURE: each diagram, large, labelled with leader lines like an exam answer.
+   COLOUR and TYPE: white paper, black ink, red pen for forces and motion; Libre Franklin, Caveat for margin marks.
+   LAYOUT: one booklet column; contents list with past-test flags, then a card per diagram. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#121314);--paper:light-dark(#ffffff,#1b1c1e);--ink:light-dark(#1a1a1a,#e9e7e2);--mute:light-dark(#5d5b57,#a3a09a);--rule:light-dark(#d8d5cf,#34363a);--pen:light-dark(#c4161c,#ff6a5f);--pentint:light-dark(#fbeceb,#3a1f1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;color:var(--ink)" aria-hidden="true"><defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--paper)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ink);stroke-width:1;opacity:.55"/></pattern>
+<pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" style="fill:var(--paper)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ink);stroke-width:1;opacity:.45"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" style="fill:var(--pen)"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" style="fill:var(--ink)"/></marker>
+</defs></svg>
+<style>
+.sheet{max-width:860px;margin:clamp(0px,3vw,40px) auto;background:var(--paper);padding:clamp(22px,5vw,60px) clamp(16px,5.5vw,64px);border:1px solid var(--rule)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:10px}
+h1{font-size:clamp(26px,4.4vw,36px);line-height:1.08;font-weight:600;margin:28px 0 8px;text-wrap:balance}
+.lede{margin:0 0 10px;max-width:62ch}
+.how{font-size:14.5px;color:var(--mute);margin:0 0 26px;max-width:66ch}
+.past-mark{color:var(--pen);font-family:Caveat,cursive;font-size:20px;line-height:1}
+h2{font-size:17px;font-weight:600;margin:34px 0 8px;padding-top:12px;border-top:2px solid var(--ink)}
+.toc{columns:2 260px;column-gap:32px;margin:0;padding:0;list-style:none;font-size:14.5px}
+.toc li{break-inside:avoid;padding:3px 0;display:flex;gap:8px;align-items:baseline}
+.toc .n{color:var(--mute);font-variant-numeric:tabular-nums;width:22px;flex:none;text-align:right}
+.toc a{text-decoration:none;border-bottom:1px solid var(--rule)}.toc a:hover{border-color:var(--ink)}
+.toc .u{column-span:none;font-weight:600;font-size:13px;color:var(--mute);padding-top:10px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.chip{border:1px solid var(--rule);background:transparent;color:inherit;font:inherit;padding:6px 12px;font-size:13.5px;cursor:pointer;min-height:36px;border-radius:18px}
+.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+</style>
+<main class="sheet">
+<div class="top"><span>Mech Eng 2D03</span><span>Final exam review</span><span>Sketch guide</span></div>
+<h1>Every diagram you might be asked to draw</h1>
+<p class="lede">Each one is drawn the way a full-marks answer would look: simple shapes, every part labelled with a leader line, forces and motion in red.</p>
+<p class="how">Under each drawing: what to label (that's where the sketch marks go) and what to write (the explanation marks). <span class="past-mark">Asked before</span> marks a sketch that already came up on a midterm or practice midterm, with its point value. Practise each one from memory, then check it here.</p>
+<div class="filter" id="filter"></div>
+<h2>Contents</h2>
+<ol class="toc" id="toc"></ol>
+
+<style>
+.unit{font-size:15px;font-weight:600;color:var(--mute);margin:48px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.card{padding:26px 0 30px;border-bottom:1px solid var(--rule);break-inside:avoid}
+.card:last-child{border-bottom:0}
+.card header{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 8px;align-items:baseline}
+.card .no{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.card h3{font-size:21px;font-weight:600;margin:0;line-height:1.2}
+.meta{grid-column:2;margin:2px 0 0;font-size:13px;color:var(--mute)}
+.past{grid-column:2;margin:4px 0 0;color:var(--pen);font-family:Caveat,cursive;font-size:21px;line-height:1.1}
+.fig{margin:16px 0 6px;color:var(--ink)}
+.fig svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;overflow:visible}
+.k{stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.t{stroke-width:1}.t2{stroke-width:1.8}.th{stroke-width:3.2}.th2{stroke-width:2.6}
+.w{fill:var(--paper)}.f{fill:currentColor}.h{fill:url(#hatch)}.h2{fill:url(#hatch2)}
+.d{stroke-dasharray:6 4}.r{stroke:var(--pen)}
+.dot{fill:currentColor}.ld{stroke:currentColor;stroke-width:.8;opacity:.75}
+.fig text{font:13px "Libre Franklin",Arial,sans-serif;fill:currentColor}
+.fig text.sm{font-size:12px;fill:var(--mute)}.fig text.b{font-weight:600}.fig text.it{font-style:italic}.fig text.rt{fill:var(--pen);font-weight:600}
+.fig .sub{font-size:9px;baseline-shift:sub}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 32px;margin-top:8px}
+.notes h4{margin:10px 0 4px;font-size:13px;font-weight:600;color:var(--mute)}
+.notes ul{margin:0;padding-left:18px;font-size:15px}.notes li{margin:3px 0}
+.foot{margin-top:40px;padding-top:14px;border-top:2px solid var(--ink);font-size:13px;color:var(--mute)}
+@media print{body{background:#fff}.sheet{border:0;margin:0;max-width:none}.filter{display:none}.card{page-break-inside:avoid}}
+</style>
+<div id="cards"></div>
+<p class="foot">Drawn from the course notes (Units 1 to 9), Midterm 1 and both practice midterms. Slide numbers refer to the lecture PDFs.</p>
+</main>
+<script>
+const SK=[];
+const add=o=>SK.push(o);
+const S=(h,b,al)=>`<svg viewBox="0 0 600 ${h}" role="img" aria-label="${al}">${b}</svg>`;
+const L=(x1,y1,x2,y2,c='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="k ${c}"/>`;
+const R=(x,y,w,h,c='',rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="k ${c}"/>`;
+const C=(cx,cy,r,c='')=>`<circle cx="${cx}" cy="${cy}" r="${r}" class="k ${c}"/>`;
+const P=(d,c='')=>`<path d="${d}" class="k ${c}"/>`;
+const G=(pts,c='')=>`<polygon points="${pts}" class="k ${c}"/>`;
+const PL=(pts,c='')=>`<polyline points="${pts}" class="k ${c}"/>`;
+const T=(x,y,s,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const lab=(px,py,tx,ty,s,a='start')=>`<circle cx="${px}" cy="${py}" r="2" class="dot"/><line x1="${px}" y1="${py}" x2="${tx}" y2="${ty}" class="ld"/><text x="${tx+(a==='end'?-4:a==='middle'?0:4)}" y="${ty+(a==='middle'?(ty<py?-4:14):4)}" text-anchor="${a}">${s}</text>`;
+const arr=(x1,y1,x2,y2,c='r')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="k ${c}" marker-end="url(#${c==='r'?'ar':'ak'})"/>`;
+const dim=(x1,y1,x2,y2,s,dx=0,dy=0)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="k t" marker-start="url(#ak)" marker-end="url(#ak)"/><text x="${(x1+x2)/2+dx}" y="${(y1+y2)/2+dy}" text-anchor="middle" class="it">${s}</text>`;
+const rot=(cx,cy,r,a0,a1,c='r')=>{const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(1));const s=p(a0),e=p(a1),sw=a1>a0?1:0,lg=Math.abs(a1-a0)>180?1:0;return `<path d="M${s} A${r} ${r} 0 ${lg} ${sw} ${e}" class="k ${c}" marker-end="url(#${c==='r'?'ar':'ak'})"/>`};
+function gearPts(cx,cy,r,n,d,inward){const s=2*Math.PI/n,o=[];const rt=inward?r-d:r+d;for(let k=0;k<n;k++){const a=k*s;[[r,a],[rt,a+.22*s],[rt,a+.5*s],[r,a+.72*s]].forEach(([rr,aa])=>o.push((cx+rr*Math.cos(aa)).toFixed(1)+','+(cy+rr*Math.sin(aa)).toFixed(1)))}return o.join(' ')}
+const gear=(cx,cy,r,n,d=6,c='')=>G(gearPts(cx,cy,r,n,d,false),c);
+const ringg=(cx,cy,r,n,d=6,c='')=>G(gearPts(cx,cy,r,n,d,true),c);
+const spring=(x1,y1,x2,y2,n=6,a=5)=>{const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy,py=ux,o=[`${x1},${y1}`];for(let i=1;i<2*n;i++){const t=i/(2*n),s=i%2?a:-a;o.push(`${(x1+dx*t+px*s).toFixed(1)},${(y1+dy*t+py*s).toFixed(1)}`)}o.push(`${x2},${y2}`);return PL(o.join(' '),'t')};
+const ground=(x,y,w)=>{let s=L(x,y,x+w,y);for(let i=0;i<w;i+=10)s+=L(x+i,y,x+i-8,y+9,'t');return s};
+const pin=(x,y)=>C(x,y,5,'w');
+const fpin=(x,y)=>G(`${x},${y} ${x-12},${y+20} ${x+12},${y+20}`,'w')+ground(x-20,y+20,40)+pin(x,y);
+
+/* ---------- Unit 1 ---------- */
+{
+const lever=(x,k)=>{let s=L(x+15,110,x+185,110,'th');
+const fl=(fx,tx)=>G(`${fx},110 ${fx-12},134 ${fx+12},134`,'w')+ground(fx-18,134,36)+T(tx,128,'fulcrum','start','sm');
+const box=(bx)=>R(bx-15,80,30,30,'h');
+if(k==1){s+=box(x+30)+fl(x+65,x+80)+arr(x+180,52,x+180,106)+T(x+180,46,'F<tspan class="sub">in</tspan>','middle','rt')+arr(x+30,76,x+30,44,'k2')+T(x+30,38,'F<tspan class="sub">out</tspan>','middle')+dim(x+30,166,x+65,166,'d<tspan class="sub">out</tspan>',0,-6)+dim(x+65,166,x+180,166,'d<tspan class="sub">in</tspan>',0,-6)}
+if(k==2){s+=box(x+90)+fl(x+20,x+36)+arr(x+180,106,x+180,52)+T(x+180,46,'F<tspan class="sub">in</tspan>','middle','rt')+arr(x+90,76,x+90,44,'k2')+T(x+90,38,'F<tspan class="sub">out</tspan>','middle')+dim(x+20,166,x+90,166,'d<tspan class="sub">out</tspan>',0,-6)+dim(x+20,192,x+180,192,'d<tspan class="sub">in</tspan>',0,-6)}
+if(k==3){s+=box(x+170)+fl(x+20,x+36)+arr(x+85,106,x+85,52)+T(x+85,46,'F<tspan class="sub">in</tspan>','middle','rt')+arr(x+170,76,x+170,44,'k2')+T(x+170,38,'F<tspan class="sub">out</tspan>','middle')+dim(x+20,166,x+85,166,'d<tspan class="sub">in</tspan>',0,-6)+dim(x+20,192,x+170,192,'d<tspan class="sub">out</tspan>',0,-6)}
+const nm=['','1st class','2nd class','3rd class'][k],ma=['','MA &gt; 1 if fulcrum near load','MA always &gt; 1','MA always &lt; 1'][k],dr=k==1?'Force changes direction':'Force keeps direction';
+return s+T(x+100,222,nm,'middle','b')+T(x+100,240,ma,'middle','sm')+T(x+100,257,dr,'middle','sm')};
+add({u:1,t:'Lever classes',ref:'Unit 1, slides 69 to 71',past:'Midterm 1 · 3 points (two ways to get MA = 3)',h:268,
+b:lever(0,1)+lever(200,2)+lever(400,3),
+lab:['Fulcrum (triangle on ground)','Input force F<sub>in</sub> and output force F<sub>out</sub>','Distances d<sub>in</sub> and d<sub>out</sub> measured from the fulcrum','The lever class'],
+say:['MA = F<sub>out</sub>/F<sub>in</sub> = d<sub>in</sub>/d<sub>out</sub>.','For MA = 3 you can use a 1st class lever (d<sub>in</sub> = 3d<sub>out</sub>; force changes direction) or a 2nd class lever (load ⅓ of the way from the fulcrum; force keeps direction).','A 3rd class lever can never give MA &gt; 1. It trades force for speed.']});
+}
+add({u:1,t:'Wheel and axle',ref:'Unit 1, slide 72',past:'',h:262,
+b:C(170,105,80)+C(170,105,25,'h')+C(170,105,3,'f')+L(195,105,195,200)+R(180,200,30,30,'h')+arr(195,234,195,252,'k2')+L(90,105,90,150)+arr(90,150,90,190)+T(90,206,'F<tspan class="sub">in</tspan>','middle','rt')+T(204,250,'F<tspan class="sub">out</tspan>','start')+dim(170,105,226.6,48.4,'R',14,-6)+dim(170,105,152.3,122.7,'r',-12,10)+T(330,80,'Wheel radius R, axle radius r')+T(330,105,'MA = R / r','start','b')+T(330,130,'Radial equivalent of a lever:')+T(330,150,'the axle is the fulcrum.'),
+lab:['Wheel (radius R)','Axle (radius r)','Effort on the wheel rim, load on the axle'],
+say:['Effort applied at the large radius moves the load at the small radius, so MA = R/r.','Examples: steering wheel, doorknob, windlass.']});
+{
+const ceil=(x1,x2)=>{let s=L(x1,30,x2,30);for(let i=x1;i<x2;i+=10)s+=L(i,30,i+8,21,'t');return s};
+const pul=(x,y,r)=>C(x,y,r,'w')+C(x,y,2.5,'f');
+let b=ceil(70,170)+L(120,30,120,48)+pul(120,70,22)+P('M98 70 A22 22 0 0 1 142 70','t2')+L(98,70,98,200,'t2')+R(80,200,36,30,'h')+L(142,70,142,150,'t2')+arr(142,150,142,186)+T(142,200,'F<tspan class="sub">in</tspan>','middle','rt')+T(120,262,'Single fixed','middle','b')+T(120,280,'MA = 1, changes direction','middle','sm');
+b+=ceil(240,360)+L(253,30,253,170,'t2')+P('M253 170 A22 22 0 0 0 297 170','t2')+pul(275,170,22)+L(297,170,297,70,'t2')+L(319,30,319,48)+pul(319,70,22)+P('M297 70 A22 22 0 0 1 341 70','t2')+L(341,70,341,160,'t2')+arr(341,160,341,196)+T(341,210,'F<tspan class="sub">in</tspan>','middle','rt')+L(275,192,275,215)+R(255,215,40,30,'h')+T(300,262,'Compound','middle','b')+T(300,280,'MA = 2 (2 ropes hold load)','middle','sm');
+b+=ceil(430,580);
+[[490,65],[554,65]].forEach(([x,y])=>b+=L(x,30,x,49)+pul(x,y,16));
+b+=L(442,30,442,170,'t2')+P('M442 170 A16 16 0 0 0 474 170','t2')+L(474,170,474,65,'t2')+P('M474 65 A16 16 0 0 1 506 65','t2')+L(506,65,506,170,'t2')+P('M506 170 A16 16 0 0 0 538 170','t2')+L(538,170,538,65,'t2')+P('M538 65 A16 16 0 0 1 570 65','t2')+L(570,65,570,170,'t2')+arr(570,170,570,204)+T(570,218,'F<tspan class="sub">in</tspan>','middle','rt');
+[[458,170],[522,170]].forEach(([x,y])=>b+=pul(x,y,16)+L(x,186,x,196));
+b+=L(458,196,522,196)+L(490,196,490,208)+R(470,208,40,30,'h')+T(505,262,'Double compound','middle','b')+T(505,280,'MA = 4, load rises ¼ as far','middle','sm');
+add({u:1,t:'Pulleys',ref:'Unit 1, slides 74 to 77',past:'',h:290,b,
+lab:['Fixed pulleys (hung from the ceiling)','Movable pulleys (move with the load)','Rope segments supporting the load','F<sub>in</sub> and the load'],
+say:['MA = number of rope segments holding up the movable block.','The trade-off: pull 1 ft of rope and an MA = 4 system lifts the load 0.25 ft.','Block and tackle: the pulleys are combined into blocks to save space.']});
+}
+{
+const bx=[[100,160],[126.8,146.6],[113.4,119.8],[86.6,133.2]].map(p=>p.join(',')).join(' ');
+let b=G('40,190 200,190 200,110')+G(bx,'h')+arr(64,165,90,152)+T(58,160,'F<tspan class="sub">in</tspan>','end','rt')+T(138,176,'s','middle','it')+dim(214,190,214,110,'h',10,4)+T(120,240,'Inclined plane','middle','b')+T(120,258,'MA = s / h','middle','sm');
+b+=G('260,90 320,90 290,200')+arr(290,30,290,86)+T(300,40,'F<tspan class="sub">in</tspan>','start','rt')+dim(266,102,314,102,'w',0,14)+arr(278,170,246,170,'k2')+arr(302,170,334,170,'k2')+T(252,190,'F<tspan class="sub">out</tspan>','middle')+dim(352,90,352,200,'l',10,4)+T(300,240,'Wedge','middle','b')+T(300,258,'MA = l / w','middle','sm');
+b+=R(440,70,40,110);for(let y=80;y<=180;y+=20)b+=L(440,y,480,y-8,'t');
+b+=L(460,70,460,56)+L(460,56,545,56,'th')+arr(545,40,545,52)+T(552,46,'F<tspan class="sub">in</tspan>','start','rt')+dim(460,44,540,44,'r',0,-5)+dim(494,92,494,112,'p',10,4)+arr(460,184,460,214,'k2')+T(470,212,'F<tspan class="sub">out</tspan>','start')+T(480,240,'Screw','middle','b')+T(480,258,'MA = 2πr / p','middle','sm');
+add({u:1,t:'Inclined plane, wedge and screw',ref:'Unit 1, slides 78 to 83',past:'',h:270,b,
+lab:['Inclined plane: slope length s, height h','Wedge: length l, width w, F<sub>out</sub> pushing sideways','Screw: handle radius r, thread pitch p'],
+say:['A wedge is a portable inclined plane; a screw is an inclined plane wrapped around a cylinder.','A finer thread (smaller p) gives a larger MA.']});
+}
+add({u:1,t:'Stress–strain curve',ref:'Unit 1, slides 47 to 48',past:'',h:300,
+b:L(70,250,570,250,'th')+L(70,250,70,30,'th')+T(570,272,'Strain ε','end')+T(64,30,'Stress σ','end')+P('M70 250 L170 110 C190 100 215 96 245 95 C330 88 395 56 435 58 C472 61 495 85 510 118')+T(510,124,'×','middle','b')+P('M70 250 L160 70','d')+T(160,76,'×','middle','b')+lab(170,110,215,150,'Yield strength')+lab(430,58,440,30,'Ultimate tensile strength')+lab(512,118,530,160,'Fracture')+lab(160,70,190,52,'Brittle')+T(320,110,'Ductile','middle','it')+dim(70,264,170,264,'',0,0)+T(120,288,'Elastic','middle','sm')+dim(170,264,510,264,'',0,0)+T(340,288,'Plastic','middle','sm')+T(118,200,'slope = E','start','sm'),
+lab:['Axes: stress σ vs strain ε','Elastic region (straight line, slope = E)','Yield strength, ultimate tensile strength, fracture','Ductile vs brittle curves'],
+say:['Ductile materials deform elastically, then plastically, then fail.','Brittle materials deform elastically and fail with little plastic deformation.']});
+
+/* ---------- Unit 2 ---------- */
+add({u:2,t:'Keyed joint',ref:'Unit 2, slides 10 to 11',past:'Midterm 1 · 3 points',h:250,
+b:C(170,130,95,'h')+C(170,130,50,'w')+C(170,130,50,'h2')+R(158,68,24,24,'f')+lab(182,70,300,40,'Keyway (slot in the hub)')+lab(162,76,300,78,'Key (hardened steel)')+lab(160,90,300,116,'Keyseat (slot in the shaft)')+lab(195,150,300,154,'Shaft')+lab(240,190,300,200,'Hub (gear or pulley)')+T(170,245,'End view','middle','sm'),
+lab:['Shaft with keyseat','Hub with keyway','Key sitting half in each'],
+say:['The key fits into the keyseat in the shaft and the keyway in the hub, locking their rotation so torque passes between them.','A keyed joint can’t join two shafts end to end. Use a coupling (rigid, flexible or fluid) for that.']});
+{let b=gear(120,110,52,12,10,'h')+C(120,110,6,'f')+T(120,200,'End view','middle','sm')+R(250,95,170,40)+R(420,86,140,58);
+for(let y=95;y<=135;y+=10)b+=L(420,y,560,y,'t');
+b+=lab(500,86,500,50,'Teeth (spline)','middle')+lab(320,135,320,170,'Shaft','middle')+lab(120,58,60,30,'Teeth','end')+T(490,200,'Side view','middle','sm');
+add({u:2,t:'Spline',ref:'Unit 2, slides 12 to 13',past:'Practice Midterm 1 · 3 points',h:215,b,
+lab:['Shaft','Teeth (spline) machined along the shaft'],
+say:['Splines join a shaft with a hub, gear or pulley that has matching internal grooves.','More contact area than a key, so more torque for the same shaft size.','Examples: bicycle hubs and cassettes, marine and aircraft propellers.']});}
+{
+let b=R(30,70,80,20)+R(130,70,80,20)+R(95,56,50,48,'h')+L(105,56,105,104,'t')+L(135,56,135,104,'t')+T(120,140,'Rigid coupling','middle','b')+T(120,158,'Shafts perfectly aligned','middle','sm');
+b+=R(230,73,60,14)+P('M318 58 H290 V102 H318')+L(320,60,320,100,'th')+L(304,80,336,80,'th')+C(320,80,4,'f')+P('M322 56 L348 64 L348 100 L322 104')+P('M348 82 L410 104','th2')+T(320,140,'U joint','middle','b')+T(320,158,'Two perpendicular hinges','middle','sm')+T(320,176,'Not constant velocity','middle','sm');
+const uj=(x,y)=>C(x,y,8,'w')+L(x-5,y-5,x+5,y+5,'t')+L(x-5,y+5,x+5,y-5,'t');
+b+=L(430,70,472,70,'th2')+uj(480,70)+L(487,74,533,106,'th2')+uj(540,110)+L(548,110,590,110,'th2')+T(510,140,'Double U joint (CV)','middle','b')+T(510,158,'Fluctuations cancel out','middle','sm')+T(510,176,'Output speed constant','middle','sm');
+add({u:2,t:'Couplings and U joints',ref:'Unit 2, slides 14 to 19',past:'',h:190,b,
+lab:['Rigid: one solid sleeve joining aligned shafts','U joint: two yokes and a cross (spider)','Double U joint: two U joints on an intermediate shaft'],
+say:['Couplings join two shafts end to end. Flexible couplings allow some misalignment.','A single U joint’s output speed varies over each revolution. A double U joint cancels this (constant velocity). Adding a spline to the middle shaft makes it telescopic.']});
+}
+{
+let b=R(170,40,260,200,'',30)+R(40,133,172,14,'f')+R(400,133,160,14,'f');
+b+=P('M300 60 Q210 60 210 140 Q210 220 300 220 V195 Q240 195 240 140 Q240 85 300 85 Z','w');
+b+=P('M310 60 Q400 60 400 140 Q400 220 310 220 V195 Q370 195 370 140 Q370 85 310 85 Z','w');
+
+b+=P('M255 128 Q252 78 300 72 Q358 78 355 128','r')+`<path d="M355 128 L355 129" class="k r" marker-end="url(#ar)"/>`+P('M345 133 L268 133','r')+`<path d="M269 133 L268 133" class="k r" marker-end="url(#ar)"/>`;
+b+=lab(100,133,100,100,'Input shaft','middle')+lab(215,170,130,215,'Pump wheel','end')+lab(395,170,470,215,'Turbine wheel')+lab(425,70,470,40,'Housing')+lab(500,133,500,100,'Output shaft','middle')+lab(305,72,305,22,'Fluid circulates','middle');
+add({u:2,t:'Fluid coupling (torque converter)',ref:'Unit 2, slides 20 to 24',past:'',h:260,b,
+lab:['Pump wheel on the input shaft','Turbine wheel on the output shaft','Housing full of hydraulic fluid','Arrows showing the fluid circulating'],
+say:['The pump wheel flings fluid outward by centrifugal force into the turbine wheel, which sends it back. This momentum exchange transfers power.','It gives gradual start-up and speed matching. A torque converter is the fluid coupling between engine and automatic transmission. The speeds never match exactly, but it’s over 95% efficient.']});
+}
+add({u:2,t:'Concentric shafts',ref:'Unit 2, slides 25 to 26',past:'',h:200,
+b:R(60,85,270,40)+L(60,97,330,97,'d t')+L(60,113,330,113,'d t')+R(330,97,200,16,'f')+R(292,40,16,130,'h')+R(482,58,16,94,'h')+lab(150,85,150,50,'Outer shaft (hollow)','middle')+lab(420,113,420,160,'Inner shaft','middle')+lab(300,40,250,18,'Gear on outer shaft','end')+lab(490,58,470,30,'Gear on inner shaft','end'),
+lab:['Hollow outer shaft','Inner shaft running through it (dashed inside)','A gear on each shaft'],
+say:['Concentric shafts turn inside each other at different speeds, or can be locked together.','Used in automatic transmissions, DCTs and gas turbines.']});
+
+/* ---------- Unit 3 ---------- */
+{
+const pt=(r,a)=>[300+r*Math.cos(a),690+r*Math.sin(a)];const f=p=>p.map(v=>v.toFixed(1)).join(',');
+const arcp=(r,a0,a1)=>{const s=pt(r,a0),e=pt(r,a1);return `M${f(s)} A${r} ${r} 0 0 1 ${f(e)}`};
+const A0=-Math.PI/2,st=0.1,lo=A0-0.3,hi=A0+0.3;
+let b=P(arcp(560,lo,hi))+P(arcp(635,lo,hi),'d t');
+for(let k=-2;k<=2;k++){const a=A0+k*st;b+=G([pt(560,a-.034),pt(600,a-.026),pt(635,a-.017),pt(635,a+.017),pt(600,a+.026),pt(560,a+.034)].map(f).join(' '),'h')}
+b+=P(arcp(600,lo,hi),'d');
+const t1=pt(635,-1.87),p1=pt(600,-1.87),r1=pt(560,-1.87);
+b+=dim(t1[0],t1[1],p1[0],p1[1],'',0,0)+T(p1[0]-12,(t1[1]+p1[1])/2+4,'Addendum','end','sm')+dim(p1[0],p1[1],r1[0],r1[1],'',0,0)+T(r1[0]-12,(p1[1]+r1[1])/2+4,'Dedendum','end','sm');
+const c0=pt(655,A0),c1=pt(655,A0+st);b+=`<path d="M${f(c0)} A655 655 0 0 1 ${f(c1)}" class="k t" marker-start="url(#ak)" marker-end="url(#ak)"/>`+T(332,26,'Circular pitch p','middle','it');
+const te=pt(635,hi),pe=pt(600,hi),re=pt(560,hi);
+b+=lab(te[0],te[1],490,60,'Tip circle')+lab(pe[0],pe[1],490,115,'Pitch circle')+lab(re[0],re[1],490,170,'Root circle');
+add({u:3,t:'Gear tooth geometry',ref:'Unit 3, slides 6 to 9',past:'',h:205,b,
+lab:['Tip (outside) diameter, pitch diameter, root diameter','Addendum (pitch to tip) and dedendum (pitch to root)','Circular pitch p along the pitch circle','Face width is measured across the gear face (side view)'],
+say:['Tooth height = addendum + dedendum.','p = πD/N, diametral pitch P = N/D = π/p, module m = D/N.','Pitch circles of meshing gears must be tangent.']});
+}
+add({u:3,t:'Pressure angle',ref:'Unit 3, slides 12 to 13',past:'',h:270,
+b:C(300,300,160)+C(300,20,120)+L(120,140,480,140,'d t')+L(140.3,198.1,459.7,81.9)+P('M360 140 A60 60 0 0 0 356.4 119.5','t')+T(366,132,'φ','start','it')+C(300,140,3,'f')+lab(459.7,81.9,476,74,'Pressure line')+lab(480,140,490,140,'Tangent')+lab(300,140,160,96,'Pitch point','end')+lab(420,194.2,476,226,'Driving gear')+lab(390,99.4,476,30,'Driven gear'),
+lab:['Two pitch circles tangent at the pitch point','Common tangent line','Pressure line and the angle φ between them'],
+say:['Larger φ: wider tooth base, stronger. Smaller φ: smoother and quieter.','Standard angles are 14.5° (min 16 teeth) and 20° (min 12 teeth). Meshing gears must have the same pressure angle.']});
+{
+const cyl=(x,y,kind)=>{let s=R(x+50,y+40,100,50);for(let i=x+56;i<x+142;i+=10){if(kind=='s')s+=L(i,y+40,i,y+90,'t');if(kind=='h')s+=L(i,y+40,Math.min(i+12,x+150),y+90,'t');if(kind=='v')s+=PL(`${i},${y+40} ${i+7},${y+65} ${i},${y+90}`,'t')}return s+L(x+100,y+22,x+100,y+40,'th')+L(x+100,y+90,x+100,y+108,'th')};
+let b=cyl(0,0,'s')+T(100,135,'Spur','middle','b')+T(100,153,'Straight teeth, parallel shafts','middle','sm');
+b+=cyl(200,0,'h')+T(300,135,'Helical','middle','b')+T(300,153,'Inclined teeth, quieter, thrust load','middle','sm');
+b+=cyl(400,0,'v')+T(500,135,'Herringbone','middle','b')+T(500,153,'Double helical, thrust cancels','middle','sm');
+b+=G('50,200 50,280 80,265 80,215','h')+L(20,240,50,240,'th')+G('62,300 142,300 127,272 77,272','h')+L(102,300,102,330,'th')+T(100,350,'Bevel','middle','b')+T(100,368,'Intersecting shafts (usually 90°)','middle','sm');
+b+=gear(300,255,28,12,6)+C(300,255,3,'f');for(let x=226;x<376;x+=14)b+=R(x,284,7,6,'f');b+=R(220,290,160,14)+rot(300,255,44,200,250)+arr(330,322,370,322)+T(300,350,'Rack and pinion','middle','b')+T(300,368,'Rotation to straight-line motion','middle','sm');
+b+=C(500,262,66)+ringg(500,262,55,30,6)+gear(500,290,22,12,5)+C(500,290,2.5,'f')+T(500,350,'Internal (ring) gear','middle','b')+T(500,368,'Parallel offset shafts','middle','sm');
+add({u:3,t:'Gear types',ref:'Unit 3, slides 20 to 28',past:'',h:380,b,
+lab:['Spur: teeth parallel to the axis','Helical: teeth inclined to the axis','Herringbone: two opposite helices','Bevel: teeth on cones, shafts meet','Rack and pinion; internal gear'],
+say:['Spur: simple and cheap, but noisy at speed. Helical: quieter and stronger, but needs thrust bearings.','Herringbone cancels thrust (heavy machinery, marine). Bevel: differentials, boat motors.']});
+}
+add({u:3,t:'Worm gear',ref:'Unit 3, slides 27 to 28',past:'Practice Midterm 1 · 4 points',h:280,
+b:gear(220,170,80,28,7)+C(220,170,14,'h')+R(100,42,260,44,'w')+(()=>{let s='';for(let x=110;x<350;x+=16)s+=L(x,42,x+12,86,'t');return s})()+R(60,58,40,12,'f')+R(360,58,40,12,'f')+R(18,48,42,32)+T(39,69,'Motor','middle','sm')+rot(220,170,98,150,110)+lab(320,42,430,30,'Worm (screw): input')+lab(220,170,430,180,'Output shaft')+lab(298,196,430,230,'Gear: output'),
+lab:['Worm (screw), marked as the input','Gear (worm wheel), marked as the output','Shafts perpendicular and non-intersecting'],
+say:['The worm drives the gear, never the reverse (non-reversible).','Advantages: very large reduction, high load capacity, smooth and quiet, compact.','Disadvantages: low efficiency (sliding friction), low speeds only, frequent wear.']});
+add({u:3,t:'Simple gear train with an idler',ref:'Unit 3, slides 31 to 33',past:'',h:220,
+b:gear(100,110,50,20,6)+C(100,110,3,'f')+gear(190,110,34,14,6)+C(190,110,3,'f')+gear(290,110,60,24,6)+C(290,110,3,'f')+rot(100,110,66,200,250)+rot(190,110,50,300,240)+rot(290,110,76,290,340)+T(100,192,'Driver (input)','middle','sm')+T(190,170,'Idler','middle','sm')+T(300,198,'Driven (output)','middle','sm')+T(390,80,'i = N<tspan class="sub">out</tspan> / N<tspan class="sub">in</tspan>','start','b')+T(390,105,'Each mesh reverses direction.')+T(390,128,'The idler changes direction,')+T(390,148,'not the ratio.'),
+lab:['Driver, idler, driven gear','Rotation arrows on each gear'],
+say:['With one idler, the driver and driven gears turn the same way.']});
+{
+let b='';const sh=(x1,x2,y)=>R(x1,y-4,x2-x1,8,'f');
+b+=sh(30,135,100)+sh(205,335,100)+sh(405,570,100)+sh(105,235,220)+sh(305,435,220);
+[[120,100,40],[120,220,80],[220,220,40],[220,100,80],[320,100,40],[320,220,80],[420,220,40],[420,100,80]].forEach(([x,y,r],i)=>{b+=R(x-8,y-r,16,2*r,'h');const ty=y==100?(y-r-6):(y+r+16);b+=T(x,Math.max(12,ty),String(i+1),'middle','b')});
+b+=T(30,86,'Input','start','sm')+T(570,86,'Output','end','sm')+T(570,246,'Countershafts','end','sm');
+add({u:3,t:'Compound gear train, reverted (4 stages)',ref:'Unit 3, slides 34 to 39',past:'Midterm 1 · 4 points',h:330,b,
+lab:['Top-down view: each gear is a rectangle','Input and output shafts in line (reverted)','Small gear drives large gear at every stage','Separate shaft segments, each carrying two gears'],
+say:['Each stage i = 2 gives i<sub>total</sub> = 2⁴ = 16.','80 RPM CW in → 5 RPM CW out. Two shafts in a row turn the same way after two meshes.','Adding idlers between the gears of each stage changes neither the speed nor the direction.']});
+}
+add({u:3,t:'Differential',ref:'Unit 3, slides 29 to 33',past:'',h:300,
+b:R(30,144,205,12,'f')+R(365,144,205,12,'f')+G('235,105 235,195 255,175 255,125','h')+G('365,105 365,195 345,175 345,125','h')+G('265,85 335,85 320,110 280,110','h')+G('265,215 335,215 320,190 280,190','h')+L(300,70,300,230,'t')+R(222,60,156,180,'d',12)+G('200,40 222,60 222,240 200,260','h')+G('150,262 194,262 186,240 158,240','h')+R(165,262,14,34,'f')+lab(204,48,150,28,'Crown (ring) gear','end')+lab(320,92,430,40,'Spider (pinion) gears')+lab(355,125,430,90,'Side gears')+lab(378,228,430,265,'Carrier')+lab(172,290,240,290,'Input shaft and pinion')+T(30,135,'To left wheel','start','sm')+T(570,135,'To right wheel','end','sm'),
+lab:['Input pinion driving the crown (ring) gear','Spider (pinion) gears on a cross-pin in the carrier','Side gears on the left and right axles'],
+say:['Applies the final drive ratio and lets the wheels turn at different speeds.','Straight line: the spider gears don’t spin on their own axis. Cornering: they spin so the outer wheel can turn faster.']});
+
+/* ---------- Unit 4 ---------- */
+{
+let b=R(10,106,58,8,'f')+R(80,106,510,8,'f')+R(45,226,440,8,'f');
+const top=[['A',60,45,'h'],['L',140,52,'w'],['J',205,60,'w'],['H',270,70,'w'],['F',335,78,'w'],['D',400,88,'w'],['O',470,80,'w']];
+const bot=[['B',60,75],['K',140,68],['I',205,60],['G',270,50],['E',335,42],['C',400,32],['M',470,30]];
+top.forEach(([n,x,r,c])=>{b+=R(x-7,110-r,14,2*r,c)+T(x,110-r-6,n,'middle','b')});
+bot.forEach(([n,x,r])=>{b+=R(x-7,230-r,14,2*r,'h')+T(x,230+r+16,n,'middle','b')});
+b+=R(492,166,12,34,'h2')+T(510,186,'N (idler)','start','sm');
+[[172,'3'],[302,'2'],[435,'1']].forEach(([x,n])=>b+=R(x-8,88,16,44,'h2')+T(x,148,n,'middle','rt'));
+['5th','4th','3rd','2nd','1st','R'].forEach((g,i)=>b+=T([140,205,270,335,400,470][i],346,g,'middle','sm'));
+b+=T(10,98,'Input','start','sm')+T(590,98,'Output','end','sm')+T(490,246,'Layshaft','start','sm');
+add({u:4,t:'Manual gearbox (5-speed with reverse)',ref:'Unit 4, slides 8 to 17',past:'',h:356,b,
+lab:['Input shaft and gear A','Layshaft (countershaft) gears B, K, I, G, E, C, M (fixed, hatched)','Output gears L, J, H, F, D, O (free on the output shaft, white)','Dog clutches 1, 2, 3 (red numbers) and idler N','Input and output shafts in line (reverted)'],
+say:['A–B always mesh, so the layshaft always turns. Each output gear turns with its layshaft gear but is free on the shaft until a dog clutch locks it.','1st: dog clutch 1 left → D. 2nd: dog clutch 2 right → F. 3rd: 2 left → H. 4th: 3 right → J. 5th: 3 left → L. Reverse: 1 right → O through idler N.','i<sub>G1</sub> = (N<sub>B</sub>/N<sub>A</sub>)(N<sub>D</sub>/N<sub>C</sub>). The idler N doesn’t change the reverse ratio.']});
+}
+{
+let b=R(30,205,540,25)+L(30,240,570,240,'d t');for(let x=332;x<=444;x+=12)b+=R(x,199,6,6,'f');
+b+=R(110,55,50,147,'w');for(let x=112;x<158;x+=8)b+=R(x,48,5,7,'f');
+b+=R(160,140,25,62,'h2');[146,162,178].forEach(y=>b+=R(185,y,8,9,'f'));
+b+=G('193,150 243,166 243,202 193,202','w');
+b+=P('M290 95 H330 V111 H360 V95 H400 V202 H290 Z','w')+G('290,150 330,163 330,202 290,202','h');[106,120,134].forEach(y=>b+=R(282,y,8,9,'f'));
+b+=L(345,14,345,104,'th')+L(332,14,358,14,'th')+arr(300,80,252,80)+T(276,72,'slides','middle','rt');
+b+=lab(160,70,204,30,'Output gear')+lab(189,150,150,262,'Dog teeth','middle')+lab(225,190,260,262,'Outer friction cone','middle')+lab(345,40,430,30,'Selector fork')+lab(398,100,430,70,'Dog clutch (collar)')+lab(312,182,430,128,'Inner friction cone')+lab(420,202,450,176,'Spline connection')+lab(520,230,520,262,'Splined shaft','middle');
+add({u:4,t:'Synchromesh (neutral position)',ref:'Unit 4, slides 10 to 11 and Unit 5, slide 43',past:'Practice Midterm 1 · 6 points',h:280,b,
+lab:['Output gear with dog teeth and outer friction cone','Dog clutch with spline connection to the shaft and inner friction cone','Shaft with spline connection to the dog clutch','Selector fork in the collar’s groove'],
+say:['The shaft and dog clutch spin together through the spline. The output gear is not connected.','The selector fork slides the dog clutch along the shaft. The cones touch first, and friction brings the gear to the shaft’s speed.','The dog teeth then mesh, locking the gear to the shaft.','Purpose: gradual engagement, so shifting is smooth.']});
+}
+{
+const cx=200,cy=145;let b=C(cx,cy,118)+ringg(cx,cy,100,40,7);
+const pl=[-90,30,150].map(a=>[cx+66*Math.cos(a*Math.PI/180),cy+66*Math.sin(a*Math.PI/180)]);
+pl.forEach(([x,y])=>b+=gear(x,y,28,12,6,'w')+C(x,y,4,'f'));
+b+=gear(cx,cy,34,14,6,'h')+pl.map(([x,y])=>L(cx,cy,x,y,'th2')).join('')+C(cx,cy,6,'f');
+b+=lab(283.4,61.6,360,40,'Ring gear (annulus)')+lab(220,140,360,110,'Sun gear')+lab(200,104,360,80,'Planet carrier (arms)')+lab(257.2,178,360,190,'Planet gear');
+b+=T(360,235,'D<tspan class="sub">a</tspan> = D<tspan class="sub">s</tspan> + 2D<tspan class="sub">p</tspan>','start','b')+T(360,258,'N<tspan class="sub">c</tspan> = N<tspan class="sub">s</tspan> + N<tspan class="sub">a</tspan>','start','b');
+add({u:4,t:'Planetary gear set',ref:'Unit 4, slides 21 to 33',past:'',h:280,b,
+lab:['Sun gear (centre)','Planet gears on a common carrier','Ring gear (annulus) with internal teeth'],
+say:['Ring locked, sun in, carrier out: i = (N<sub>s</sub>+N<sub>a</sub>)/N<sub>s</sub> &gt; 2 (1st gear).','Sun locked, carrier in, ring out: i = N<sub>a</sub>/(N<sub>s</sub>+N<sub>a</sub>) &lt; 1 (overdrive).','Carrier locked, sun in, ring out: i = N<sub>a</sub>/N<sub>s</sub>, opposite direction (reverse). All locked: i = 1 (direct drive).']});
+}
+{
+let b=R(20,194,350,12,'f')+R(20,184,210,32,'w')+L(20,194,230,194,'d t')+L(20,206,230,206,'d t');
+b+=R(200,140,30,44,'h')+R(330,172,30,22,'h2')+R(200,100,190,40,'h')+R(330,140,30,32,'h2')+R(300,82,90,18,'w')+L(390,91,430,91)+L(430,91,430,194)+R(430,194,150,12,'f');
+b+=lab(345,82,345,40,'Ring gear (common)','middle')+lab(250,100,180,60,'Large (long) planet gears','end')+lab(345,156,470,140,'Small planet gears')+lab(215,150,120,116,'Large sun gear','end')+lab(345,185,470,180,'Small sun gear')+lab(110,216,110,250,'Large sun gear shaft','middle')+lab(290,206,290,250,'Small sun gear shaft','middle')+T(580,226,'Output (ring)','end','sm');
+add({u:4,t:'Ravigneux gearset',ref:'Unit 4, slides 38 to 45',past:'Midterm 1 · 6 points (isometric, carrier omitted)',h:270,b,
+lab:['Large and small sun gears','Large and small sun gear shafts (concentric)','Large and small planet gears','Ring gear (one, common)'],
+say:['Used in 4-speed automatic transmissions. 5 configurations: 4 forward and 1 reverse.','Clutch packs connect the input to either sun shaft. Gears change by locking and unlocking parts.','This half-section shows the same parts as the isometric view in the notes. For the exam, practise the isometric view from slide 39 too.']});
+}
+{
+const st=(x1,r1,x2,r2,lb,sub)=>C(x1,100,r1,'w')+C(x1,100,4,'f')+C(x2,100,r2,'w')+C(x2,100,4,'f')+L(x1,100-r1,x2,100-r2,'th2')+L(x1,100+r1,x2,100+r2,'th2')+T((x1+x2)/2,200,lb,'middle','b')+T((x1+x2)/2,218,sub,'middle','sm');
+let b=st(90,28,230,62,'Start: low gear','Small input, large output → reduction')+st(370,62,510,28,'Cruise: high gear','Large input, small output → overdrive');
+b+=lab(90,128,60,152,'Input pulley (engine)')+lab(230,38,260,22,'Output pulley')+lab(160,55,160,22,'Steel belt','middle');
+add({u:4,t:'CVT',ref:'Unit 4, slides 47 to 51',past:'',h:230,b,
+lab:['Input and output cone pulleys','Steel belt','Belt radius changing between the two states'],
+say:['Each pulley is two cone halves that move axially. Halves apart → belt rides lower (smaller diameter). Halves together → belt rides higher.','Gives an infinite number of ratios. The smaller pulley spins faster.']});
+}
+{
+let b=T(10,108,'Engine','start','sm')+R(10,117,50,8,'f')+R(60,48,48,146,'',4)+R(66,56,12,22,'f')+R(66,164,12,22,'f')+R(78,70,4,102,'f')+R(86,86,12,18,'h')+R(86,138,12,18,'h')+R(98,104,4,34,'f')+T(62,40,'C1','start','b')+T(84,212,'C2','start','b')+R(82,117,20,8,'f')+R(102,110,160,22,'w')+L(102,117,262,117,'d t')+L(102,125,262,125,'d t')+R(262,117,290,8,'f')+R(120,237,470,8,'f');
+[[2,150,40],[4,220,56],[5,320,64],[3,390,50],[1,480,30]].forEach(([n,x,r])=>{const Rr=120-r;b+=R(x-7,121-r,14,2*r,n%2?'h':'h2')+R(x-7,241-Rr,14,2*Rr,'w')+T(x,Math.min(350,241+Rr+16),n,'middle','b')});
+[185,355,515].forEach(x=>b+=R(x-7,222,14,38,'r'));
+b+=T(592,282,'To differential','end','sm');
+add({u:4,t:'Dual clutch transmission (DCT)',ref:'Unit 4, slides 54 to 60',past:'',h:356,b,
+lab:['Two clutches C1 and C2 in one drum','Solid inner shaft (odd gears) running through a hollow outer shaft (even gears)','Output shaft with free gears and dog clutches (red)'],
+say:['C1 drives the odd gears, C2 the even gears. The next gear is pre-selected on the other shaft.','A shift just opens one clutch while closing the other: no interruption in power, about 0.1 s.','No torque converter: 3–5% more efficient than a manual, 5–10% more than an automatic.']});
+}
+
+/* ---------- Unit 5 ---------- */
+add({u:5,t:'Belt drives',ref:'Unit 5, slides 5 to 8',past:'',h:220,
+b:C(90,100,30,'w')+C(90,100,3,'f')+C(250,100,55,'w')+C(250,100,3,'f')+L(90,70,250,45,'t2')+L(90,130,250,155,'t2')+rot(90,100,40,200,250)+rot(250,100,66,290,340)+T(170,195,'Open belt: same direction','middle','b')+C(380,100,30,'w')+C(380,100,3,'f')+C(520,100,45,'w')+C(520,100,3,'f')+L(380,70,520,145,'t2')+L(380,130,520,55,'t2')+rot(380,100,40,200,250)+rot(520,100,56,340,290)+T(450,195,'Crossed belt: reverses direction','middle','b'),
+lab:['Driver and driven pulleys','Belt (tangent lines)','Rotation arrows'],
+say:['i = D<sub>2</sub>/D<sub>1</sub> = ω<sub>1</sub>/ω<sub>2</sub>, limited to about 3 per pulley pair.','Friction drive: it can slip (overload protection) and stretches over time. Smoother and quieter than chains.']});
+{
+let b='';const xs=[80,150,220,290,360,430,500];
+[[150,220],[290,360],[430,500]].forEach(([a,c])=>b+=R(a-26,72,c-a+52,56,'',26));
+[[80,150],[220,290],[360,430]].forEach(([a,c])=>b+=R(a-22,80,c-a+44,40,'w',20));
+xs.forEach(x=>b+=C(x,100,14,'w')+C(x,100,5,'f'));
+b+=dim(80,160,150,160,'Pitch',0,16)+lab(220,86,220,40,'Roller','middle')+lab(290,100,320,40,'Pin')+lab(390,82,420,30,'Inner link (bushes)')+lab(360,124,390,190,'Outer link (pins)');
+add({u:5,t:'Roller chain',ref:'Unit 5, slides 9 to 13',past:'',h:220,b,
+lab:['Inner and outer links alternating','Pins and rollers','Pitch: roller centre to roller centre'],
+say:['Interlocking teeth mean no slip, so it’s a synchronous drive (good for timing).','Gear ratio works like a gear pair: i = N<sub>2</sub>/N<sub>1</sub>. Standard pitch is ½ in (12.7 mm). It needs lubrication.']});
+}
+add({u:5,t:'Bicycle derailleur',ref:'Unit 5, slides 15 to 20',past:'',h:265,
+b:gear(130,130,80,36,4)+C(130,130,10,'f')+[20,26,32,38,44].map(r=>C(430,110,r,'t')).join('')+C(430,110,4,'f')+L(130,46,430,78,'t2')+L(130,214,415,234,'t2')+C(445,178,10,'w')+C(420,224,10,'w')+L(430,142,437,170,'t2')+L(452,186,428,216,'t2')+L(445,178,420,224,'th')+lab(62,180,30,250,'Chainring')+lab(474,110,500,70,'Cassette (cogs)')+lab(455,178,500,170,'Guide pulley')+lab(430,224,500,220,'Idler pulley')+lab(280,62,280,30,'Chain','middle'),
+lab:['Chainring (front), cassette (rear cogs)','Guide pulley: moves sideways to guide the chain onto the next cog','Idler pulley: keeps chain tension'],
+say:['The derailleur shifts the chain across the cassette to change the ratio.','The spring-loaded idler pulley takes up chain slack. A wider gear range means it must travel further.']});
+add({u:5,t:'Disc brake',ref:'Unit 5, slides 24 to 26',past:'',h:240,
+b:C(150,125,92)+C(150,125,34,'h')+[0,72,144,216,288].map(a=>C(150+20*Math.cos(a*Math.PI/180),125+20*Math.sin(a*Math.PI/180),3,'f')).join('')+R(122,18,56,42,'h2',6)+T(150,232,'Front view','middle','sm')+R(372,30,112,92,'w',8)+R(420,40,16,170,'w')+R(404,52,16,50,'h')+R(436,52,16,50,'h')+R(380,62,24,30,'f')+L(330,77,372,77,'th2')+arr(398,48,412,48)+arr(458,48,444,48)+T(428,232,'Section through caliper','middle','sm')+lab(178,30,250,30,'Caliper')+lab(225,160,250,190,'Rotor (disc)')+lab(150,125,60,30,'Hub','end')+lab(392,78,340,110,'Piston','end')+lab(446,90,500,110,'Brake pads')+lab(340,77,330,50,'Hydraulic line','end'),
+lab:['Rotor (disc) turning with the wheel','Caliper straddling the rotor','Brake pads (friction material) and piston'],
+say:['The caliper squeezes the pads against the rotor. Kinetic energy becomes heat.','Hydraulic systems multiply the input force. Best stopping power, but the most expensive.']});
+{
+const c=[200,140],p=(r,a)=>[c[0]+r*Math.cos(a*Math.PI/180),c[1]+r*Math.sin(a*Math.PI/180)],f=q=>q.map(v=>v.toFixed(1)).join(' ');
+const band=(r1,r2,a0,a1,cl)=>P(`M${f(p(r2,a0))} A${r2} ${r2} 0 0 1 ${f(p(r2,a1))} L${f(p(r1,a1))} A${r1} ${r1} 0 0 0 ${f(p(r1,a0))} Z`,cl);
+let b=C(200,140,112,'th')+C(200,140,118,'t');
+[[110,250],[290,430]].forEach(([a0,a1])=>b+=band(82,96,a0,a1,'w')+band(96,104,a0,a1,'h'));
+b+=R(182,44,36,14,'f')+arr(184,51,172,53)+arr(216,51,228,53)+spring(158,82,242,82,7,5)+C(200,226,7,'w');
+b+=lab(218,51,340,30,'Wheel cylinder')+lab(...p(115,-30),340,60,'Drum (turns with wheel)')+lab(236,82,340,110,'Return spring')+lab(...p(100,20),340,170,'Friction lining')+lab(...p(89,40),340,210,'Brake shoe')+lab(207,226,340,250,'Anchor pin');
+add({u:5,t:'Drum brake',ref:'Unit 5, slides 27 to 29',past:'',h:270,b,
+lab:['Drum (rotating cylinder)','Two shoes with friction lining','Wheel cylinder pushing the shoes outward','Return springs pulling the shoes in'],
+say:['Pressing the pedal overcomes the springs and pushes the shoes against the inside of the drum.','Cheaper than discs and pads last longer, but less stopping power and it overheats under heavy braking. Used on pickup truck rear wheels.']});
+}
+add({u:5,t:'Rim brake (caliper)',ref:'Unit 5, slides 30 to 31',past:'',h:240,
+b:P('M272 175 V215 Q300 230 328 215 V175','t2')+R(258,175,14,30,'h')+R(328,175,14,30,'h')+PL('230,40 300,70 266,176','th2')+PL('370,40 300,70 334,176','th2')+C(300,70,7,'w')+L(230,40,370,40,'t')+L(300,40,300,14,'t')+arr(300,26,300,8)+arr(250,190,262,190)+arr(350,190,338,190)+lab(300,70,420,80,'Pivot bolt')+lab(232,42,150,60,'Brake arm','end')+lab(300,14,380,14,'Cable')+lab(342,190,420,160,'Brake pads')+lab(300,215,420,215,'Wheel rim (section)'),
+lab:['Two brake arms on a pivot','Pads clamping the sides of the rim','Cable pulling the arms'],
+say:['Pulling the cable pivots the arms so the pads clamp the rim.','Simple, cheap and light, but less stopping power and poor in wet conditions.']});
+add({u:5,t:'Plate clutch (half section)',ref:'Unit 5, slides 34 to 37',past:'',h:285,
+b:R(20,194,60,12,'f')+R(115,194,465,12,'f')+L(20,200,580,200,'d t')+R(80,40,35,160,'h')+R(122,60,8,80,'f')+R(140,60,8,80,'f')+R(130,55,10,131,'w')+R(126,180,74,14,'h2')+R(156,55,30,95,'h2')+P('M196 48 L236 170','th')+C(206,72,3.5,'f')+P('M115 30 H222 L236 56','t2')+R(232,168,26,24,'w')+arr(300,180,262,180)+T(304,172,'fork','start','rt')+lab(180,30,380,26,'Housing (cover)')+lab(98,60,380,58,'Flywheel (engine side)')+lab(126,70,380,92,'Friction material (both sides)')+lab(171,110,380,126,'Pressure plate')+lab(226,140,380,160,'Diaphragm spring')+lab(160,187,160,240,'Clutch plate (hub on spline)','middle')+lab(245,192,300,236,'Release bearing')+lab(470,206,470,262,'Transmission input shaft (splined)','middle')+T(20,224,'From engine','start','sm'),
+lab:['Flywheel on the engine side','Clutch plate with friction material on both sides, splined to the input shaft','Pressure plate, diaphragm spring, housing'],
+say:['Pedal up: springs clamp the clutch plate between the pressure plate and flywheel, so torque passes by friction.','Pedal down: the fork pushes the diaphragm spring’s inner circle, which pulls the pressure plate back and frees the clutch plate.','Smooth, gradual engagement. The friction material wears and needs replacing.']});
+{
+const c=170,cy=150,p=(r,a)=>[c+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)],f=q=>q.map(v=>v.toFixed(1)).join(' ');let s=C(c,cy,122,'th');
+for(let k=0;k<3;k++){const a0=k*120+12,a1=k*120+108;s+=P(`M${f(p(104,a0))} A104 104 0 0 1 ${f(p(104,a1))} L${f(p(84,a1))} A84 84 0 0 0 ${f(p(84,a0))} Z`,'w')+P(`M${f(p(109,a0+3))} A109 109 0 0 1 ${f(p(109,a1-3))}`,'r th');
+const b0=a1-6,b1=a1+18,pts=[];for(let i=0;i<=8;i++){const a=b0+(b1-b0)*i/8,r=(i==0||i==8)?84:(i%2?70:80);pts.push(f(p(r,a)).replace(' ',','))}s+=PL(pts.join(' '),'t');s+=L(...p(26,k*120+60),...p(84,k*120+60),'d t')}
+s+=C(c,cy,24,'h')+C(c,cy,6,'f');
+s+=lab(...p(109,-80),340,40,'Friction material')+lab(...p(122,-40),340,80,'Outer drum → output')+lab(...p(94,-20),340,150,'Shoe')+lab(c+10,cy+10,340,210,'Hub → input shaft')+lab(...p(77,113),340,250,'Spring');
+add({u:5,t:'Centrifugal clutch',ref:'Unit 5, slides 39 to 40',past:'Practice Midterm 2 · 4 points',h:290,b:s,
+lab:['Springs','Friction material on the shoes','Outer drum (output) and inner hub (input)'],
+say:['The input shaft turns a disc made of separate shoes held in by springs and lined with friction material.','As speed rises, centrifugal force overcomes the springs and the shoes move out to contact the drum.','The drum is connected to the output and is driven once the shoes engage. Used in chainsaws, lawn mowers, go-karts, scooters and mopeds.']});
+}
+add({u:5,t:'Dog clutch',ref:'Unit 5, slides 41 to 42',past:'',h:200,
+b:R(60,100,480,14)+R(150,40,22,134,'w')+R(172,78,10,12,'f')+R(172,124,10,12,'f')+R(260,70,26,74,'h2')+R(250,82,10,12,'f')+R(250,120,10,12,'f')+arr(273,160,220,160)+lab(150,48,140,22,'Gear (free on shaft)','end')+lab(177,84,210,40,'Teeth')+lab(286,72,330,40,'Dog clutch collar')+lab(450,114,450,150,'Splined shaft','middle')+T(246,178,'slides to engage','middle','rt'),
+lab:['Gear with dog teeth','Collar with matching teeth on a splined shaft'],
+say:['Meshing teeth lock the parts together: no slip, minimal heat, no friction material to replace.','Speeds must be matched first, so it can’t engage from rest or at high speed. That’s why manual gearboxes add synchro cones.']});
+add({u:5,t:'Hydraulic system (Pascal’s law)',ref:'Unit 5, slides 45 to 58',past:'',h:252,
+b:P('M80 104 V210 H460 V124 H300 V180 H120 V104 Z','h2')+P('M80 50 V210 H460 V70 M300 70 V180 H120 V50','t2')+R(80,90,40,14,'f')+R(300,110,160,14,'f')+arr(100,40,100,86)+T(110,48,'F<tspan class="sub">1</tspan>','start','rt')+R(350,80,60,30,'h')+arr(380,76,380,40,'k2')+T(392,48,'F<tspan class="sub">2</tspan>','start')+lab(100,97,40,140,'A₁','end')+lab(440,117,500,100,'A₂')+lab(380,190,380,226,'Incompressible fluid','middle')+T(480,160,'P = F₁/A₁ = F₂/A₂','start','b')+T(480,182,'A₁d₁ = A₂d₂','start'),
+lab:['Small piston (A₁) with input F₁','Large piston (A₂) with output F₂','Connected fluid'],
+say:['Pascal’s law: pressure is the same everywhere in a confined fluid, so F<sub>2</sub> = F<sub>1</sub>(A<sub>2</sub>/A<sub>1</sub>).','The trade-off is displacement: the volume moved is equal, so the large piston moves less.']});
+
+/* ---------- Unit 6 ---------- */
+add({u:6,t:'Cams and followers',ref:'Unit 6, slides 3 to 6',past:'',h:300,
+b:C(150,170,50,'d t')+P('M100 170 A50 50 0 0 0 200 170 L168 98 Q150 80 132 98 Z','h')+C(150,170,6,'f')+rot(150,170,70,150,100)+L(150,68,150,16,'th')+R(136,30,28,16,'h2')+C(150,78,10,'w')+arr(186,62,186,28)+arr(186,40,186,74)+lab(164,38,215,22,'Follower')+lab(162,90,215,100,'Lobe (rise)')+lab(150,170,215,190,'Camshaft')+lab(118,206,40,258,'Base circle')+T(150,290,'Disk (radial) cam','middle','b')+G('330,230 330,200 400,200 440,160 480,160 520,200 580,200 580,230','h')+L(460,158,460,70,'th')+R(446,80,28,16,'h2')+G('452,150 468,150 460,160','f')+arr(420,246,500,246)+arr(496,110,496,80)+arr(496,90,496,120)+lab(468,100,520,70,'Follower')+lab(360,215,340,170,'Cam plate','end')+T(455,290,'Linear (translational) cam','middle','b'),
+lab:['Disk cam with lobe and base circle on a camshaft','Follower riding on the cam surface, with a guide','Linear cam: flat profiled plate moving side to side'],
+say:['A cam turns continuous input motion into intermittent output motion: dwell, rise and return.','Disk cam: the follower moves perpendicular to the cam’s axis (camshaft lobes). Linear cam: the follower moves perpendicular to the plate’s travel (key tumbler lock).']});
+{
+const panel=(x,n,name,sub,py,iv,ev,dir,spark)=>{let s=L(x+45,50,x+45,170)+L(x+105,50,x+105,170)+L(x+45,50,x+57,50)+L(x+69,50,x+81,50)+L(x+93,50,x+105,50);
+const v=(vx,open)=>{const y=open?62:52;return L(vx,18,vx,y,'t2')+L(vx-9,y,vx+9,y,'th')};
+s+=v(x+63,iv)+v(x+87,ev)+R(x+47,py,56,26,'h');
+const cp=dir<0?[x+75,186]:[x+95,206];s+=C(x+75,206,20,'t')+L(x+75,py+18,...cp,'th2')+C(...cp,3,'f')+C(x+75,py+18,3,'f');
+s+=dir>0?arr(x+125,90,x+125,130):arr(x+125,130,x+125,90);
+if(iv)s+=arr(x+63,8,x+63,20,'k2');if(ev)s+=arr(x+87,22,x+87,8,'k2');
+if(spark)s+=G(`${x+75},${py-18} ${x+79},${py-10} ${x+87},${py-12} ${x+81},${py-6} ${x+85},${py} ${x+75},${py-4} ${x+65},${py} ${x+69},${py-6} ${x+63},${py-12} ${x+71},${py-10}`,'r');
+return s+T(x+75,252,n+'. '+name,'middle','b')+T(x+75,270,sub,'middle','sm')};
+const b=panel(0,1,'Intake','Intake valve open',95,1,0,1,0)+panel(150,2,'Compression','Both valves closed',70,0,0,-1,0)+panel(300,3,'Ignition','Spark: power stroke',95,0,0,1,1)+panel(450,4,'Exhaust','Exhaust valve open',70,0,1,-1,0);
+add({u:6,t:'Four-stroke engine cycle',ref:'Unit 6, slides 7 to 8',past:'',h:280,b,
+lab:['Cylinder, piston, connecting rod, crankshaft','Intake (left) and exhaust (right) valves','Piston direction and valve state for each stroke'],
+say:['Intake: air drawn in. Compression: air compressed. Ignition: fuel injected and ignited, driving the piston down. Exhaust: gases pushed out.','The linear motion of the piston becomes rotation of the crankshaft. A two-stroke engine combines strokes 1 and 2, and 3 and 4.']});
+}
+{
+const cam=(x,y)=>P(`M${x-10} ${y} A10 10 0 0 0 ${x+10} ${y} L${x+4} ${y-16} Q${x} ${y-20} ${x-4} ${y-16} Z`,'h');
+const val=(x,y1,y2)=>L(x,y1,x,y2,'t2')+L(x-10,y2,x+10,y2,'th');
+let b=R(10,120,180,60,'t')+cam(40,200)+L(40,180,55,48,'t2')+C(80,40,4,'f')+L(55,48,108,32,'th2')+val(108,34,135)+T(100,222,'OHV','middle','b')+T(100,240,'Cam in block, pushrods','middle','sm');
+b+=R(210,90,180,60,'t')+cam(300,40)+L(300,44,262,70,'th2')+L(300,44,338,70,'th2')+val(262,70,140)+val(338,70,140)+T(300,222,'SOHC','middle','b')+T(300,240,'One cam, rocker arms','middle','sm');
+b+=R(410,90,180,60,'t')+cam(462,40)+cam(538,40)+val(462,54,140)+val(538,54,140)+T(500,222,'DOHC','middle','b')+T(500,240,'Two cams: intake and exhaust','middle','sm');
+add({u:6,t:'Camshaft arrangements',ref:'Unit 6, slides 9 to 12',past:'',h:250,b,
+lab:['Cam position (in block or overhead)','Pushrods and rocker arms where used','Valves'],
+say:['OHV: one camshaft below the heads works the valves through pushrods. SOHC: one cam over the head works both valves through rocker arms. DOHC: two cams per bank, one for intake and one for exhaust.','Valve float: at high RPM the springs can’t close the valves fast enough. A desmodromic valve closes them with a cam.']});
+}
+{
+let b=L(226,60,226,170)+L(274,60,274,170);for(let y=64;y<170;y+=10)b+=L(226,y,218,y+8,'t')+L(274,y,282,y+8,'t');
+b+=R(230,106,40,28,'w')+L(250,240,340,240,'th')+L(340,240,250,120,'th')+fpin(250,240)+pin(340,240)+pin(250,120)+rot(250,240,40,250,330);
+b+=lab(300,240,390,272,'Input: crank (3)')+lab(300,180,390,180,'Coupler: connecting rod (2)')+lab(268,112,390,100,'Output: piston, slider (1)')+lab(222,80,160,60,'Ground: cylinder (0)','end');
+b+=T(20,186,'n = 4,  g = 4,  each f = 1','start','sm')+T(20,208,'m = 3(4 − 4 − 1) + 4 = 1','start','b')+T(20,228,'→ linkage','start','sm');
+add({u:6,t:'Slider-crank kinematic diagram (engine)',ref:'Unit 6, slides 16 to 17',past:'Practice Midterm 2 · 4 points (crank horizontal)',h:290,b,
+lab:['Input link: crank','Coupler link: connecting rod','Output link: piston as a slider in the cylinder','Ground link: cylinder walls, pin joints as circles'],
+say:['Gruebler: m = 3(n − g − 1) + Σf = 3(4 − 4 − 1) + 4 = 1, so it’s a linkage.','The piston is a sliding link with one pin joint, the crankshaft a rotating link, and the connecting rod joins them.']});
+}
+{
+let b=L(100,200,420,200,'d t')+fpin(100,200)+fpin(420,200)+L(100,200,140,120,'th')+L(140,120,360,80,'th')+L(360,80,420,200,'th')+pin(140,120)+pin(360,80)+P('M60 200 A40 40 0 1 1 100 240','r')+`<path d="M100 240 L101 240" class="k r" marker-end="url(#ar)"/>`+P('M455 150 A50 50 0 0 0 430 130','r')+`<path d="M432 131 L430 130" class="k r" marker-end="url(#ar)"/>`;
+b+=lab(116,168,92,140,'Input (crank)','end')+lab(250,100,250,50,'Coupler link','middle')+lab(392,142,470,110,'Output link (rocker)')+lab(260,200,260,250,'Fixed link (ground)','middle');
+add({u:6,t:'Four-bar linkage',ref:'Unit 6, slides 23 to 31',past:'',h:270,b,
+lab:['Input, coupler, output and fixed links','Ground pivots with hatching','Which links crank (360°) and which rock'],
+say:['Grashof: s + l &lt; p + q is Type 1. Shortest link as the base gives a double crank; shortest link attached to the base gives a crank-rocker.','s + l &gt; p + q is Type 2 (no link fully rotates: double rocker). s + l = p + q is Type 3 (it can flatten).']});
+}
+{
+let b=fpin(40,180)+fpin(160,180)+L(40,180,60,100,'th')+L(60,100,140,90,'th')+L(140,90,160,180,'th')+pin(60,100)+pin(140,90)+T(100,232,'Linkage: m = 1','middle','b')+T(100,250,'n = 4, g = 4','middle','sm');
+b+=fpin(240,180)+fpin(360,180)+L(240,180,300,90,'th')+L(360,180,300,90,'th')+pin(300,90)+T(300,232,'Structure: m = 0','middle','b')+T(300,250,'n = 3, g = 3','middle','sm');
+b+=fpin(440,180)+fpin(560,180)+L(440,180,440,90,'th')+L(440,90,560,90,'th')+L(560,90,560,180,'th')+L(440,180,560,90,'th')+L(560,180,440,90,'th')+pin(440,90)+pin(560,90)+T(500,232,'Statically indeterminate','middle','b')+T(500,250,'m &lt; 0 (e.g. a truss)','middle','sm');
+add({u:6,t:'Mobility categories',ref:'Unit 6, slides 35 to 37',past:'',h:260,b,
+lab:['Ground pins with hatching','Links as lines, pin joints as circles'],
+say:['m = 3(n − g − 1) + Σf. Count ground as one link. Where three links meet at one pin, count two joints.','m ≥ 1 is a linkage (can move). m = 0 is a structure. m &lt; 0 is statically indeterminate (over-constrained).']});
+}
+{
+let b=ground(40,280,470)+fpin(260,90)+L(252,110,228,280,'d t')+L(268,110,292,280,'d t')+L(100,90,400,90,'th')+P('M100 60 Q80 90 100 120','th')+fpin(370,240)+L(370,240,430,240,'th')+L(430,240,400,90,'th')+pin(430,240)+pin(400,90)+L(90,120,90,270,'d t')+rot(370,240,34,200,140)+P('M70 70 Q60 90 70 110','r')+`<path d="M70 110 L71 111" class="k r" marker-end="url(#ar)"/>`;
+b+=lab(400,240,450,214,'Crank (input, motor)')+lab(415,165,450,150,'Pitman arm (coupler)')+lab(180,90,180,40,'Walking beam (output, rocks)','middle')+lab(260,96,330,60,'Pivot on stand (ground)')+lab(90,200,70,200,'To well','end');
+b+=T(40,312,'n = 4, g = 4: m = 3(4 − 4 − 1) + 4 = 1 → linkage (crank-rocker)','start','sm');
+add({u:6,t:'Oil pumpjack kinematic diagram',ref:'Unit 6, slide 26',past:'Practice Midterm 2 · 3 points (part of a 12-point question)',h:322,b,
+lab:['Crank (input) on a ground pivot','Pitman arm (coupler)','Walking beam (output) pivoting on the stand','Ground: base and stand'],
+say:['It’s a four-bar crank-rocker. The motor turns the crank, the beam rocks, and the horsehead moves the well rod up and down.','For “to scale” questions: draw the links at the given lengths and show the arcs you swung with your compass.']});
+}
+
+/* ---------- Unit 7 ---------- */
+{
+const T0=[300,158],U=[230,40],n=[0.86,-0.51],pp=(p,k)=>[p[0]+k*n[0],p[1]+k*n[1]].map(v=>v.toFixed(1)).join(',');
+let b=R(60,170,238,30,'h')+R(312,170,238,30,'h')+P('M298 170 Q305 184 312 170','f')+P('M190 170 Q240 158 290 170','h2')+P('M195 166 Q240 152 288 166','t2')+G([pp(T0,9),pp(U,9),pp(U,-9),pp(T0,-9)].join(' '),'h2')+L(...T0,...U,'th')+R(210,14,40,30,'w',4)+PL('300,158 304,162 299,165 305,169','r')+P('M262 150 Q300 118 342 150','d t')+R(470,30,90,44,'w',4)+T(515,57,'Power','middle','sm')+P('M470 50 H260 V28','d t')+P('M515 74 V185 H550','d t');
+b+=lab(230,20,170,20,'Electrode holder','end')+lab(266,95,150,100,'Flux coating','end')+lab(248,70,150,70,'Wire core (filler)','end')+lab(330,142,380,120,'Shielding gas')+lab(305,176,380,240,'Weld pool')+lab(240,160,180,240,'Slag (chipped off)','middle')+lab(500,190,500,240,'Workpiece','middle');
+add({u:7,t:'Arc (stick) welding',ref:'Unit 7, slides 5 to 8',past:'',h:262,b,
+lab:['Electrode: wire core (filler metal) with flux coating','Arc, weld pool, shielding gas','Workpiece and power source'],
+say:['Current arcs between the electrode and workpiece. The heat melts the core into a weld pool, and the flux melts into a gas shield.','MIG: machine-fed wire and bottled inert gas, no slag. TIG: fixed tungsten electrode, hand-fed rod, best quality but most skill.']});
+}
+{
+let tp='40,110',bt='40,170';for(let k=0;k<6;k++){const x=40+58*k;tp+=` ${x+29},60 ${x+58},110`;bt+=` ${x+29},220 ${x+58},170`}
+let b=PL(tp)+PL(bt)+L(40,110,40,170)+L(388,110,388,170)+L(40,85,388,85,'d t')+L(40,195,388,195,'d t');
+[60,85,110,170,195,220].forEach(y=>b+=L(392,y,y==85||y==195?466:y==110||y==170?506:426,y,'t'));
+b+=dim(420,60,420,220,'')+dim(460,85,460,195,'')+dim(500,110,500,170,'')+T(420,244,'Major diameter','middle','sm')+T(460,262,'Pitch diameter','middle','sm')+T(500,280,'Minor diameter','middle','sm');
+b+=dim(127,44,185,44,'Pitch',0,-6)+L(127,48,127,58,'t')+L(185,48,185,58,'t')+dim(243,60,243,110,'')+T(243,132,'Thread depth','middle','sm')+P('M204 92.7 A20 20 0 0 1 224 92.7','t')+T(214,84,'60°','middle','it')+lab(301,60,330,30,'Crest')+lab(272,110,300,140,'Root');
+add({u:7,t:'Thread terminology',ref:'Unit 7, slides 25 to 30',past:'',h:290,b,
+lab:['Major, minor and pitch diameters','Pitch (crest to crest)','Thread depth and thread angle'],
+say:['Pitch diameter is where the thread thickness equals the space between threads, about halfway between the major and minor diameters.','Threads per inch is the inverse of pitch. A finer thread gives a larger MA.']});
+}
+{
+const th=(x,y1,y2,w)=>{let s='';for(let y=y1;y<y2;y+=8)s+=L(x-w,y+4,x+w,y,'t');return s};
+let b='';
+b+=R(30,30,40,20,'w')+R(40,50,20,125,'w')+th(50,120,175,10)+R(28,140,44,20,'h');
+b+=R(132,30,36,22,'w')+R(138,52,24,80,'w')+R(143,132,14,45,'w')+th(150,132,177,7);
+b+=R(233,30,34,28,'w')+R(244,36,12,14,'d t')+R(242,58,16,117,'w')+th(250,100,175,8);
+b+=G('328,30 372,30 358,50 342,50','w')+R(342,50,16,125,'w')+th(350,100,175,8);
+b+=R(440,80,20,50,'w')+th(450,80,130,10)+R(445,80,10,10,'d t');
+b+=R(542,40,16,135,'w')+th(550,40,80,8)+th(550,135,175,8);
+[['Hex bolt',50],['Shoulder bolt',150],['SHCS',250],['FHCS',350],['Set screw',450],['Stud',550]].forEach(([n,x])=>b+=T(x,204,n,'middle','b'));
+[['with nut',50],['locates',150],['socket head',250],['flush head',350],['locks shaft',450],['threaded rod',550]].forEach(([n,x])=>b+=T(x,222,n,'middle','sm'));
+add({u:7,t:'Threaded fasteners',ref:'Unit 7, slides 31 to 34',past:'',h:232,b,
+lab:['Head shape and drive','Threaded and plain portions'],
+say:['Bolts take a nut; screws thread directly into the part.','A shoulder bolt’s smooth shoulder locates precisely in a hole or bushing. A set screw has no head and locks shaft rotation.']});
+}
+{
+const th=(x,y1,y2,w)=>{let s='';for(let y=y1;y<y2;y+=8)s+=L(x-w,y+4,x+w,y,'t');return s};
+let b=R(40,60,95,40,'h')+R(165,60,95,40,'h')+R(40,100,100,70,'h')+R(160,100,100,70,'h')+L(140,100,140,150,'t')+L(160,100,160,150,'t')+L(140,150,160,150,'t')+R(128,36,44,24,'w')+R(141,60,18,85,'w')+th(150,100,145,9)+T(150,200,'Option A','middle','b')+T(150,218,'Clearance hole on top,','middle','sm')+T(150,234,'threaded hole below','middle','sm');
+b+=R(360,60,95,40,'h')+R(485,60,95,40,'h')+R(360,100,95,70,'h')+R(485,100,95,70,'h')+R(448,36,44,24,'w')+R(461,60,18,140,'w')+th(470,160,200,9)+R(446,172,48,20,'w')+T(470,226,'Option B','middle','b')+T(470,244,'Clearance holes throughout, nut below','middle','sm');
+b+=lab(162,80,210,30,'Clearance hole')+lab(156,130,262,190,'Threaded hole')+lab(494,182,530,200,'Nut');
+add({u:7,t:'Joining two parts with a fastener',ref:'Unit 7, slide 40',past:'',h:254,b,
+lab:['Clearance hole (bigger than the fastener)','Threaded hole or nut'],
+say:['Option A: the screw passes freely through the top part and threads into the bottom part.','Option B: both holes are clearance, and a nut clamps from below.']});
+}
+{
+const plates=x=>R(x+30,90,62,20,'h')+R(x+108,90,62,20,'h')+R(x+30,110,62,20,'h2')+R(x+108,110,62,20,'h2');
+const v=(x,y)=>PL(`${x+97},${y} ${x+100},${y+4} ${x+103},${y}`,'t');
+let b=plates(0)+R(80,82,40,8,'w')+R(92,90,16,60,'w')+R(97,20,6,136,'f')+R(93,150,14,8,'f')+v(0,98)+T(100,210,'1. Insert','middle','b')+T(100,228,'through the plates','middle','sm');
+b+=plates(200)+R(280,82,40,8,'w')+R(292,90,16,40,'w')+P('M292 130 Q282 140 290 150 H310 Q318 140 308 130','w')+R(297,10,6,130,'f')+R(293,140,14,8,'f')+arr(300,24,300,2)+T(300,210,'2. Pull mandrel','middle','b')+T(300,228,'sleeve deforms behind','middle','sm');
+b+=plates(400)+R(480,82,40,8,'w')+R(492,90,16,40,'w')+P('M492 130 Q482 140 490 150 H510 Q518 140 508 130','w')+R(497,100,6,40,'f')+R(493,140,14,8,'f')+R(497,14,6,60,'f')+PL('497,74 500,78 503,74','t')+T(500,210,'3. Snap off','middle','b')+T(500,228,'mandrel breaks at notch','middle','sm');
+b+=lab(100,30,150,30,'Mandrel')+lab(108,140,160,165,'Sleeve')+lab(103,100,170,62,'Notch')+lab(60,100,30,175,'Plates','start');
+add({u:7,t:'Blind rivet: three stages',ref:'Unit 7, slide 35',past:'Practice Midterm 2 · 6 points',h:240,b,
+lab:['Mandrel and sleeve (label both in at least one sketch)','The two plates being joined','The notch on the mandrel'],
+say:['1. The rivet is inserted through holes in the plates.','2. The rivet gun pulls the mandrel, plastically deforming the sleeve from the back side.','3. The mandrel snaps off at the notch and is discarded. Application: airplane wings and fuselage.']});
+}
+{
+let b=R(40,60,180,40,'h')+R(40,100,180,40,'h2')+R(120,48,20,104,'w')+T(130,180,'Dowel pin','middle','b')+T(130,198,'Holes drilled together for alignment','middle','sm');
+b+=R(320,50,90,30,'h')+R(450,50,90,30,'h')+R(410,50,40,30,'w')+L(414,50,414,80,'t')+L(446,50,446,80,'t')+R(320,110,220,40,'h2')+P('M418 110 V96 Q418 88 430 84 Q442 88 442 96 V110','w')+L(418,110,418,150,'t')+L(442,110,442,150,'t')+arr(500,40,500,24,'k2')+T(430,180,'Bullet-nose locating pin','middle','b')+T(430,198,'Chamfered tip and bushing for repeatable fit','middle','sm')+lab(412,60,360,30,'Bushing','end')+lab(440,92,500,94,'Locating pin');
+add({u:7,t:'Dowel and locating pins',ref:'Unit 7, slides 36 to 38',past:'',h:210,b,
+lab:['Pin passing through both parts','Bushing (locating pin)'],
+say:['A dowel’s tight diameter tolerance gives accurate relative position. Undersize pins give a slide fit; oversize pins give an interference fit.','Bullet-nose pins let a removable plate go back in exactly the same place.']});
+}
+
+/* ---------- Unit 8 ---------- */
+{
+const c=[150,150],p=(r,a)=>[c[0]+r*Math.cos(a*Math.PI/180),c[1]+r*Math.sin(a*Math.PI/180)];
+let b=C(150,150,110,'h')+C(150,150,92,'w')+C(150,150,60,'h2')+C(150,150,42,'w')+C(150,150,76,'d t');
+for(let k=0;k<10;k++){const [x,y]=p(76,k*36+18);b+=C(x,y,14,'w')}
+b+=C(150,150,2,'f')+lab(...p(101,-60),300,40,'Outer ring')+lab(...p(76,-18),300,85,'Ball')+lab(...p(76,0),300,120,'Cage (retainer)')+lab(...p(51,40),300,225,'Inner ring')+lab(165,160,300,180,'Bore');
+b+=R(455,40,70,28,'h')+R(455,102,70,28,'h2')+C(490,85,17,'w')+R(455,170,70,28,'h2')+R(455,232,70,28,'h')+C(490,215,17,'w')+L(440,150,540,150,'d t')+arr(490,6,490,36)+T(500,18,'Radial','start','rt')+arr(566,116,528,116)+T(566,106,'Axial','end','rt')+T(490,284,'Section','middle','sm');
+add({u:8,t:'Ball bearing',ref:'Unit 8, slides 4 and 9 to 11',past:'Practice Midterm 2 · 4 points',h:292,b,
+lab:['Outer ring and inner ring (races)','Balls held apart by the cage (separator or retainer)','Bore (fits the shaft)'],
+say:['A ball bearing supports both radial and axial loads.','Rolling point contact means low friction and high speed, but high contact stress. Lubrication and seals are critical.']});
+}
+{
+let b='';const rings=x=>R(x+15,40,90,22,'h')+R(x+15,98,90,22,'h2');
+b+=P('M20 70 V50 H35 V70 H120 V90 H20 Z','h')+R(10,90,120,30,'w')+L(4,135,136,135,'d t')+T(70,170,'Plain (bushing)','middle','b')+T(70,188,'Sliding','middle','sm');
+b+=rings(118)+C(178,80,17,'w')+T(178,170,'Ball','middle','b')+T(178,188,'Point contact','middle','sm');
+b+=rings(236)+R(278,63,36,34,'w')+T(296,170,'Roller','middle','b')+T(296,188,'Line contact','middle','sm');
+b+=G('369,40 459,40 459,52 369,74','h')+G('369,120 459,120 459,104 369,88','h2')+G('396,72 434,58 440,90 402,104','w')+T(414,170,'Tapered roller','middle','b')+T(414,188,'Radial + axial','middle','sm');
+b+=rings(472)+R(492,68,80,24,'w')+T(532,170,'Needle','middle','b')+T(532,188,'Long, thin rollers','middle','sm');
+add({u:8,t:'Bearing types',ref:'Unit 8, slides 5 to 16',past:'',h:200,b,
+lab:['Inner and outer rings, rolling element shape','For plain bearings: the bushing (straight or flanged) around the shaft'],
+say:['Plain: sliding, highest friction, lowest speed, cheapest. Ball: rolling point contact, low friction. Roller: line contact, more load capacity.','Tapered rollers take radial and axial loads. Needle rollers fit tight spaces.']});
+}
+
+/* ---------- Unit 9 ---------- */
+{
+let b=R(20,110,60,60,'w',4)+T(50,145,'Motor','middle','sm')+L(80,140,110,140,'th')+L(20,60,420,60);
+[120,240,360].forEach((s,k)=>{b+=R(s-10,124,20,32,'h2')+R(s-10,84,20,40,'w')+C(s,104,3,'f')+R(s-14,66,28,18,'h')+PL(`${s},104 ${s+40},104 ${s+40},140 ${s+110},140`,'t2')+T(s,200,'Stage '+(k+1),'middle','b')});
+b+=L(110,140,120,140,'th')+G('470,120 530,128 530,152 470,160','h')+L(450,140,470,140,'th');
+b+=R(340,8,64,8,'f')+spring(372,16,372,44,4,6)+R(352,44,40,8,'h2')+C(372,58,6,'w');
+b+=lab(404,12,440,12,'Clutch collar')+lab(378,30,440,34,'Spring')+lab(378,58,440,58,'Steel ball in notch')+lab(372,76,440,82,'Ring gear (stage 3)')+lab(530,140,560,180,'Chuck','end')+lab(118,128,100,24,'Sun (input)','end')+lab(170,104,200,24,'Carrier (output)');
+add({u:9,t:'Cordless drill gearbox and clutch',ref:'Unit 9, slides 12 to 26',past:'',h:240,b,
+lab:['Three planetary stages in series','Sun in, carrier out at each stage','Stage 3 ring held by spring-loaded balls (clutch)'],
+say:['Each stage cuts speed and raises torque. Stage 1’s carrier drives stage 2’s sun.','When torque exceeds the collar setting, the balls roll out of the ring gear notches. The ring spins and the chuck stops.']});
+}
+{
+let b=P('M40 48 Q300 30 560 72','t2')+P('M40 252 Q300 270 560 228','t2')+P('M120 104 L300 122 L360 118 L470 108 L540 150','t2')+P('M120 196 L300 178 L360 182 L470 192 L540 150','t2')+L(70,150,520,150,'th');
+b+=R(82,50,12,200,'h');
+for(let x=130;x<=290;x+=16){const h=48-(x-130)*0.16;b+=L(x,150-h,x,150+h,'t')}
+b+=R(304,128,52,44,'w')+G('318,160 324,144 330,160','r')+G('330,160 336,140 342,160','r');
+for(let x=372;x<=460;x+=16){const h=32+(x-372)*0.12;b+=L(x,150-h,x,150+h,'t')}
+b+=arr(110,76,420,82)+arr(110,224,420,218);
+b+=lab(88,60,60,22,'Fan','end')+lab(260,79,260,22,'Bypass air','middle')+lab(210,122,180,270,'Compressor','middle')+lab(330,170,330,270,'Combustor','middle')+lab(420,118,440,22,'Turbine')+lab(520,150,560,270,'Exhaust nozzle','end')+T(66,166,'Shaft','end','sm');
+add({u:9,t:'Turbofan jet engine',ref:'Unit 9, slides 28 to 41',past:'',h:292,b,
+lab:['Fan and bypass duct','Core: compressor → combustor → turbine','Exhaust nozzle, shaft linking turbine to fan and compressor'],
+say:['The fan draws air in; bypass air goes around the core. The compressor’s stages (rotor blades + stationary vanes) raise pressure.','The combustor mixes fuel and burns it continuously. The turbine extracts energy to drive the fan and compressor, and exhaust leaves through the nozzle to make thrust.']});
+}
+
+
+{
+const UN={1:'Unit 1 · Design and simple machines',2:'Unit 2 · Shafts and couplings',3:'Unit 3 · Gears',4:'Unit 4 · Transmissions',5:'Unit 5 · Drives, brakes, clutches and hydraulics',6:'Unit 6 · Mechanisms',7:'Unit 7 · Connections',8:'Unit 8 · Bearings',9:'Unit 9 · Machine design'};
+let only=false;
+function render(){
+const list=SK.map((s,i)=>({...s,i})).filter(s=>!only||s.past);
+let toc='',cards='',u=0;
+list.forEach(s=>{if(s.u!==u){u=s.u;toc+=`<li class="u">${UN[u]}</li>`;cards+=`<h2 class="unit">${UN[u]}</h2>`}
+toc+=`<li><span class="n">${s.i+1}</span><a href="#d${s.i+1}">${s.t}</a>${s.past?' <span class="past-mark">✓</span>':''}</li>`;
+cards+=`<article class="card" id="d${s.i+1}"><header><span class="no">${s.i+1}.</span><h3>${s.t}</h3><p class="meta">${s.ref}</p>${s.past?`<p class="past">Asked before: ${s.past}</p>`:''}</header><div class="fig">${S(s.h,s.b,s.t)}</div><div class="notes"><div><h4>Label</h4><ul>${s.lab.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Write</h4><ul>${s.say.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></article>`});
+document.getElementById('toc').innerHTML=toc;document.getElementById('cards').innerHTML=cards;
+const np=SK.filter(s=>s.past).length;
+document.getElementById('filter').innerHTML=`<button class="chip ${only?'':'on'}" data-f="0">All ${SK.length} diagrams</button><button class="chip ${only?'on':''}" data-f="1">Only the ${np} asked before</button>`}
+document.getElementById('filter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;only=b.dataset.f==='1';render()});
+render();
+}
+</script>
+</body>
+</html>
