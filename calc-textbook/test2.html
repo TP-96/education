@@ -6,58 +6,33 @@
 <title>Test 2 Practice</title>
 <meta name="description" content="MATH 2Z03 Test 2 review: drills and timed mock tests for 3.6, 3.8, 3.9, 4.1 to 4.3.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
 <style>
 /* Layout: a quiet reading app. Plain page, slim text-only sidebar, one narrow reading column,
    one calm accent. Extra detail lives behind dropdowns. */
 :root {
-  --bg: #ffffff;
-  --paper: #ffffff;
-  --ink: #202124;
-  --muted: #6b6e76;
-  --faint: #9a9da5;
-  --line: #ececef;
-  --line-2: #dfe0e4;
-  --soft: #f6f7f9;
-  --accent: #34588f;        /* the one accent: calm ink blue */
-  --accent-2: #284676;
-  --accent-ink: #ffffff;
-  --accent-soft: #eef2f8;
-  --btn: #34588f;
-  --btn-ink: #ffffff;
-  --gold: #8a6a1c;
-  --gold-hi: #8a6a1c;
-  --gold-soft: #faf6ec;
-  --ok: #2c7a51;
-  --ok-soft: #eef7f1;
-  --bad: #b2402f;
-  --bad-soft: #fbefed;
-  --plot-grid: #eff0f3;
-  --plot-axis: #9a9da5;
-  --c1: #34588f; --c2: #c0663a; --c3: #8a6a1c; --c4: #2c7a51;
-  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --f-ui: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --bg: #fbfaf7; --paper: #fbfaf7; --ink: #1f1f1f; --muted: #6f6d67; --faint: #9b988f;
+  --line: #e4e1da; --line-2: #cfcbc2; --soft: #f3f1ec;
+  --accent: #1f4f99; --accent-2: #173d78; --accent-ink: #ffffff; --accent-soft: #eef2f8;
+  --btn: #1f4f99; --btn-ink: #ffffff;
+  --gold: #8a6a1c; --gold-hi: #8a6a1c; --gold-soft: #f7f2e6;
+  --ok: #2d6a3e; --ok-soft: #edf4ee; --bad: #a1322a; --bad-soft: #f8ecea;
+  --plot-grid: #ece9e2; --plot-axis: #9b988f;
+  --c1: #1f4f99; --c2: #b5562b; --c3: #8a6a1c; --c4: #2d6a3e;
+  --f-display: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-body: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-ui: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --rail: 260px;
-  --col: 680px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #151618; --paper: #151618; --ink: #e6e6e9; --muted: #9c9ea6; --faint: #6f727a;
-    --line: #25272b; --line-2: #2f3237; --soft: #1c1e21;
-    --accent: #9fb9e3; --accent-2: #bccdec; --accent-ink: #151618; --accent-soft: #1f2632; --btn: #9fb9e3; --btn-ink: #151618;
-    --gold: #d9b867; --gold-hi: #d9b867; --gold-soft: #24211a; --ok: #7fc99f; --ok-soft: #18241d; --bad: #f0907f; --bad-soft: #2a1b19;
-    --plot-grid: #222428; --plot-axis: #6f727a; --c1: #9fb9e3; --c2: #e6a07a; --c3: #d9b867; --c4: #7fc99f;
-    color-scheme: dark;
-  }
+  --col: 700px;
 }
 :root[data-theme="dark"] {
-  --bg: #151618; --paper: #151618; --ink: #e6e6e9; --muted: #9c9ea6; --faint: #6f727a;
-  --line: #25272b; --line-2: #2f3237; --soft: #1c1e21;
-  --accent: #9fb9e3; --accent-2: #bccdec; --accent-ink: #151618; --accent-soft: #1f2632; --btn: #9fb9e3; --btn-ink: #151618;
-  --gold: #d9b867; --gold-hi: #d9b867; --gold-soft: #24211a; --ok: #7fc99f; --ok-soft: #18241d; --bad: #f0907f; --bad-soft: #2a1b19;
-  --plot-grid: #222428; --plot-axis: #6f727a; --c1: #9fb9e3; --c2: #e6a07a; --c3: #d9b867; --c4: #7fc99f;
+  --bg: #161616; --paper: #161616; --ink: #e6e3dc; --muted: #9a968c; --faint: #6c6962;
+  --line: #2b2a27; --line-2: #3c3a36; --soft: #1e1d1b;
+  --accent: #9db7e6; --accent-2: #bccdec; --accent-ink: #161616; --accent-soft: #1d2230; --btn: #9db7e6; --btn-ink: #161616;
+  --gold: #d9b867; --gold-hi: #d9b867; --gold-soft: #24211a; --ok: #8cc59b; --ok-soft: #18241d; --bad: #e59a8f; --bad-soft: #2a1b19;
+  --plot-grid: #232220; --plot-axis: #6c6962; --c1: #9db7e6; --c2: #e6a07a; --c3: #d9b867; --c4: #8cc59b;
   color-scheme: dark;
 }
 
@@ -334,9 +309,37 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
 
 .dmath { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 
+/* ---------- Print-style look shared with the rest of the site ---------- */
+body { font-size: 18px; line-height: 1.7; transition: background .2s, color .2s; }
+h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 1.95rem; padding-bottom: 12px; border-bottom: 1px solid var(--line-2); }
+h3 { font-size: 1.3rem; }
+.eyebrow, .idea > .tag, .box > .tag, .fig > .tag { font: 600 11px/1.5 var(--f-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.lede { font-style: italic; }
+code, kbd { border-radius: 2px; }
+.idea { background: none; border-radius: 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); padding: 16px 0; }
+.box.key, .box.warn { border-left: 2px solid var(--line-2); padding-left: 18px; }
+.box.warn { border-left-color: var(--gold); }
+.toc a { border-radius: 2px; }
+.toc a.active { background: none; }
+.brand b { font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; }
+.btn, .pr-row input[type=text], .choices label, .pr-hint, .pr-ans, .ctrls select, .ctrls input[type=text], .mock-bar select { border-radius: 3px; }
+.btn { font-size: 13px; }
+.practice { border-radius: 3px; background: transparent; border-color: var(--line-2); }
+.pr-hint { background: none; border-left: 2px solid var(--line-2); border-radius: 0; }
+.card { border-radius: 3px; }
+.fig canvas { border-radius: 2px; }
+.hero h1 { font-weight: 600; letter-spacing: -0.015em; }
+.score { font-family: var(--f-display); }
+.tut-intro { color: var(--muted); font-style: italic; }
+.example.tut > .ex-head b, .example.tut .ex-toggle b { font: 600 11px/1.5 var(--f-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+.theme-toggle { position: fixed; top: 14px; right: 22px; z-index: 40; font: 500 13px/1 var(--f-ui); color: var(--muted); background: var(--bg); border: none; padding: 6px 4px; cursor: pointer; }
+.theme-toggle:hover { color: var(--ink); }
+@media (max-width: 900px) { .theme-toggle { top: 9px; right: 14px; } .topbar { padding-right: 110px; } }
 </style>
 </head>
 <body>
+<button class="theme-toggle" type="button">Dark mode</button>
 <div id="app" data-page="test2"><div class="shell"><aside class="rail" id="rail"></aside><main class="main"><div class="topbar"><button class="btn" type="button">Contents</button><b></b></div><div class="col">
 <section class="view" id="t2-start" data-title="Test 2 overview" data-nopager="">
   <div class="hero">
@@ -371,8 +374,8 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   </ul>
   <h3>3.8 Spring–mass and LRC: $my''+\beta y'+ky=f(t)$</h3>
   <ul>
-    <li>Hooke’s law gives $k$ from a stretch: $k=\dfrac{mg}{s}$ or $\dfrac{W}{s}$. In imperial units, mass is $m=\dfrac{W}{32}$ slugs.</li>
-    <li>Down is positive. “Released from 2 ft above equilibrium” means $y(0)=-2$.</li>
+    <li>Hooke’s law gives $k$ from a stretch: $k=\dfrac{mg}{s}$ with $g=9.8$ m/s², or $k=\dfrac{F}{s}$ for a force $F$ in newtons.</li>
+    <li>Down is positive. “Released from 20 cm above equilibrium” means $y(0)=-0.2$ m.</li>
     <li>$\beta^2-4mk$: positive overdamped, zero critically damped, negative underdamped.</li>
     <li>Amplitude form: $c_1\cos\omega t+c_2\sin\omega t=A\sin(\omega t+\phi)$, $A=\sqrt{c_1^2+c_2^2}$, $\tan\phi=\dfrac{c_1}{c_2}$, pick the quadrant from the signs.</li>
     <li>LRC: $Lq''+Rq'+\dfrac{q}{C}=E(t)$, current $i=q'$.</li>
@@ -404,7 +407,7 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
     <ul>
       <li>Applying ICs to $y_c$ instead of the full $y=y_c+y_p$.</li>
       <li>Wrong sign on the initial displacement (above equilibrium is negative).</li>
-      <li>Using pounds as mass. Divide the weight by $32$.</li>
+      <li>Using a weight in newtons as the mass. Divide the weight by $g=9.8$ m/s² to get kilograms.</li>
       <li>Forgetting $\lambda=0$ in an eigenvalue problem.</li>
       <li>$\mathcal{L}\{t\,\mathcal{U}(t-2)\}$ is $e^{-2s}\mathcal{L}\{t+2\}$, not $e^{-2s}\mathcal{L}\{t\}$.</li>
     </ul>
@@ -1119,13 +1122,13 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
     };
   });
   add('2.8', 'g28b', 'Draining a tank', () => {
-    const Rt = pick([1, 2, 3]); const H = pick([4, 9, 16, 10, 20]); const r = pick([1, 2]);
-    const k = 8 * Math.pow(r / 12, 2) / (Rt * Rt); const T = 2 * Math.sqrt(H) / k;
+    const Rt = pick([0.5, 1, 2]); const H = pick([1, 2, 4, 9]); const r = pick([1, 2, 5]);
+    const k = Math.pow(r / 100, 2) / (Rt * Rt) * Math.sqrt(2 * 9.8); const T = 2 * Math.sqrt(H) / k;
     return {
-      q: `<p>An upright cylindrical tank of radius ${Rt} ft is full of water to a height of ${H} ft. Water leaks through a circular hole of radius ${r} in at the bottom. Using Torricelli’s law $\\dfrac{dh}{dt}=-\\dfrac{A_h}{A_w}\\sqrt{2gh}$ with $g=32$ ft/s², how many seconds does the tank take to empty?</p>`,
+      q: `<p>An upright cylindrical tank of radius ${Rt} m is full of water to a height of ${H} m. Water leaks through a circular hole of radius ${r} cm at the bottom. Using Torricelli’s law $\\dfrac{dh}{dt}=-\\dfrac{A_h}{A_w}\\sqrt{2gh}$ with $g=9.8$ m/s², how many seconds does the tank take to empty?</p>`,
       parts: [{ label: 'Time (s):', type: 'num', answer: T, tol: 0.005 }],
-      hints: [R`$A_h=\pi\left(\dfrac{${r}}{12}\right)^2$ ft² and $A_w=\pi(${Rt})^2$ ft², so $\dfrac{dh}{dt}=-k\sqrt{h}$ with $k=\dfrac{A_h}{A_w}\cdot 8$.`, R`Separate: $2\sqrt h=-kt+2\sqrt{${H}}$. Set $h=0$.`],
-      sol: R`<p>$k=8\cdot\dfrac{(${r}/12)^2}{${Rt * Rt}}\approx${fmt(k, 6)}$. Then $\sqrt h=\sqrt{${H}}-\dfrac{k}{2}t$, which is zero when $t=\dfrac{2\sqrt{${H}}}{k}\approx${fmt(T, 1)}$ s (about ${fmt(T / 60, 1)} min).</p>`,
+      hints: [R`Work in metres: the hole radius is $${r / 100}$ m. $A_h=\pi(${r / 100})^2$ m² and $A_w=\pi(${Rt})^2$ m², so $\dfrac{dh}{dt}=-k\sqrt{h}$ with $k=\dfrac{A_h}{A_w}\sqrt{2(9.8)}$.`, R`Separate: $2\sqrt h=-kt+2\sqrt{${H}}$. Set $h=0$.`],
+      sol: R`<p>$k=\dfrac{(${r / 100})^2}{(${Rt})^2}\sqrt{19.6}\approx${fmt(k, 6)}$. Then $\sqrt h=\sqrt{${H}}-\dfrac{k}{2}t$, which is zero when $t=\dfrac{2\sqrt{${H}}}{k}\approx${fmt(T, 1)}$ s (about ${fmt(T / 60, 1)} min).</p>`,
     };
   });
 
@@ -1482,23 +1485,22 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
   // ================= 3.8 =================
   const S = (n) => (n === 1 ? '' : n === -1 ? '-' : n);
   add('3.8', 'g38a', 'Free undamped motion', () => {
-    const w = ri(2, 8); const m = pick([q(1, 4), q(1, 2), q(1), q(2)]); const W = m.mul(32); const k = m.mul(w * w); const s = W.div(k);
-    const x0 = pick([q(1, 2), q(1, 3), q(1, 4), q(2, 3), q(-1, 2), q(-1, 3), q(-1, 4), q(1), q(-1)]); const v0 = nz(-4, 4);
+    const w = ri(2, 8); const m = pick([q(1, 2), q(1), q(2), q(4)]); const k = m.mul(w * w); const d = pick([q(1, 10), q(1, 5), q(1, 4), q(1, 2)]); const F = k.mul(d);
+    const x0 = pick([q(1, 10), q(1, 5), q(1, 4), q(1, 2), q(-1, 10), q(-1, 5), q(-1, 4), q(-1, 2)]); const v0 = nz(-4, 4);
     const amp = Math.sqrt(x0.v ** 2 + (v0 / w) ** 2);
     const pos = (x) => (x.v > 0 ? 'below' : 'above');
-    const inches = x0.mul(12);
+    const cm = Math.round(Math.abs(x0.v) * 100);
     return {
-      q: `<p>A ${fmt(W.v)}-lb weight stretches a spring $${s.tex()}$ ft. The weight is released from ${inches.isInt() ? Math.abs(inches.v) + ' in' : '$' + x0.v * (x0.v < 0 ? -1 : 1) + '$ ft'} ${pos(x0)} the equilibrium position with ${v0 > 0 ? 'a downward' : 'an upward'} velocity of ${Math.abs(v0)} ft/s. Take down as positive and $g=32$ ft/s². No damping.</p><p>(a) Find the angular frequency $\\omega$. (b) Find $x(t)$ in feet. (c) Find the amplitude in feet.</p>`,
+      q: `<p>A force of ${fmt(F.v)} N stretches a spring ${fmt(d.v)} m. A mass of ${fmt(m.v)} kg is attached to it and released from ${cm} cm ${pos(x0)} the equilibrium position with ${v0 > 0 ? 'a downward' : 'an upward'} velocity of ${Math.abs(v0)} m/s. Take down as positive. No damping.</p><p>(a) Find the angular frequency $\\omega$. (b) Find $x(t)$ in metres. (c) Find the amplitude in metres.</p>`,
       parts: [{ label: '(a) $\\omega=$', type: 'num', answer: w }, { label: '(b) $x(t)=$', type: 'expr', vars: ['t'], answer: `${x0.str()}*cos(${w}*t)+${new Q(v0, w).str()}*sin(${w}*t)`, domain: { t: [0, 3] }, chk: { v: 't', coefs: [m.v, 0, k.v], g: () => 0, ics: [[0, 0, x0.v], [0, 1, v0]] } }, { label: '(c) Amplitude:', type: 'num', answer: amp }],
-      hints: [R`Mass $m=\dfrac{W}{g}=\dfrac{${fmt(W.v)}}{32}=${m.tex()}$ slug; Hooke: $k=\dfrac{W}{s}=${k.tex()}$ lb/ft.`, R`$\omega=\sqrt{k/m}$. Convert inches to feet: $x(0)=${x0.tex()}$.`, R`$x=c_1\cos\omega t+c_2\sin\omega t$ with $c_1=x(0)$, $c_2=x'(0)/\omega$; amplitude $=\sqrt{c_1^2+c_2^2}$.`],
+      hints: [R`Hooke: $k=\dfrac{F}{d}=\dfrac{${fmt(F.v)}}{${fmt(d.v)}}=${k.tex()}$ N/m. The mass is $m=${m.tex()}$ kg.`, R`$\omega=\sqrt{k/m}$. Convert centimetres to metres: $x(0)=${x0.tex()}$.`, R`$x=c_1\cos\omega t+c_2\sin\omega t$ with $c_1=x(0)$, $c_2=x'(0)/\omega$; amplitude $=\sqrt{c_1^2+c_2^2}$.`],
       sol: steps([
-        R`<b>Mass.</b> Weight is $W=mg$, so $m=\dfrac{W}{g}=\dfrac{${fmt(W.v)}}{32}=${m.tex()}$ slug.`,
-        R`<b>Spring constant.</b> At equilibrium the weight balances the spring: $W=ks$ with $s=${s.tex()}$ ft, so $k=\dfrac{W}{s}=${k.tex()}$ lb/ft.`,
-        R`<b>(a) Equation of motion.</b> $mx''+kx=0$, or $x''+\omega^2x=0$ with $\omega^2=\dfrac{k}{m}=${w * w}$. So $\omega=${w}$ rad/s.`,
+        R`<b>Spring constant.</b> Hooke’s law $F=kd$: $k=\dfrac{${fmt(F.v)}}{${fmt(d.v)}}=${k.tex()}$ N/m.`,
+        R`<b>(a) Equation of motion.</b> $mx''+kx=0$ with $m=${m.tex()}$ kg, or $x''+\omega^2x=0$ with $\omega^2=\dfrac{k}{m}=${w * w}$. So $\omega=${w}$ rad/s.`,
         R`<b>General solution.</b> $x(t)=c_1\cos ${w}t+c_2\sin ${w}t$, so $x'(t)=-${w}c_1\sin ${w}t+${w}c_2\cos ${w}t$.`,
-        R`<b>Initial conditions.</b> Down is positive, so starting ${pos(x0)} equilibrium means $x(0)=${x0.tex()}$ ft, and ${v0 > 0 ? 'a downward' : 'an upward'} velocity means $x'(0)=${v0}$. Then $x(0)=c_1$ gives $c_1=${x0.tex()}$, and $x'(0)=${w}c_2$ gives $c_2=\dfrac{${v0}}{${w}}=${new Q(v0, w).tex()}$.`,
+        R`<b>Initial conditions.</b> Down is positive, so starting ${cm} cm ${pos(x0)} equilibrium means $x(0)=${x0.tex()}$ m, and ${v0 > 0 ? 'a downward' : 'an upward'} velocity means $x'(0)=${v0}$. Then $x(0)=c_1$ gives $c_1=${x0.tex()}$, and $x'(0)=${w}c_2$ gives $c_2=\dfrac{${v0}}{${w}}=${new Q(v0, w).tex()}$.`,
         R`<b>(b)</b>` + D$(R`x(t)=${sum([[x0, R`\cos ${w}t`], [new Q(v0, w), R`\sin ${w}t`]])}`),
-        R`<b>(c) Amplitude.</b> In the form $x=A\sin(\omega t+\phi)$, $A=\sqrt{c_1^2+c_2^2}=\sqrt{\left(${x0.tex()}\right)^2+\left(${new Q(v0, w).tex()}\right)^2}\approx${fmt(amp, 4)}$ ft.`]),
+        R`<b>(c) Amplitude.</b> In the form $x=A\sin(\omega t+\phi)$, $A=\sqrt{c_1^2+c_2^2}=\sqrt{\left(${x0.tex()}\right)^2+\left(${new Q(v0, w).tex()}\right)^2}\approx${fmt(amp, 4)}$ m.`]),
     };
   });
   function dampedCase() {
@@ -1508,7 +1510,7 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
     const l = ri(1, 4), mu = ri(1, 5); return { kind, l, mu, lam: q(l), w2: l * l + mu * mu };
   }
   add('3.8', 'g38b', 'Damped motion', () => {
-    const c = dampedCase(); const m = pick([q(1, 4), q(1, 2), q(1), q(2)]); const W = m.mul(32); const k = m.mul(c.w2); const beta = m.mul(c.lam.mul(2));
+    const c = dampedCase(); const m = pick([q(1, 4), q(1, 2), q(1), q(2)]); const k = m.mul(c.w2); const beta = m.mul(c.lam.mul(2));
     let c1, c2, x0, v0, ans, ansT, extra, extraT;
     if (c.kind === 'over') {
       do { c1 = nz(-4, 4); c2 = nz(-6, 6); } while (!(c1 * c2 < 0 && Math.abs(c2) > Math.abs(c1)));
@@ -1526,11 +1528,11 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
     const ci = { over: 0, crit: 1, under: 2 }[c.kind];
     const where = x0 > 0 ? 'below' : x0 < 0 ? 'above' : 'at';
     return {
-      q: `<p>A ${fmt(W.v)}-lb weight is attached to a spring with constant $k=${k.tex()}$ lb/ft. The medium offers a damping force numerically equal to $${beta.tex()}$ times the instantaneous velocity. The weight is released ${x0 === 0 ? 'from the equilibrium position' : Math.abs(x0) + ' ft ' + where + ' the equilibrium position'} with ${v0 === 0 ? 'zero velocity' : (v0 > 0 ? 'a downward' : 'an upward') + ' velocity of ' + Math.abs(v0) + ' ft/s'}. Take down as positive and $g=32$ ft/s².</p><p>(a) Classify the motion. (b) Find $x(t)$. (c) ${c.kind === 'under' ? 'Find the quasi-period.' : 'At what time does the weight pass through the equilibrium position?'}</p>`,
+      q: `<p>A mass of ${fmt(m.v)} kg is attached to a spring with constant $k=${k.tex()}$ N/m. The medium offers a damping force numerically equal to $${beta.tex()}$ times the instantaneous velocity. The mass is released ${x0 === 0 ? 'from the equilibrium position' : Math.abs(x0) + ' m ' + where + ' the equilibrium position'} with ${v0 === 0 ? 'zero velocity' : (v0 > 0 ? 'a downward' : 'an upward') + ' velocity of ' + Math.abs(v0) + ' m/s'}. Take down as positive.</p><p>(a) Classify the motion. (b) Find $x(t)$. (c) ${c.kind === 'under' ? 'Find the quasi-period.' : 'At what time does the weight pass through the equilibrium position?'}</p>`,
       parts: [{ label: '(a)', type: 'choice', options: names, answer: ci, noShuffle: true }, { label: '(b) $x(t)=$', type: 'expr', vars: ['t'], answer: ans, domain: { t: [0, 2] }, chk: { v: 't', coefs: [m.v, beta.v, k.v], g: () => 0, ics: [[0, 0, x0], [0, 1, v0]], root: c.kind === 'under' ? null : extra } }, { label: c.kind === 'under' ? '(c) Quasi-period (s):' : '(c) Time (s):', type: 'num', answer: extra, tol: 0.005 }],
-      hints: [R`$m=\dfrac{${fmt(W.v)}}{32}=${m.tex()}$. Divide $mx''+\beta x'+kx=0$ by $m$: $x''+${c.lam.mul(2).tex()}x'+${c.w2}x=0$.`, R`Compare $\lambda^2$ with $\omega^2$ where $2\lambda=\beta/m$ and $\omega^2=k/m$. Here $\lambda^2-\omega^2=${c.lam.mul(c.lam).sub(c.w2).tex()}$.`, R`Use $x(0)=${x0}$ and $x'(0)=${v0}$ to fix the constants.`],
+      hints: [R`$m=${m.tex()}$ kg. Divide $mx''+\beta x'+kx=0$ by $m$: $x''+${c.lam.mul(2).tex()}x'+${c.w2}x=0$.`, R`Compare $\lambda^2$ with $\omega^2$ where $2\lambda=\beta/m$ and $\omega^2=k/m$. Here $\lambda^2-\omega^2=${c.lam.mul(c.lam).sub(c.w2).tex()}$.`, R`Use $x(0)=${x0}$ and $x'(0)=${v0}$ to fix the constants.`],
       sol: steps([
-        R`<b>Mass.</b> $m=\dfrac{W}{32}=\dfrac{${fmt(W.v)}}{32}=${m.tex()}$ slug.`,
+        R`<b>Data.</b> $m=${m.tex()}$ kg, $\beta=${beta.tex()}$ N·s/m, $k=${k.tex()}$ N/m.`,
         R`<b>Equation of motion.</b> Newton's law with spring force $-kx$ and damping force $-\beta x'$: $mx''=-kx-\beta x'$, so $${sum([[m, "x''"], [beta, "x'"], [k, 'x']])}=0$. Dividing by $m$: $x''+${c.lam.mul(2).tex()}x'+${c.w2}x=0$.`,
         R`<b>(a) Classify.</b> Here $2\lambda=${c.lam.mul(2).tex()}$ and $\omega^2=${c.w2}$, so $\lambda^2-\omega^2=${c.lam.mul(c.lam).sub(c.w2).tex()}$. ${c.kind === 'over' ? 'This is positive' : c.kind === 'crit' ? 'This is zero' : 'This is negative'}, so the motion is <b>${names[ci].toLowerCase()}</b>.`,
         c.kind === 'over' ? R`<b>Roots.</b> $r^2+${c.lam.mul(2).tex()}r+${c.w2}=${rfac(c.r1)}${rfac(c.r2)}=0$ gives $r=${c.r1}$ and $r=${c.r2}$, so $x=c_1e^{${c.r1}t}+c_2e^{${c.r2}t}$.`
@@ -1540,7 +1542,7 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
           : c.kind === 'crit' ? R`$x(0)=c_1=${x0}$. Since $x'=c_2e^{${-c.l}t}-${c.l}(c_1+c_2t)e^{${-c.l}t}$, $x'(0)=c_2-${c.l}c_1=${v0}$, so $c_2=${c2}$.`
           : R`$x(0)=c_1=${x0}$. Differentiating with the product rule and setting $t=0$: $x'(0)=-${c.l}c_1+${c.mu}c_2=${v0}$, so $c_2=${c2}$.`),
         R`<b>(b)</b>` + D$(R`x(t)=${ansT}`),
-        R`<b>(c)</b> ${c.kind === 'under' ? 'The quasi period is the time between successive maxima of the oscillating factor. ' : 'The weight is at equilibrium when $x(t)=0$, so solve: '}${extraT}`]),
+        R`<b>(c)</b> ${c.kind === 'under' ? 'The quasi period is the time between successive maxima of the oscillating factor. ' : 'The mass is at equilibrium when $x(t)=0$, so solve: '}${extraT}`]),
     };
   });
   add('3.8', 'g38c', 'Forced motion and resonance', () => {
@@ -3511,6 +3513,10 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildShell); else buildShell();
 })();
 
+</script>
+<script>
+(function(){var b=document.querySelectorAll('.theme-toggle');function lab(){var d=document.documentElement.dataset.theme==='dark';b.forEach(function(x){x.textContent=d?'Light mode':'Dark mode';});}
+b.forEach(function(x){x.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab();});});lab();})();
 </script>
 </body>
 </html>
