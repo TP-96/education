@@ -3,64 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
 <title>MECHENG 3C03 Concept Quiz</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
-:root{--bg:#f7f7f5;--panel:#fff;--ink:#1d1f23;--muted:#5d636e;--line:#e3e4e8;--accent:#2f5bd3;--accent-soft:#e8eefc;--good:#1f8a4c;--good-soft:#e5f5ec;--bad:#c0392b;--bad-soft:#fbe9e7;--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04)}
-@media (prefers-color-scheme:dark){:root{--bg:#14161a;--panel:#1c1f25;--ink:#e7e9ee;--muted:#9aa1ad;--line:#2c3038;--accent:#7b9cff;--accent-soft:#232c45;--good:#4cc283;--good-soft:#1b3127;--bad:#ff7b6b;--bad-soft:#3a1f1c;--shadow:none}}
+:root{
+  --paper:#fbfaf7;--ink:#1f1f1f;--soft:#4a4a4a;--muted:#77756f;--rule:#e4e1da;--rule-strong:#cfcbc2;
+  --accent:#1f4f99;--accent-faint:#eef2f8;--good:#2d6a3e;--bad:#a1322a;
+  --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+html[data-theme="dark"]{
+  --paper:#161616;--ink:#e6e3dc;--soft:#c2beb5;--muted:#8d897f;--rule:#2b2a27;--rule-strong:#3c3a36;
+  --accent:#9db7e6;--accent-faint:#1d2230;--good:#8cc59b;--bad:#e59a8f;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:28px 18px 80px}
-a{color:var(--accent)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font-size:1.7rem;margin:6px 0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.label{font:600 11px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+button,.btn{font:500 13px/1 var(--sans);color:var(--soft);background:none;border:1px solid var(--rule-strong);border-radius:3px;padding:7px 11px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle{border:none;padding:4px 0;color:var(--muted)}
+.theme-toggle:hover{color:var(--ink)}
+.katex{font-size:1.05em}
+::selection{background:var(--accent-faint)}
+.wrap{max-width:760px;margin:0 auto;padding:48px 22px 100px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.top a{font:500 13px/1 var(--sans);text-decoration:none}
+h1{font-size:2.3rem;margin:18px 0 8px}
 .muted{color:var(--muted)}
-.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.88rem}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-button.act{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:10px}
-button.act:hover{border-color:var(--accent);color:var(--accent)}
-.score{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.score b{font-size:1.15rem}
-.bar{flex:1;min-width:120px;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
-.bar span{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
-.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
-.q .tag{font-size:.72rem;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px;margin-right:6px}
-.q .type{font-size:.72rem;color:var(--muted)}
-.q .stem{margin:8px 0 12px;font-weight:500}
-.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;cursor:pointer}
-.opt:hover:not([disabled]){border-color:var(--accent);background:var(--accent-soft)}
-.opt[disabled]{cursor:default}
-.opt.right{border-color:var(--good);background:var(--good-soft)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.tf{display:flex;gap:10px}.tf .opt{text-align:center}
-.exp{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}
+.intro{color:var(--soft);margin:0 0 28px}
+.controls{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0;align-items:baseline}
+.controls .label{width:64px}
+.chip{border:none;background:none;padding:4px 0;color:var(--muted);font:500 13px/1.2 var(--sans);border-bottom:1px solid transparent;border-radius:0}
+.chip:hover{color:var(--ink)}
+.chip.on{color:var(--ink);border-bottom-color:var(--ink)}
+.actions{display:flex;gap:8px;margin:18px 0 0}
+.score{position:sticky;top:0;z-index:5;background:var(--paper);padding:14px 0;margin-top:22px;border-bottom:1px solid var(--rule-strong);display:flex;gap:16px;align-items:center;font:500 13px/1 var(--sans);color:var(--muted)}
+.score b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.bar{flex:1;min-width:100px;height:2px;background:var(--rule)}
+.bar span{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.q{padding:26px 0 18px;border-bottom:1px solid var(--rule)}
+.q .tag{font:600 11px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.q .type{font:500 11px/1.4 var(--sans);color:var(--muted);margin-left:8px}
+.q .type::before{content:"· "}
+.q .stem{margin:8px 0 14px;font-size:1.05rem}
+.opt:focus{outline:none}.opt:focus-visible{outline:1px solid var(--accent)}
+.opt{display:flex;gap:12px;width:100%;text-align:left;font:16px/1.5 var(--serif);color:var(--ink);background:none;border:none;border-top:1px solid var(--rule);border-radius:0;padding:10px 4px;cursor:pointer}
+.opt:last-child{border-bottom:1px solid var(--rule)}
+.opt .k{font:600 12px/1.9 var(--sans);color:var(--muted);width:14px;flex:none}
+.opt:hover:not([disabled]){background:var(--accent-faint)}
+.opt[disabled]{cursor:default;color:var(--soft)}
+.opt.right{color:var(--good)}.opt.right .k{color:var(--good)}
+.opt.right::after{content:"✓";margin-left:auto;font-family:var(--sans)}
+.opt.wrong{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.opt.wrong .k{color:var(--bad)}
+.tf{display:flex;gap:28px}
+.tf .opt{width:auto;border:none;padding:6px 0;border-bottom:1px solid transparent}
+.tf .opt:last-child{border-bottom:1px solid transparent}
+.tf .opt:hover:not([disabled]){background:none;border-bottom-color:var(--ink)}
+.tf .opt.right::after{margin-left:6px}
+.exp{display:none;margin-top:14px;padding-left:16px;border-left:2px solid var(--rule-strong);color:var(--soft);font-size:.97rem}
 .q.done .exp{display:block}
+.exp b{color:var(--ink)}
 .hidden{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div><a href="index.html">← Back to study guide</a><h1>Concept Quiz</h1><div class="muted">Multiple choice and true/false on the post-midterm material. Pick an answer to see the explanation.</div></div>
-  </div>
-  <div class="controls" id="topics"></div>
-  <div class="controls">
-    <button class="chip on" data-set="0">All sets</button>
+  <div class="top"><a href="index.html">← Study guide</a><button class="theme-toggle">Dark mode</button></div>
+  <h1>Concept quiz</h1>
+  <p class="intro">Multiple choice and true/false on the post-midterm material. Choose an answer to see the explanation.</p>
+  <div class="controls"><span class="label">Topic</span><span id="topics" style="display:contents"></span></div>
+  <div class="controls"><span class="label">Set</span>
+    <button class="chip on" data-set="0">All</button>
     <button class="chip" data-set="1">Set 1</button>
-    <button class="chip" data-set="2">Set 2 (new)</button>
-    <span style="width:12px"></span>
-    <button class="chip on" data-type="all">All types</button>
-    <button class="chip" data-type="mc">Multiple choice</button>
-    <button class="chip" data-type="tf">True / False</button>
-    <span style="flex:1"></span>
-    <button class="act" id="shuffle">Shuffle</button>
-    <button class="act" id="retry">Retry wrong only</button>
-    <button class="act" id="restart">Restart</button>
+    <button class="chip" data-set="2">Set 2</button>
+    <button class="chip" data-set="3">Merchant circle</button>
   </div>
-  <div class="score"><span>Score <b id="sc">0</b> / <span id="ans">0</span></span><span class="muted">(<span id="pct">0</span>% · <span id="shown">0</span> questions shown)</span><div class="bar"><span id="bar"></span></div></div>
+  <div class="controls"><span class="label">Type</span>
+    <button class="chip on" data-type="all">All</button>
+    <button class="chip" data-type="mc">Multiple choice</button>
+    <button class="chip" data-type="tf">True / false</button>
+  </div>
+  <div class="actions">
+    <button id="shuffle">Shuffle</button>
+    <button id="retry">Retry wrong</button>
+    <button id="restart">Restart</button>
+  </div>
+  <div class="score"><span>Score <b id="sc">0</b> / <b id="ans">0</b></span><span><span id="pct">0</span>%</span><div class="bar"><span id="bar"></span></div><span><span id="shown">0</span> shown</span></div>
   <div id="list"></div>
 </div>
 <script>
@@ -286,6 +326,37 @@ const Q=[
 {s:2,t:"Heat",y:"mc",q:"The supersaturated solid solution in age hardening is created by:",o:["Slow furnace cooling","Rapid quenching from the single-phase region","Cold working","Tempering"],c:1,e:"Quenching prevents the second phase from separating."},
 {s:2,t:"Heat",y:"tf",q:"After heat treatment, changes in part shape and dimensions should be minimised.",c:true,e:"A stated goal of heat treatment."},
 {s:2,t:"Heat",y:"mc",q:"Which is NOT a purpose of heat treatment listed in the course?",o:["Increase hardness and strength","Soften metal before forming","Relieve residual stresses and strain hardening","Increase the melting point"],c:3,e:"Heat treatment changes microstructure, not melting point."},
+// ===== SET 3: Merchant circle =====
+{s:3,t:"Merchant circle",y:"mc",q:"$F_P = 1200$ N and $F_Q = 500$ N. The resultant force $R$ is:",o:["$700$ N","$1300$ N","$1700$ N","$1091$ N"],c:1,e:"$R = \\sqrt{F_P^2 + F_Q^2} = \\sqrt{1200^2 + 500^2} = 1300$ N. It is the diameter of the Merchant circle."},
+{s:3,t:"Merchant circle",y:"mc",q:"$F_P = 1200$ N, $F_Q = 500$ N, $\\alpha = 10^\\circ$. The friction force on the rake face $F_c$ is about:",o:["$492$ N","$701$ N","$1095$ N","$1300$ N"],c:1,e:"$F_c = F_P\\sin\\alpha + F_Q\\cos\\alpha = 1200(0.1736) + 500(0.9848) \\approx 701$ N."},
+{s:3,t:"Merchant circle",y:"mc",q:"Same cut ($F_P = 1200$ N, $F_Q = 500$ N, $\\alpha = 10^\\circ$). The normal force on the rake face $N_c$ is about:",o:["$701$ N","$960$ N","$1095$ N","$1182$ N"],c:2,e:"$N_c = F_P\\cos\\alpha - F_Q\\sin\\alpha = 1181.8 - 86.8 \\approx 1095$ N."},
+{s:3,t:"Merchant circle",y:"mc",q:"Same cut ($F_c \\approx 701$ N, $N_c \\approx 1095$ N). The coefficient of friction and friction angle are:",o:["$\\mu = 0.42,\\ \\beta = 22.6^\\circ$","$\\mu = 0.64,\\ \\beta = 32.6^\\circ$","$\\mu = 1.56,\\ \\beta = 57.4^\\circ$","$\\mu = 0.54,\\ \\beta = 28.4^\\circ$"],c:1,e:"$\\mu = F_c/N_c = 0.640$, so $\\beta = \\tan^{-1}0.640 = 32.6^\\circ$. Check: $\\dfrac{F_Q + F_P\\tan\\alpha}{F_P - F_Q\\tan\\alpha}$ gives the same."},
+{s:3,t:"Merchant circle",y:"mc",q:"$F_P = 1200$ N, $F_Q = 500$ N, shear angle $\\phi = 25^\\circ$. The shear force $F_s$ is about:",o:["$876$ N","$960$ N","$1087$ N","$1300$ N"],c:0,e:"$F_s = F_P\\cos\\phi - F_Q\\sin\\phi = 1087.6 - 211.3 \\approx 876$ N."},
+{s:3,t:"Merchant circle",y:"mc",q:"Same cut with $\\phi = 25^\\circ$. The normal force on the shear plane $N_s$ is about:",o:["$507$ N","$876$ N","$960$ N","$1180$ N"],c:2,e:"$N_s = F_P\\sin\\phi + F_Q\\cos\\phi = 507.1 + 453.2 \\approx 960$ N."},
+{s:3,t:"Merchant circle",y:"mc",q:"Same cut ($F_s \\approx 876$ N, $\\phi = 25^\\circ$) with $t = 0.2$ mm and $w = 4$ mm. The shear strength of the work material is about:",o:["$185$ MPa","$370$ MPa","$463$ MPa","$1095$ MPa"],c:2,e:"$A_s = tw/\\sin\\phi = 0.8/0.4226 = 1.893\\ \\mathrm{mm^2}$, so $\\tau = 876/1.893 \\approx 463$ MPa."},
+{s:3,t:"Merchant circle",y:"mc",q:"$R = 1000$ N and $\\beta - \\alpha = 20^\\circ$. The cutting and feed forces are:",o:["$F_P = 342,\\ F_Q = 940$ N","$F_P = 940,\\ F_Q = 342$ N","$F_P = 1000,\\ F_Q = 0$ N","$F_P = 707,\\ F_Q = 707$ N"],c:1,e:"$F_P = R\\cos(\\beta-\\alpha) = 940$ N, $F_Q = R\\sin(\\beta-\\alpha) = 342$ N."},
+{s:3,t:"Merchant circle",y:"mc",q:"$R = 1000$ N, $\\phi = 30^\\circ$, $\\beta = 35^\\circ$, $\\alpha = 5^\\circ$. The shear force is:",o:["$500$ N","$707$ N","$866$ N","$1000$ N"],c:0,e:"$F_s = R\\cos(\\phi + \\beta - \\alpha) = 1000\\cos60^\\circ = 500$ N."},
+{s:3,t:"Merchant circle",y:"mc",q:"$R = 1000$ N, $\\phi = 20^\\circ$, $\\beta = 40^\\circ$, $\\alpha = 6^\\circ$. The normal force on the shear plane is:",o:["$588$ N","$809$ N","$940$ N","$1000$ N"],c:1,e:"$N_s = R\\sin(\\phi + \\beta - \\alpha) = 1000\\sin54^\\circ \\approx 809$ N."},
+{s:3,t:"Merchant circle",y:"mc",q:"Shear strength $400$ MPa, $t = 0.25$ mm, $w = 3$ mm, $\\phi = 25^\\circ$, $\\beta = 40^\\circ$, $\\alpha = 10^\\circ$. The predicted cutting force is about:",o:["$710$ N","$870$ N","$1072$ N","$1240$ N"],c:2,e:"$A_s = 0.75/\\sin25^\\circ = 1.775\\ \\mathrm{mm^2}$, $F_s = 710$ N, $F_P = F_s\\dfrac{\\cos(\\beta-\\alpha)}{\\cos(\\phi+\\beta-\\alpha)} = 710\\dfrac{\\cos30^\\circ}{\\cos55^\\circ} \\approx 1072$ N."},
+{s:3,t:"Merchant circle",y:"mc",q:"For the same cut, the feed force is about:",o:["$355$ N","$619$ N","$710$ N","$1072$ N"],c:1,e:"$F_Q = F_P\\tan(\\beta - \\alpha) = 1072\\tan30^\\circ \\approx 619$ N."},
+{s:3,t:"Merchant circle",y:"mc",q:"The ratio $F_Q/F_P$ equals:",o:["$\\tan\\beta$","$\\tan(\\beta - \\alpha)$","$\\tan\\phi$","$\\tan(\\phi + \\beta - \\alpha)$"],c:1,e:"Since $F_Q = R\\sin(\\beta-\\alpha)$ and $F_P = R\\cos(\\beta-\\alpha)$. Only at $\\alpha = 0$ does it equal $\\tan\\beta = \\mu$."},
+{s:3,t:"Merchant circle",y:"tf",q:"If the friction angle is smaller than the rake angle ($\\beta < \\alpha$), the feed force becomes negative (it pulls the tool into the work).",c:true,e:"$F_Q = R\\sin(\\beta - \\alpha) < 0$. This can happen with large positive rake and low friction."},
+{s:3,t:"Merchant circle",y:"mc",q:"$\\beta = \\alpha = 15^\\circ$ and $F_P = 900$ N. With Merchant's model, the shear force is about:",o:["$0$ N","$450$ N","$636$ N","$900$ N"],c:2,e:"$F_Q = 0$ so $R = F_P = 900$ N. Merchant gives $\\phi = 45 + \\alpha/2 - \\beta/2 = 45^\\circ$, so $F_s = R\\cos(\\phi + \\beta - \\alpha) = 900\\cos45^\\circ \\approx 636$ N."},
+{s:3,t:"Merchant circle",y:"mc",q:"$F_P = 1500$ N, $F_Q = 600$ N, $\\alpha = -5^\\circ$. The coefficient of friction is about:",o:["$0.30$","$0.40$","$0.53$","$0.48$"],c:0,e:"$\\mu = \\dfrac{F_Q + F_P\\tan\\alpha}{F_P - F_Q\\tan\\alpha} = \\dfrac{600 - 131.2}{1500 + 52.5} \\approx 0.30$. A negative rake reduces the measured $\\mu$ for the same forces."},
+{s:3,t:"Merchant circle",y:"tf",q:"In the Merchant circle, all six components ($F_P, F_Q, F_s, N_s, F_c, N_c$) can be drawn from the same resultant $R$ placed at the tool tip.",c:true,e:"That's the point of the construction: one circle with diameter $R$ and three right triangles."},
+{s:3,t:"Merchant circle",y:"mc",q:"To construct a Merchant circle from test data you need to measure:",o:["$F_s$ and $N_s$","$F_P$ and $F_Q$ (plus $\\alpha$ and $\\phi$)","$F_c$ and $N_c$","Only $R$"],c:1,e:"A dynamometer measures $F_P$ and $F_Q$; $\\alpha$ is known and $\\phi$ comes from the chip ratio."},
+{s:3,t:"Merchant circle",y:"tf",q:"The Merchant circle assumes the resultant on the chip from the tool, $R$, equals and opposes the resultant from the workpiece, $R'$.",c:true,e:"The chip is treated as a free body in equilibrium."},
+{s:3,t:"Merchant circle",y:"mc",q:"Which pair is measured directly by a tool dynamometer in orthogonal cutting?",o:["$F_s$ and $N_s$","$F_c$ and $N_c$","$F_P$ and $F_Q$","$R$ and $\\beta$"],c:2,e:"The other pairs are calculated from these."},
+{s:3,t:"Merchant circle",y:"mc",q:"If friction increases (larger $\\beta$) while $\\alpha$ and $R$ stay fixed, the feed force:",o:["Decreases","Increases","Stays constant","Becomes zero"],c:1,e:"$F_Q = R\\sin(\\beta - \\alpha)$ grows as $\\beta$ increases."},
+{s:3,t:"Merchant circle",y:"tf",q:"For zero rake angle, $F_c = F_Q$ and $N_c = F_P$.",c:true,e:"The rake face is then perpendicular to the cutting direction."},
+{s:3,t:"Merchant circle",y:"mc",q:"The angle between $F_s$ and $F_P$ on the Merchant circle is:",o:["$\\alpha$","$\\beta$","$\\phi$","$90^\\circ - \\phi$"],c:2,e:"The shear plane is inclined at $\\phi$ to the cutting direction."},
+{s:3,t:"Merchant circle",y:"mc",q:"The angle between $N_c$ and $F_P$ on the Merchant circle is:",o:["$\\alpha$","$\\beta$","$\\phi$","$\\beta - \\alpha$"],c:0,e:"The rake face normal is tilted by the rake angle from the cutting direction."},
+{s:3,t:"Merchant circle",y:"tf",q:"Merchant's relation $2\\phi + \\beta - \\alpha = 90^\\circ$ comes from minimising the cutting force (energy) with respect to $\\phi$.",c:true,e:"Setting $dF_P/d\\phi = 0$ with $\\tau$ and $\\beta$ constant."},
+{s:3,t:"Merchant circle",y:"mc",q:"Using Merchant's relation, if $\\phi = 20^\\circ$ and $\\alpha = 10^\\circ$, then $\\beta$ is:",o:["$40^\\circ$","$50^\\circ$","$60^\\circ$","$70^\\circ$"],c:2,e:"$\\beta = 90^\\circ + \\alpha - 2\\phi = 90 + 10 - 40 = 60^\\circ$."},
+{s:3,t:"Merchant circle",y:"tf",q:"Under Merchant's relation, the angle between $R$ and the shear plane, $\\phi + \\beta - \\alpha$, equals $90^\\circ - \\phi$.",c:true,e:"From $2\\phi + \\beta - \\alpha = 90^\\circ$. Under Lee–Shaffer this angle is always $45^\\circ$."},
+{s:3,t:"Merchant circle",y:"mc",q:"Good lubrication drops $\\beta$ from $40^\\circ$ to $30^\\circ$ at $\\alpha = 10^\\circ$. By Merchant, the shear angle changes from:",o:["$30^\\circ$ to $35^\\circ$","$25^\\circ$ to $30^\\circ$","$35^\\circ$ to $40^\\circ$","$30^\\circ$ to $25^\\circ$"],c:0,e:"$\\phi = 45 + 5 - 20 = 30^\\circ$ becomes $45 + 5 - 15 = 35^\\circ$: thinner chip and lower forces."},
+{s:3,t:"Merchant circle",y:"mc",q:"Which statement about $N_s$ is correct?",o:["It shears the chip","It compresses the shear plane and does no shearing","It is the friction force","It is always zero"],c:1,e:"$F_s$ does the shearing; $N_s$ gives the normal stress on the shear plane."},
+{s:3,t:"Merchant circle",y:"tf",q:"The Merchant circle is drawn for oblique cutting, including the radial force.",c:false,e:"It's a 2-D (orthogonal) construction: only $F_P$ and $F_Q$."},
 ];
 
 // shuffle multiple-choice options so the answer letter is random
@@ -316,7 +387,7 @@ function render(){
     const box=d.children[3];
     const correct=x.y==='tf'?(x.c?0:1):x.c;
     opts.forEach((o,k)=>{
-      const b=document.createElement('button');b.className='opt';b.innerHTML=(x.y==='mc'?String.fromCharCode(65+k)+'. ':'')+o;
+      const b=document.createElement('button');b.className='opt';b.innerHTML=(x.y==='mc'?'<span class="k">'+String.fromCharCode(65+k)+'</span>':'')+'<span>'+o+'</span>';
       b.onclick=()=>{state[i]={pick:k,ok:k===correct};paint();updateScore();};
       box.appendChild(b);
     });
@@ -324,7 +395,7 @@ function render(){
       const s=state[i];if(!s)return;
       d.classList.add('done');
       [...box.children].forEach((b,k)=>{b.disabled=true;if(k===correct)b.classList.add('right');else if(k===s.pick)b.classList.add('wrong');});
-      d.querySelector('.exp').innerHTML=(s.ok?'<b>✓ Correct.</b> ':'<b>✗ Not quite.</b> ')+x.e;
+      d.querySelector('.exp').innerHTML=(s.ok?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.e;
       if(window.renderMathInElement)renderMathInElement(d.querySelector('.exp'),mathOpts);
     }
     paint();
@@ -342,6 +413,10 @@ function updateScore(){
 }
 const mathOpts={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false};
 document.addEventListener('DOMContentLoaded',render);
+</script>
+<script>
+(function(){var b=document.querySelectorAll('.theme-toggle');function lab(){var d=document.documentElement.dataset.theme==='dark';b.forEach(function(x){x.textContent=d?'Light mode':'Dark mode';});}
+b.forEach(function(x){x.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab();});});lab();})();
 </script>
 </body>
 </html>
