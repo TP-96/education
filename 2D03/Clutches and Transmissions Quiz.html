@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clutches and transmissions review</title>
+<meta name="claude:search" content="A practice exam and question bank on clutches and transmissions, with 100 true or false and 100 multiple choice questions filterable by topic, for a mechanical engineering design elements course, laid out like a printed exam booklet. The student circles true or false and multiple choice answers, clicks answers to calculation problems, and self-marks sketch questions against a marking scheme, with marks appearing in red pen handwriting. Covers plate, centrifugal and dog clutches, synchromesh, manual, planetary, automatic, CVT and dual clutch transmissions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet, exacting exam booklet; nothing decorative.
+   IDEA: the paper midterm itself, marked by a TA in red pen.
+   PICTURE: the questions are the picture; circled letters, ticks and margin notes.
+   COLOUR and TYPE: white paper, black ink, red pen accent; Libre Franklin for print, Caveat for the marker's hand.
+   LAYOUT: one booklet column, numbers hung in the left margin, grading table up top. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#121314);--paper:light-dark(#ffffff,#1b1c1e);--ink:light-dark(#1a1a1a,#e9e7e2);--mute:light-dark(#5d5b57,#a3a09a);--rule:light-dark(#d8d5cf,#34363a);--pencil:light-dark(#55534f,#b8b5ae);--pen:light-dark(#c4161c,#ff6a5f);--pentint:light-dark(#fbeceb,#3a1f1e);--ok:light-dark(#1e7a3c,#6fd08c);--oktint:light-dark(#e9f5ec,#1b3324)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;color:var(--pen);font-weight:700}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sheet{max-width:820px;margin:clamp(0px,3vw,40px) auto;background:var(--paper);padding:clamp(22px,5vw,64px) clamp(18px,6vw,72px);border:1px solid var(--rule)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:10px}
+h1{font-size:clamp(26px,4.4vw,36px);line-height:1.08;font-weight:600;margin:28px 0 6px;text-wrap:balance}
+.sub{margin:0 0 22px;color:var(--mute)}
+.namebox{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px 10px;align-items:end;font-size:14px;margin:0 0 26px}
+.namebox span{border-bottom:1px solid var(--ink);height:22px}
+.namebox b{font-weight:500}
+h2{font-size:17px;font-weight:600;margin:34px 0 10px}
+ol.ins{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink)}ol.ins li{margin:3px 0}
+table.gb{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+.gb th,.gb td{border:1px solid var(--ink);padding:6px 10px;text-align:left}
+.gb th{font-weight:600}.gb td.n{text-align:right;white-space:nowrap;width:120px}
+.gb .hand{font-size:22px;line-height:1}
+.gb tr.tot td{font-weight:600}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<main class="sheet">
+<div class="top"><span>Mech Eng 2D03 · Fall</span><span>Final exam review</span><span>Units 4 and 5</span></div>
+<h1>Clutches and transmissions: practice paper</h1>
+<p class="sub">Mechanical Engineering Design Elements</p>
+<div class="namebox"><b>Name:</b><span></span><b>Student #:</b><span></span></div>
+
+<h2>Instructions</h2>
+<ol class="ins">
+<li>Parts A and B hold 100 questions each, grouped by topic. Use the topic buttons to study one area at a time.</li>
+<li>Click an answer to circle it. It's marked straight away: green for right, red for wrong, with the correct answer shown and a short reason.</li>
+<li>Press Try again under any question to clear it and have another go.</li>
+<li>For Part C, work the problem on paper first, then click the answer you got. The full working opens after you answer.</li>
+<li>For Part D, sketch on paper first. Then press Show answer and tick each mark you earned.</li>
+<li>Use g = 9.8 m/s², 1 rev = 2π rad and HP = T(lb·ft)·RPM / 5252. Assume no losses.</li>
+</ol>
+
+<h2>Grading breakdown</h2>
+<table class="gb" id="gb">
+<thead><tr><th>Section</th><th>Description</th><th>Questions</th><th style="text-align:right">Grade points</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="note">Practice questions written in the style of the course midterms, covering Unit 4 (transmissions) and Unit 5.2 (clutches). They are not actual exam questions.</p>
+
+<style>
+.part h2{border-top:2px solid var(--ink);padding-top:14px;margin-top:44px}
+.part h2 small{font-weight:400;color:var(--mute);font-size:14px}
+.q{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 6px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:0}
+.num{font-weight:500;position:relative}
+.mk{display:block;font-size:30px;line-height:.9;margin-top:4px}
+.stem{margin:0 0 8px}
+.tf{display:flex;gap:14px;margin-top:2px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;padding:5px 4px;text-align:left;cursor:pointer;border-radius:4px;min-height:40px}
+.opt:hover:not(:disabled){background:light-dark(#f2f1ee,#242528)}
+.opt:disabled{cursor:default}
+.let{flex:none;display:inline-grid;place-items:center;width:34px;height:28px;border-radius:50%;border:1.5px solid transparent;font-weight:500}
+.tf .opt{width:auto;padding:4px 8px}.tf .let{width:40px;height:34px}
+.opt.sel .let{border-color:var(--pencil)}
+.opt.right .let{border-color:var(--pen);border-width:2px}
+.opt.right.sel .let{border-color:var(--pen)}
+.opt.good{background:var(--oktint)}.opt.good .let{border-color:var(--ok);border-width:2px}
+.opt.bad{background:var(--pentint)}
+.opt.right{box-shadow:inset 2px 0 0 var(--ok)}.opt.right .let{border-color:var(--ok)}
+.mk.ok,.fb.ok{color:var(--ok)}
+.again{background:none;border:0;padding:6px 0;margin-top:4px;font-size:13px;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:32px}
+.again:hover{color:var(--ink)}
+.copts{margin-top:4px}
+.fb{display:none;margin:8px 0 0;padding:6px 0 0;font-size:20px;line-height:1.25}
+.fb.show{display:block}
+.fb small{display:block;font-family:"Libre Franklin",sans-serif;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+</style>
+<style>
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin:40px 0 0;padding:12px 0;border-top:2px solid var(--ink)}
+.chip{border:1px solid var(--rule);background:transparent;padding:6px 12px;font-size:13.5px;cursor:pointer;min-height:36px;border-radius:18px}
+.chip span{color:var(--mute);font-size:12px;margin-left:2px}
+.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.chip.on span{color:inherit;opacity:.75}
+.th3{font-size:15px;font-weight:600;margin:26px 0 0;padding-bottom:6px;color:var(--mute);border-bottom:1px solid var(--rule)}
+@media(min-width:900px){.topics{position:sticky;top:0;z-index:2;background:var(--paper)}}
+</style>
+<p class="note" style="margin-top:28px">Filter Parts A and B by topic:</p>
+<nav class="topics" id="topics" aria-label="Filter questions by topic" style="margin-top:6px;border-top:0"></nav>
+<section class="part" id="pa"><h2>Part A · True or false <small>(½ point each)</small></h2><div id="qa"></div></section>
+<section class="part" id="pb"><h2>Part B · Multiple choice <small>(1 point each)</small></h2><div id="qb"></div></section>
+
+<style>
+.prob .stem{margin-bottom:12px}
+.given{font-size:14.5px;margin:0 0 12px;padding:8px 12px;border-left:2px solid var(--rule)}
+.sp{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px;margin:12px 0}
+.sp .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:6px}
+.sp input{width:150px;font:16px "Libre Franklin",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:4px 2px;min-height:36px}
+.sp input:disabled{color:var(--ink);opacity:1}
+.sp .u{color:var(--mute);font-size:14px}
+.pts{color:var(--mute);font-size:13px}
+.btn{border:1px solid var(--ink);background:transparent;padding:6px 14px;cursor:pointer;min-height:38px;font-size:14px}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.res{font-size:24px;line-height:1}
+.err{color:var(--pen);font-size:13px;width:100%}
+details.work{margin:12px 0 0;font-size:14.5px}
+details.work summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px;display:flex;align-items:center}
+.wk{padding:6px 14px;border-left:2px solid var(--pen);background:var(--pentint)}
+.wk p{margin:5px 0;font-variant-numeric:tabular-nums}
+</style>
+<section class="part" id="pc"><h2>Part C · Calculations <small>(work it out, then click your answer)</small></h2><div id="qc"></div></section>
+
+<style>
+.rub{list-style:none;padding:0;margin:10px 0 0}
+.rub li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--rule);font-size:14.5px}
+.rub input{width:20px;height:20px;margin-top:2px;accent-color:var(--pen);flex:none}
+.rub .p{margin-left:auto;white-space:nowrap;color:var(--mute);font-size:13px;padding-left:10px}
+.model{margin:12px 0 0;padding:12px 14px;border:1px solid var(--rule)}
+.model svg{display:block;width:100%;height:auto;max-width:560px;margin:4px auto 8px}
+.model p,.model li{font-size:14.5px}.model ul{margin:4px 0;padding-left:20px}
+.cap{font-size:13px;color:var(--mute);text-align:center}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+@media(max-width:600px){.q{grid-template-columns:40px minmax(0,1fr)}.namebox{grid-template-columns:auto 1fr}.gb td.n{width:auto}}
+</style>
+<section class="part" id="pd"><h2>Part D · Sketch and explain <small>(self-marked)</small></h2><div id="qd"></div></section>
+
+<div class="foot"><span>End of paper. Check your work.</span><button class="btn" id="reset">Reset paper</button></div>
+<div id="confirm" style="display:none;margin-top:12px;font-size:14px">Clear every answer and mark? <button class="btn" id="yes">Clear paper</button> <button class="btn" id="no">Keep</button></div>
+</main>
+
+<script>
+{
+const TOPICS=[["b","Transmission basics"],["m","Manual gearbox"],["g","Gear ratios and vehicle gearing"],["c","Clutches and synchromesh"],["p","Planetary gears"],["a","Automatic and ravigneux"],["v","CVT and electric cars"],["d","Dual clutch transmission"]];
+const A=[
+["b","Transmissions connect a power source to driven components and provide different ratios between them.",true,"That's the definition in the notes. Unit 4, slide 3."],
+["b","The four main types of transmission in the notes are manual, automatic, CVT and hydraulic.",false,"The fourth type is the DCT. Unit 4, slide 4."],
+["b","A CVT uses a set of fixed gears to produce its ratios.",false,"A CVT uses a flexible steel belt and a pair of movable pulleys instead of gears. Unit 4, slide 4."],
+["b","A dual clutch transmission is a type of manual transmission.",false,"A DCT is a type of automatic transmission. Unit 4, slide 4."],
+["b","Manual transmissions are also called standard or stick shift transmissions.",true,"Unit 4, slide 5."],
+["b","In a manual car, the driver only needs to press the clutch when starting from rest.",false,"The clutch is pressed before every shift to disconnect the engine from the transmission. Unit 4, slide 5."],
+["b","Natural theft prevention is listed as an advantage of a manual transmission.",true,"Unit 4, slide 6."],
+["b","Manual transmissions are well suited to heavy stop-and-go traffic.",false,"Heavy traffic is listed as a disadvantage, since it needs constant clutch work. Unit 4, slide 6."],
+["b","Automatic transmissions are cheaper to buy and maintain than manuals.",false,"Automatics are more expensive to buy, maintain and replace. Unit 4, slide 37."],
+["m","A manual gearbox is a compound gear train that gives different ratios between an input and an output shaft.",true,"Unit 4, slide 7."],
+["m","Most modern manual gearboxes have 8 or 9 speeds.",false,"Most have 5 or 6. Seven to nine gears is typical of modern automatics. Unit 4, slides 7 and 37."],
+["m","1st gear has the highest gear ratio and the lowest maximum speed.",true,"Highest ratio gives the most torque and the lowest top speed. Unit 4, slide 7."],
+["m","Top gear (5th or 6th) gives the most available torque at the wheels.",false,"Top gear has the lowest ratio, so the least torque and the highest top speed. Unit 4, slide 7."],
+["m","The layshaft only rotates when a gear has been selected.",false,"The layshaft always rotates with the input shaft through gears A and B. Unit 4, slide 8."],
+["m","The output shaft rotates only when an output gear is selected.",true,"Unit 4, slide 8."],
+["m","In a reverted layout, the input and output shafts are in line.",true,"Unit 4, slide 8."],
+["m","Front-wheel-drive cars with transverse engines usually use a reverted gearbox layout.",false,"Reverted layouts suit RWD cars with longitudinal engines. FWD cars are not reverted. Unit 4, slide 8."],
+["m","In a reverted gearbox, every gear pair has the same centre distance, so r_A + r_B = r_C + r_D.",true,"Unit 4, slide 8."],
+["m","The 5-speed manual gearbox in the notes contains 12 gears.",false,"It has 15: 1 input, 7 layshaft, 6 output and 1 idler. Unit 4, slide 9."],
+["m","The idler gear is mounted on the output shaft.",false,"The idler gear sits on its own bearing and meshes with gear M. Unit 4, slide 9."],
+["m","More than one output gear can be locked to the output shaft at the same time.",false,"Only one output gear is connected at any one time. Unit 4, slide 9."],
+["m","In a manual gearbox, the output gears are splined to the output shaft at all times.",false,"Output gears spin freely and are only locked to the shaft by a dog clutch. Unit 4, slide 9."],
+["m","Every output gear turns whenever the layshaft turns, even if it is not selected.",true,"Each output gear always meshes with its layshaft gear. Unit 4, slide 9."],
+["m","Each dog clutch in the notes' 5-speed gearbox controls two different gears.",true,"Unit 4, slide 10."],
+["m","The 5-speed gearbox in the notes uses 5 dog clutches, one per forward gear.",false,"It uses 3, and each one controls two gears. Unit 4, slide 10."],
+["m","A dog clutch's splined hub lets it slide along the output shaft while always rotating with it.",true,"Unit 4, slide 10."],
+["m","The idler gear N changes the size of the reverse gear ratio.",false,"The reverse ratio is unaffected by gear N. It only reverses direction. Unit 4, slide 17."],
+["g","The total gear ratio is the product of the gearbox ratio and the final drive ratio.",true,"i_t = i_g × i_f. Unit 4, slide 18."],
+["g","The final drive ratio changes depending on which gear is selected.",false,"The same final drive ratio applies to every gear. Unit 4, slide 18."],
+["g","The differential gives a final speed reduction and torque increase to the wheels.",true,"Unit 4, slide 18."],
+["g","In the notes' gearbox, the 1st gear ratio is i_G1 = (N_A/N_B)(N_C/N_D).",false,"That's upside down. Each pair is driven teeth over driving teeth: i_G1 = (N_B/N_A)(N_D/N_C). Unit 4, slide 12."],
+["g","The reverse ratio is i_GR = (N_B/N_A)(N_O/N_M).",true,"Gear N is an idler, so it drops out. Unit 4, slide 17."],
+["g","A gear ratio greater than 1 means the output turns faster than the input.",false,"A ratio above 1 is a reduction: the output turns slower but with more torque."],
+["g","Ignoring losses, a 4:1 reduction multiplies torque by 4.",true,"Power is conserved, so the torque rises as the speed falls by the same factor."],
+["g","A gear ratio less than 1 is called an overdrive.",true,"The output turns faster than the input. Unit 4, slide 32."],
+["g","Vehicle speed in m/s equals wheel RPM multiplied by the wheel radius.",false,"Convert RPM to rad/s first: ω = RPM × 2π / 60, then v = ωr."],
+["g","Tractive force at the wheels equals wheel torque divided by wheel radius.",true,"F = T / r."],
+["g","At the same engine RPM, doubling the final drive ratio doubles the car's speed in each gear.",false,"A larger final drive ratio halves the wheel speed and doubles the wheel torque."],
+["g","Through an ideal gear train, torque increases by the same factor that speed decreases.",true,"Power P = Tω is conserved when there are no losses."],
+["g","In the notes' gearbox, 1st gear is selected when dog clutch 3 slides right to engage gear D.",false,"Dog clutch 1 slides left to engage gear D. Dog clutch 3 handles 4th and 5th. Unit 4, slide 12."],
+["g","Starting off in 1st gear uses a low total gear ratio.",false,"1st gear has a high ratio for torque. Highway driving in top gear uses a low ratio. Unit 4, slide 18."],
+["c","A clutch engages and disengages two parts of a power transmission system.",true,"Unit 5, slide 33."],
+["c","A clutch can be engaged with some slipping, so the input and output turn at different speeds.",true,"This is the intermediate state between disengaged and fully engaged. Unit 5, slide 33."],
+["c","In a plate clutch, the flywheel is connected to the power source.",true,"Unit 5, slide 34."],
+["c","In a plate clutch, the clutch plate is bolted directly to the engine flywheel.",false,"The clutch plate is on the output side, slides on the splined transmission input shaft, and is squeezed against the flywheel."],
+["c","The clutch plate has friction material on only one side.",false,"It has friction material on both sides. Unit 5, slide 34."],
+["c","Flat surface contact limits how much power a plate clutch can transmit.",true,"Unit 5, slide 35."],
+["c","The clutch plate never needs to be replaced.",false,"It needs replacing when the friction material wears. Unit 5, slide 35."],
+["c","The clutch plate is fixed to the flywheel and never moves along the shaft.",false,"The clutch plate slides along the splined transmission input shaft. Unit 5, slide 37."],
+["c","A centrifugal clutch is self-actuating.",true,"Centrifugal force on the shoes overcomes the springs. Unit 5, slide 39."],
+["c","The driver sets the engagement speed of a centrifugal clutch each time it is used.",false,"Calibrated springs set the engagement speed. The clutch is self-actuating. Unit 5, slide 39."],
+["c","Centrifugal clutches have since been replaced by dog clutches in many applications.",false,"They've been replaced by fluid couplings. Unit 5, slide 39."],
+["c","Centrifugal clutches are prone to overheating at low speeds.",true,"The shoes slip against the drum at low speed. Unit 5, slide 40."],
+["c","Dog clutches rely on friction to transmit torque.",false,"Meshing teeth physically lock the parts, so there is no slip. Unit 5, slide 41."],
+["c","Dog clutches generate minimal heat during operation.",true,"Unit 5, slide 42."],
+["c","A dog clutch can be reliably engaged from rest.",false,"Dog clutches can't be engaged at high speed or from rest. Unit 5, slide 42."],
+["c","In a synchromesh transmission, conical friction surfaces match speeds before the dog clutch teeth engage.",true,"Unit 4, slide 11 and Unit 5, slide 43."],
+["c","Synchromesh removes the need for a dog clutch in a manual gearbox.",false,"The cones only match speeds. The dog clutch still locks the gear to the shaft."],
+["p","Planetary gear trains are also called epicyclic gears.",true,"Unit 4, slide 21."],
+["p","The ring gear of a planetary set is also called the annulus.",true,"Unit 4, slide 22."],
+["p","Each planet gear meshes with both the sun gear and the ring gear.",true,"Unit 4, slide 22."],
+["p","The sun, ring and carrier shafts of a planetary set are coaxial.",true,"All three share one axis of rotation. Unit 4, slide 23."],
+["p","With the ring gear locked, the sun and carrier rotate in opposite directions.",false,"With the ring locked they rotate in the same direction. Unit 4, slide 25."],
+["p","With the sun gear locked, the ratio is typically greater than 2.",false,"A ratio above 2 is Case 1 (ring locked). With the sun locked it's between 1 and 2, which is 2nd gear in a 3-speed. Unit 4, slide 26."],
+["p","Locking the planet carrier makes the input and output rotate in opposite directions.",true,"That's reverse in a 3-speed. Unit 4, slide 27."],
+["p","When the whole planetary set is locked together, the ratio is 1.",true,"Direct drive. Unit 4, slide 28."],
+["p","The pitch diameters of a planetary set satisfy D_a = D_s + D_p.",false,"It's D_a = D_s + 2D_p, since the planet spans both sides. Unit 4, slide 29."],
+["p","The planet carrier's equivalent number of teeth is N_c = N_s + N_a.",true,"Unit 4, slide 30."],
+["p","With the ring locked and the sun as input, the planet carrier turns faster than the sun.",false,"The sun turns faster. The ratio (N_s + N_a)/N_s is greater than 1. Unit 4, slide 31."],
+["p","With the sun locked, the carrier as input and the ring as output, the set acts as an overdrive.",true,"i = N_a/(N_s + N_a) is less than 1. Unit 4, slide 32."],
+["a","In an automatic transmission, the driver uses only the throttle, with no clutch pedal or shifter to manage.",true,"Unit 4, slide 36."],
+["a","Automatic transmissions add weight and complexity compared with manuals.",true,"Unit 4, slide 37."],
+["a","A ravigneux gearset is a double planetary gear train with 2 concentric input shafts.",true,"Unit 4, slide 38."],
+["a","A ravigneux gearset gives 5 configurations: 4 forward gears and 1 reverse.",true,"Unit 4, slide 38."],
+["a","The ravigneux gearset in the notes has 2 ring gears.",false,"It has 9 gears but only 1 ring gear. The blue planets act as the ring for the red planets. Unit 4, slide 39."],
+["a","In a ravigneux gearset, each set of planet gears has its own carrier.",false,"All planet gears are mounted to one common carrier. Unit 4, slide 39."],
+["a","Ravigneux gears are changed by sliding dog clutches along the output shaft.",false,"Clutch packs lock and unlock the components. Unit 4, slide 38."],
+["a","In ravigneux reverse, the input and output rotate in the same direction.",false,"In reverse they rotate in opposite directions. Unit 4, slide 44."],
+["a","A ravigneux gearset is typically found in a dual clutch transmission.",false,"It's used in 4-speed automatics. A DCT uses manual-style gears on parallel shafts."],
+["a","A conventional automatic uses a torque converter, which is a fluid coupling.",true,"Unit 4, slide 59."],
+["v","A CVT uses a steel belt running between two coned pulleys.",true,"Unit 4, slide 47."],
+["v","CVT pulleys move in and out laterally, so the belt rides up or down the cones.",true,"Unit 4, slide 47."],
+["v","A CVT provides a fixed set of six to eight gear ratios.",false,"Movable cone pulleys give an infinite number of ratios between their limits. Unit 4, slide 47."],
+["v","In a CVT, the pulley with the smaller effective diameter has the higher angular velocity.",true,"Unit 4, slide 51."],
+["v","CVTs are cheap to maintain and replace.",false,"Costly maintenance and replacement is listed as a disadvantage. Unit 4, slide 48."],
+["v","A CVT can have a delay in acceleration when the throttle is pressed.",true,"Unit 4, slide 48."],
+["v","Most electric cars use multi-speed transmissions to keep the motor in its power band.",false,"EVs use one carefully chosen fixed ratio. Unit 4, slide 52."],
+["v","Electric motors only produce useful torque in a narrow RPM band.",false,"They produce torque evenly across a wide RPM range. Unit 4, slide 52."],
+["v","An electric motor's torque is delivered instantly, without building up RPM first.",true,"Unit 4, slide 52."],
+["d","A DCT uses 2 separate clutches to engage 2 concentric input shafts.",true,"Unit 4, slide 54."],
+["d","In a dual clutch transmission, the odd and even gears are carried on the same input shaft.",false,"Odd gears are on one input shaft and even gears on the other, each with its own clutch."],
+["d","A DCT is described in the notes as similar to two half manual transmissions.",true,"Unit 4, slide 54."],
+["d","A DCT has no interruption in power delivery during an upshift.",true,"The next gear is pre-selected, so one clutch opens as the other closes. Unit 4, slide 58."],
+["d","A dual clutch transmission uses a torque converter to couple the engine to the gearbox.",false,"A DCT uses two friction clutch packs. Unit 4, slide 59."],
+["d","A DCT typically shifts in about 1 second.",false,"About 0.1 s. A typical driver takes 0.5 to 1 s in a manual. Unit 4, slide 58."],
+["d","A DCT is less fuel efficient than a manual because it has two clutches.",false,"A DCT is about 3 to 5% more fuel efficient than a manual. Unit 4, slide 58."],
+["d","A DCT is cheaper than a conventional automatic.",false,"A DCT is more expensive, being newer technology. Unit 4, slide 59."],
+["d","A DCT uses the same gearing as a manual: helical gears on parallel shafts.",true,"Unit 4, slide 59."],
+["d","A DCT can be shifted manually with paddles but still has no clutch pedal.",true,"Unit 4, slide 60."],
+["d","DCTs are used only in race cars.",false,"They're in sports cars, higher-end consumer cars and some motorcycles. Unit 4, slide 60."]
+];
+const B=[
+["b","Which transmission uses a steel belt and a pair of movable pulleys?",["Manual","Automatic","CVT","DCT","Ravigneux"],2,"Unit 4, slide 4."],
+["b","Which transmission is a type of automatic that uses two separate clutches?",["Manual","CVT","Synchromesh","DCT","Planetary"],3,"Unit 4, slide 4."],
+["b","Which of the following is not an advantage of a manual transmission?",["Driver selects the gear and RPM","Purest driving experience","Simple and cheap to maintain","Natural theft prevention","Convenient in heavy traffic"],4,"Heavy traffic is a disadvantage of a manual. Unit 4, slide 6."],
+["b","Which application is listed for manual transmissions?",["Snowmobiles","Motorcycles","Most electric cars","Farm equipment","Wind turbines"],1,"Sports cars, motorcycles, ATVs and most consumer European vehicles. Unit 4, slide 6."],
+["b","Why are transmissions needed in a car?",["To store energy","To provide a wide range of speeds","To cool the engine","To steer the wheels","They aren't needed"],1,"The car must drive on city streets and on the highway. Unit 4, slide 3."],
+["b","What is the correct order of a manual gear change?",["Shifter, clutch in, clutch out","Clutch in, shifter, clutch out with throttle","Throttle, shifter, clutch in","Clutch out, shifter, clutch in","Shifter only"],1,"Unit 4, slide 5."],
+["b","Which is listed as a disadvantage of automatic transmissions?",["Requires driver skill","Added weight and complexity","Inconvenient in traffic","No smooth ride","Only 3 gears"],1,"Unit 4, slide 37."],
+["m","How many shafts does the manual gearbox in the notes have?",["1","2","3","4","5"],2,"Input shaft, layshaft and output shaft. Unit 4, slide 8."],
+["m","Which shaft always rotates with the engine?",["Input shaft","Output shaft","Idler shaft","Drive shaft","None"],0,"Unit 4, slide 8."],
+["m","Which shaft rotates only when an output gear is selected?",["Input shaft","Layshaft","Output shaft","Countershaft","Idler shaft"],2,"Unit 4, slide 8."],
+["m","What is another name for the layshaft?",["Mainshaft","Countershaft","Driveshaft","Half shaft","Camshaft"],1,"Unit 4, slide 8."],
+["m","What does a reverted layout mean?",["The output turns backwards","The input and output shafts are in line","There is no layshaft","The gears are reversed","The engine is transverse"],1,"Unit 4, slide 8."],
+["m","Which vehicles typically use a reverted gearbox layout?",["FWD with transverse engines","RWD with longitudinal engines","Electric cars","Motorcycles only","All vehicles"],1,"Unit 4, slide 8."],
+["m","How many layshaft gears are in the notes' 5-speed gearbox?",["5","6","7","8","9"],2,"Gear B, five forward gears and reverse gear M. Unit 4, slide 9."],
+["m","How many output gears are in the notes' 5-speed gearbox?",["4","5","6","7","8"],2,"Five forward gears and reverse gear O. Unit 4, slide 9."],
+["m","What is the purpose of the idler gear?",["To increase the ratio","To reverse the direction of rotation","To match speeds","To lock the output shaft","To reduce noise"],1,"Unit 4, slide 17."],
+["m","In the notes' gearbox, which dog clutch engages reverse?",["Dog clutch 1","Dog clutch 2","Dog clutch 3","A separate reverse clutch","None"],0,"Dog clutch 1 slides right to engage gear O. Unit 4, slide 17."],
+["m","In the notes' gearbox, which gears does dog clutch 3 control?",["1st and reverse","2nd and 3rd","4th and 5th","3rd and 4th","5th and reverse"],2,"Right for 4th (gear J), left for 5th (gear L). Unit 4, slides 15 to 16."],
+["m","What connects a dog clutch to the output shaft?",["A key","A splined hub","A bearing","A weld","Friction"],1,"Unit 4, slide 10."],
+["m","Using the layout from the notes, how many gears would a 6-speed manual with reverse have?",["15","16","17","18","19"],2,"1 input, 8 layshaft, 7 output and 1 idler."],
+["m","How many dog clutches would a 4-speed manual with reverse need?",["2","3","4","5","6"],1,"5 output gears, with each dog clutch serving 2."],
+["m","In the notes' gearbox, which gears form the path for 3rd gear?",["A, B, C, D","A, B, E, F","A, B, G, H","A, B, I, J","A, B, K, L"],2,"Dog clutch 2 slides left to engage gear H. Unit 4, slide 14."],
+["m","Which gear does gear O mesh with in reverse?",["Gear M directly","Gear N, the idler","Gear A","Gear L","Gear D"],1,"The path is M to N to O. Unit 4, slide 17."],
+["m","What causes the layshaft to rotate?",["The dog clutch","Gears A and B meshing","The output shaft","The idler gear","The differential"],1,"Unit 4, slide 8."],
+["g","The gearbox ratio is 3.2 and the final drive ratio is 3.9. What is the total ratio?",["0.82","7.1","12.48","3.55","1.22"],2,"i_t = 3.2 × 3.9 = 12.48."],
+["g","The engine runs at 3000 RPM with a total ratio of 10. What is the wheel speed?",["30 RPM","300 RPM","3000 RPM","30,000 RPM","3.33 RPM"],1,"3000 / 10 = 300 RPM."],
+["g","The engine makes 200 Nm and the total ratio is 12. Ignoring losses, what is the wheel torque?",["16.7 Nm","200 Nm","1200 Nm","2400 Nm","24,000 Nm"],3,"200 × 12 = 2400 Nm."],
+["g","The wheel torque is 1500 Nm and the wheel radius is 0.30 m. What is the tractive force?",["450 N","1500 N","2500 N","5000 N","15,000 N"],3,"F = 1500 / 0.30 = 5000 N."],
+["g","A wheel of radius 0.30 m turns at 600 RPM. What is the vehicle speed?",["18 km/h","33.9 km/h","67.9 km/h","135.7 km/h","180 km/h"],2,"ω = 600 × 2π / 60 = 62.8 rad/s. v = 62.8 × 0.30 = 18.85 m/s = 67.9 km/h."],
+["g","N_A = 20, N_B = 40, N_C = 15 and N_D = 45. What is the 1st gear ratio?",["1.5","2","3","5","6"],4,"(40/20)(45/15) = 2 × 3 = 6."],
+["g","Which gear has no effect on the reverse gear ratio?",["A","B","M","N","O"],3,"N is the idler. i_GR = (N_B/N_A)(N_O/N_M). Unit 4, slide 17."],
+["g","Which gear has the lowest gear ratio?",["1st","2nd","3rd","Top gear","Reverse"],3,"Unit 4, slide 7."],
+["g","What does a gear ratio of 0.8 mean?",["The output turns slower than the input","The output turns faster than the input","The output turns backwards","There is no torque at the output","The gears are slipping"],1,"A ratio below 1 is an overdrive."],
+["g","An engine makes 240 hp at 6000 RPM. What is its torque?",["40 lb·ft","148 lb·ft","210 lb·ft","1440 lb·ft","6858 lb·ft"],2,"T = HP × 5252 / RPM = 240 × 5252 / 6000 = 210 lb·ft."],
+["g","In the notes' example, N1 = 32, N2 = 40, N3 = 16 and N4 = 64, with the engine at 6000 RPM. What is the gearbox output speed?",["1200 RPM","1500 RPM","4800 RPM","7500 RPM","30,000 RPM"],0,"i = (40/32)(64/16) = 1.25 × 4 = 5. 6000 / 5 = 1200 RPM. Unit 4, slide 19."],
+["g","In the same example the engine makes 240 hp at 6000 RPM. What is the torque at gear 4?",["42 lb·ft","210 lb·ft","263 lb·ft","1050 lb·ft","3992 lb·ft"],3,"Engine torque is 210 lb·ft. 210 × 5 = 1050 lb·ft."],
+["g","With a final drive ratio of 3.8 and 2.3 ft diameter wheels, what is the tractive force?",["1736 lbf","1826 lbf","3471 lbf","3992 lbf","9181 lbf"],2,"Wheel torque = 1050 × 3.8 = 3992 lb·ft. Radius = 1.15 ft. 3992 / 1.15 = 3471 lbf."],
+["g","What happens if you increase the final drive ratio?",["More wheel torque, lower top speed","Less wheel torque, higher top speed","No change","Only reverse changes","The engine speeds up"],0,"A larger ratio gives more torque but slower wheel speed."],
+["g","A reverted gearbox has N_A = 24, N_B = 36 and N_C = 18, all with the same pitch. How many teeth does N_D need?",["24","30","42","54","60"],2,"N_A + N_B = N_C + N_D, so 60 = 18 + N_D, giving N_D = 42."],
+["g","An engine makes 300 Nm at 4000 RPM. What is its power?",["1.2 kW","20 kW","125.7 kW","1200 kW","7540 kW"],2,"P = Tω = 300 × 4000 × 2π / 60 = 125,664 W."],
+["c","Which type of clutch eliminates slip between the input and output?",["Plate clutch","Centrifugal clutch","Dog clutch","Fluid coupling","All of the above slip"],2,"Meshing teeth lock the parts together. Unit 5, slide 41."],
+["c","Which machine would most likely use a centrifugal clutch?",["Car with a manual transmission","Chainsaw","Marine drive","Dual clutch transmission","None of the above"],1,"Chainsaws, lawn mowers, scooters, go-karts and mopeds. Unit 5, slide 40."],
+["c","In a plate clutch, which component pushes the clutch plate against the flywheel?",["Diaphragm spring","Pressure plate","Housing","Clutch fork","Flywheel"],1,"The pressure plate does it through its leaf springs. Unit 5, slide 34."],
+["c","In a plate clutch, which component is connected to the engine?",["Clutch plate","Pressure plate","Flywheel","Diaphragm spring","Clutch fork"],2,"Unit 5, slide 34."],
+["c","Which component releases the clutch plate when the pedal is pressed?",["Flywheel","Diaphragm spring","Friction material","Splined shaft","Housing"],1,"The pedal pushes its inner circle, which pulls the leaf springs back. Unit 5, slide 34."],
+["c","Where is the friction material on a plate clutch's clutch plate?",["On the flywheel only","On one side","On both sides","On the diaphragm spring","There is none"],2,"Unit 5, slide 34."],
+["c","Which clutch is self-actuating?",["Plate clutch","Centrifugal clutch","Dog clutch","Synchromesh","Clutch pack"],1,"Unit 5, slide 39."],
+["c","What engages a centrifugal clutch?",["A foot pedal","Centrifugal force overcoming the springs","Hydraulic pressure","A selector fork","An electric motor"],1,"Unit 5, slide 39."],
+["c","Which is a disadvantage of centrifugal clutches?",["Hard to use","Expensive to make","Prone to overheating at low speeds","Can't slip","Needs a speed-matching cone"],2,"Power loss from slip and overheating at low speed. Unit 5, slide 40."],
+["c","What has replaced centrifugal clutches in many applications?",["Dog clutches","Fluid couplings","Plate clutches","Belts","Synchros"],1,"Unit 5, slide 39."],
+["c","Which is a disadvantage of dog clutches?",["Friction material wears out","Lots of heat generated","Can't be engaged from rest or at high speed","They slip","They're self-actuating"],2,"Unit 5, slide 42."],
+["c","Which is listed as an application of dog clutches?",["Chainsaws","Marine drives","Scooters","Lawn mowers","Mopeds"],1,"Manual transmissions, marine drives and heavy machinery. Unit 5, slide 42."],
+["c","What is the purpose of synchromesh?",["To increase the gear ratio","To match the speeds of the gear and shaft before engagement","To reverse the output","To cool the gearbox","To replace the clutch pedal"],1,"Unit 4, slide 11."],
+["c","What surfaces does a synchromesh use for speed matching?",["Flat plates","Conical surfaces with friction material","Magnets","Spur gear teeth","Fluid"],1,"Unit 5, slide 43."],
+["c","Which is listed as an application of plate clutches?",["Chainsaws","Manual transmissions in cars and trucks","Go-karts","Bicycles","Wind turbines"],1,"Unit 5, slide 35."],
+["c","When a clutch is engaged but slipping, how do the input and output turn?",["At the same speed","At different speeds","Both stationary","Opposite directions","Only the output turns"],1,"Unit 5, slide 33."],
+["c","What connects the diaphragm spring's outer circle to the pressure plate?",["Leaf springs","Bolts","The flywheel","The clutch fork","Splines"],0,"Unit 5, slide 34."],
+["p","What is another name for the ring gear?",["Sun","Annulus","Carrier","Pinion","Idler"],1,"Unit 4, slide 22."],
+["p","What is the central gear in a planetary set called?",["Ring gear","Planet gear","Sun gear","Annulus","Carrier"],2,"Unit 4, slide 22."],
+["p","What are the planet gears mounted to?",["The sun gear","The ring gear","The planet carrier","The housing","The output shaft"],2,"Unit 4, slide 22."],
+["p","A planetary set has D_s = 40 mm and D_p = 20 mm. What is D_a?",["60 mm","80 mm","100 mm","120 mm","40 mm"],1,"D_a = D_s + 2D_p = 40 + 40 = 80 mm."],
+["p","N_s = 24 and N_a = 72. How many teeth are on each planet?",["12","24","36","48","96"],1,"N_a = N_s + 2N_p, so N_p = (72 − 24)/2 = 24."],
+["p","N_s = 20 and N_a = 60 with the ring locked, sun input and carrier output. What is the ratio?",["0.25","0.75","3","4","1.33"],3,"i = (20 + 60)/20 = 4."],
+["p","N_s = 20 and N_a = 60 with the sun locked, carrier input and ring output. What is the ratio?",["0.25","0.75","1.33","3","4"],1,"i = 60/80 = 0.75, an overdrive."],
+["p","N_s = 20 and N_a = 60 with the carrier locked, sun input and ring output. What is the ratio?",["3 (same direction)","3 (opposite direction)","4 (opposite direction)","0.33 (opposite direction)","1"],1,"i = N_a/N_s = 3, in opposite directions."],
+["p","In a 3-speed, which locked component gives 1st gear?",["Ring gear","Sun gear","Planet carrier","Nothing (direct drive)","Everything"],0,"Case 1 gives a ratio typically above 2. Unit 4, slide 25."],
+["p","In a 3-speed, which locked component gives reverse?",["Ring gear","Sun gear","Planet carrier","Nothing","The housing"],2,"Unit 4, slide 27."],
+["p","In a 3-speed planetary, what gives 3rd gear?",["Ring locked","Sun locked","Carrier locked","Entire set locked together","Nothing locked"],3,"Direct drive with a ratio of 1. Unit 4, slide 28."],
+["p","In the notes' bicycle hub, N_s = 45 and N_a = 105 with the annulus fixed. What is the ratio?",["2.33","3.33","0.43","0.70","1.43"],1,"i = (45 + 105)/45 = 3.33. Unit 4, slide 34."],
+["p","For the same bicycle hub, how many teeth does each planet gear have?",["15","30","60","75","150"],1,"N_p = (105 − 45)/2 = 30."],
+["p","N_s = 30 and N_a = 90. What is the carrier's equivalent number of teeth?",["60","90","120","150","2700"],2,"N_c = N_s + N_a = 120."],
+["p","N_s = 30 and N_a = 90 with the ring locked and the sun input at 3000 RPM. What is the carrier speed?",["750 RPM","1000 RPM","2250 RPM","9000 RPM","12,000 RPM"],0,"i = 120/30 = 4, so 3000 / 4 = 750 RPM."],
+["a","How many forward gears does the ravigneux gearset in the notes provide?",["2","3","4","5","6"],2,"4 forward and 1 reverse. Unit 4, slide 38."],
+["a","How many concentric input shafts does a ravigneux gearset have?",["1","2","3","4","None"],1,"Unit 4, slide 38."],
+["a","What happens in ravigneux 1st gear?",["Carrier locked; small sun in, ring out","Large sun locked; carrier in, ring out","Entire set locked","Ring locked; carrier in","Small sun locked"],0,"Unit 4, slide 40."],
+["a","What happens in ravigneux 2nd gear?",["Carrier locked; small sun in","Large sun locked; small sun in, ring out","Entire set locked","Large sun locked; carrier in","Ring locked"],1,"Unit 4, slide 41."],
+["a","What happens in 3rd gear of the ravigneux gearset?",["The planet carrier is locked","The large sun gear is locked","The entire gearset is locked (direct drive)","The small sun gear is locked","The ring gear is locked"],2,"Unit 4, slide 42."],
+["a","What happens in ravigneux 4th gear?",["Carrier locked; small sun in","Large sun locked; small sun in","Large sun locked; carrier in, ring out","Entire set locked","Ring locked"],2,"Unit 4, slide 43."],
+["a","Which ravigneux gear has the input and output rotating in opposite directions?",["1st","2nd","3rd","4th","Reverse"],4,"Unit 4, slide 44."],
+["a","How many clutch packs connect the input to the ravigneux shafts in the notes?",["1","2","3","4","5"],1,"Unit 4, slide 45."],
+["a","In a ravigneux gearset, what acts as the ring gear for the small (red) planet gears?",["The large sun gear","The large (blue) planet gears","The housing","The carrier","Nothing"],1,"Unit 4, slide 39."],
+["a","What couples the engine to the gearbox in a conventional automatic?",["Dog clutch","Torque converter","Steel belt","Two clutch packs","Centrifugal clutch"],1,"Unit 4, slide 59."],
+["v","How does a CVT change its ratio?",["Swapping gears","Pulleys moving axially to change the belt's effective diameter","Using a torque converter","Locking a planet carrier","Changing belt length"],1,"Unit 4, slide 49."],
+["v","Which is listed as a CVT application?",["Motorcycles","Snowmobiles","Wind turbines","Sports cars","Chainsaws"],1,"Unit 4, slide 48."],
+["v","Which is a disadvantage of CVTs?",["Fixed gear steps","Poor fuel economy","Monotonous engine sound","Needs a clutch pedal","Jerky shifts"],2,"Also costly maintenance and a delay in acceleration. Unit 4, slide 48."],
+["v","Engine speed is constant. How do you increase the output speed of a CVT?",["Increase the input pulley's effective diameter","Decrease the input pulley's effective diameter","Increase the output pulley's effective diameter","Use a longer belt","Output speed can't change"],0,"A larger driving diameter and smaller driven diameter lower the ratio. Unit 4, slide 51."],
+["v","A CVT input pulley is at 80 mm, the output at 200 mm and the engine at 2500 RPM. What is the output speed?",["400 RPM","1000 RPM","2500 RPM","6250 RPM","8000 RPM"],1,"i = 200/80 = 2.5, so 2500 / 2.5 = 1000 RPM."],
+["v","Why don't electric cars use multi-speed transmissions?",["Motors only spin one way","Motors make torque evenly across a wide RPM range","Gears can't handle the torque","It's illegal","Batteries are too heavy"],1,"Unit 4, slide 52."],
+["v","Which is not a CVT component?",["Input pulley","Output pulley","Steel belt","Pulley control system","Ravigneux gearset"],4,"Unit 4, slide 49."],
+["v","In a CVT, which pulley spins faster?",["The one with the larger effective diameter","The one with the smaller effective diameter","Always the input","Always the output","They spin at the same speed"],1,"Unit 4, slide 51."],
+["d","What is the typical shift time of a dual clutch transmission?",["0.01 s","0.1 s","0.5 s","1 s","2 s"],1,"Unit 4, slide 58."],
+["d","Which of the following is not present in a dual clutch transmission?",["Helical gears","Concentric shafts","Clutch packs","Dog clutches","Torque converter"],4,"The torque converter belongs to the conventional automatic."],
+["d","Why is a DCT more fuel efficient than a conventional automatic?",["It has more gears","It avoids torque converter losses","Its gears are lighter","It uses a steel belt","It isn't"],1,"Unit 4, slide 59."],
+["d","A DCT is accelerating in 3rd gear. Which gear is pre-selected, and on which shaft?",["4th, on the inner shaft","4th, on the outer shaft","2nd, on the inner shaft","2nd, on the outer shaft","No gear is pre-selected"],1,"Odd gears are on the inner shaft and even gears on the outer hollow shaft."],
+["d","How much more fuel efficient is a DCT than a manual?",["1 to 2%","3 to 5%","5 to 10%","15 to 20%","It's less efficient"],1,"Unit 4, slide 58."],
+["d","How much more fuel efficient is a DCT than a conventional automatic?",["1 to 2%","3 to 5%","5 to 10%","20 to 30%","It's less efficient"],2,"Unit 4, slide 59."],
+["d","Which was the first production car to offer a DCT?",["1999 Porsche 911","2004 VW Golf R32","2010 Ford Focus","1985 Audi Quattro","2015 Tesla Model S"],1,"VW called it a DSG. Unit 4, slide 60."],
+["d","How many speeds does the Porsche PDK in the notes have?",["5","6","7","8","9"],2,"Unit 4, slide 56."],
+["d","In the Porsche PDK in 2nd gear, which clutch is engaged and which shaft is connected?",["Clutch 1, inner shaft","Clutch 1, outer shaft","Clutch 2, inner shaft","Clutch 2, outer shaft","Both clutches"],3,"Unit 4, slide 57."],
+["d","In a 7-speed DCT, how many forward gears are on the even (outer) shaft?",["2","3","4","6","7"],1,"2nd, 4th and 6th."]
+];
+
+const C=[
+{t:"Manual transmission",stem:"A 5-speed manual transmission has the reverted layout from the lecture notes. The car is in 2nd gear with the engine at 4800 RPM producing 150 Nm. The differential has a final drive ratio of 4.0 and the wheels have a radius of 0.30 m.",given:"N<sub>A</sub> = 30 (input) · N<sub>B</sub> = 45 (layshaft) · N<sub>E</sub> = 25 (layshaft, 2nd) · N<sub>F</sub> = 50 (output, 2nd)",
+parts:[["Determine the 2nd gear ratio of the gearbox.",1,["0.33","2.0","3.0","3.5"],2],["Determine the speed of the car.",1.5,["12.6 km/h","45.2 km/h","90.5 km/h","181 km/h"],1],["Determine the tractive force at the wheels.",1.5,["540 N","1500 N","1800 N","6000 N"],3]],
+work:["i<sub>G2</sub> = (N<sub>B</sub>/N<sub>A</sub>)(N<sub>F</sub>/N<sub>E</sub>) = (45/30)(50/25) = 1.5 × 2 = <b>3.0</b>","i<sub>t</sub> = i<sub>G</sub> · i<sub>f</sub> = 3.0 × 4.0 = 12","n<sub>wheel</sub> = 4800 / 12 = 400 RPM → ω = 400 · 2π / 60 = 41.9 rad/s","v = ωr = 41.9 × 0.30 = 12.57 m/s × 3.6 = <b>45.2 km/h</b>","T<sub>wheel</sub> = 150 × 12 = 1800 Nm → F = T/r = 1800 / 0.30 = <b>6000 N</b>"]},
+{t:"Reverted layout",stem:"The gearbox from C1 uses the same diametral pitch for every gear. The 1st gear layshaft gear C has 20 teeth.",given:"N<sub>A</sub> = 30 · N<sub>B</sub> = 45 · N<sub>C</sub> = 20",
+parts:[["How many teeth does the 1st gear output gear D need?",1,["25","40","55","65"],2],["Determine the 1st gear ratio of the gearbox.",1,["0.24","2.75","4.125","5.5"],2]],
+work:["Reverted: r<sub>A</sub> + r<sub>B</sub> = r<sub>C</sub> + r<sub>D</sub>. With the same pitch, N<sub>A</sub> + N<sub>B</sub> = N<sub>C</sub> + N<sub>D</sub>","75 = 20 + N<sub>D</sub> → <b>N<sub>D</sub> = 55</b>","i<sub>G1</sub> = (45/30)(55/20) = 1.5 × 2.75 = <b>4.125</b>"]},
+{t:"Dual clutch transmission",stem:"A 7-speed DCT puts each gear on a single mesh: a driving gear on one of the input shafts drives an output gear on the output shaft. In 3rd gear the driving gear has 32 teeth and the output gear has 48. The final drive ratio is 3.5, the wheel radius is 0.32 m and the engine redlines at 6300 RPM.",given:"",
+parts:[["Determine the total gear ratio in 3rd gear.",1,["1.5","2.33","5.25","7.88"],2],["Determine the top speed in 3rd gear.",2,["40.2 km/h","144.8 km/h","289.5 km/h","506.7 km/h"],1],["How many driving gears for forward speeds are on the inner (odd) shaft?",1,["2","3","4","7"],2]],
+work:["i<sub>3</sub> = 48 / 32 = 1.5 → i<sub>t</sub> = 1.5 × 3.5 = <b>5.25</b>","n<sub>wheel</sub> = 6300 / 5.25 = 1200 RPM → ω = 125.7 rad/s","v = 125.7 × 0.32 = 40.2 m/s = <b>144.8 km/h</b>","Odd gears 1, 3, 5, 7 → <b>4</b> on the inner shaft. The even gears 2, 4, 6 are on the outer hollow shaft."]},
+{t:"Planetary gears",stem:"A planetary gear train has a sun gear with 30 teeth and a ring gear with 90 teeth.",given:"N<sub>s</sub> = 30 · N<sub>a</sub> = 90",
+parts:[["How many teeth are on each planet gear?",1,["15","30","60","120"],1],["The annulus is locked, the sun is the input and the carrier is the output. Determine the gear ratio.",1,["0.25","1.33","3","4"],3],["The sun is locked, the carrier is the input at 2000 RPM and the ring is the output. Determine the output speed.",1,["1500 RPM","2000 RPM","2667 RPM","6000 RPM"],2]],
+work:["D<sub>a</sub> = D<sub>s</sub> + 2D<sub>p</sub> → 90 = 30 + 2N<sub>p</sub> → <b>N<sub>p</sub> = 30</b>","Case 1: i = (N<sub>s</sub> + N<sub>a</sub>)/N<sub>s</sub> = 120/30 = <b>4</b>","Case 2: i = N<sub>a</sub>/(N<sub>s</sub> + N<sub>a</sub>) = 90/120 = 0.75 (overdrive)","n<sub>out</sub> = n<sub>in</sub> / i = 2000 / 0.75 = <b>2667 RPM</b>"]},
+{t:"Imperial units",stem:"An engine produces 200 lb·ft at 4500 RPM. In 1st gear the transmission ratio is 3.2, the final drive ratio is 3.73 and the tire radius is 13 in.",given:"",
+parts:[["Determine the engine's power.",1.5,["128.0 hp","171.4 hp","229.9 hp","900.0 hp"],1],["Determine the tractive force at the tires.",1.5,["183.6 lbf","640 lbf","2204 lbf","2387 lbf"],2]],
+work:["HP = T · RPM / 5252 = 200 × 4500 / 5252 = <b>171.4 hp</b>","T<sub>wheel</sub> = 200 × 3.2 × 3.73 = 2387 lb·ft","r = 13/12 = 1.083 ft → F = 2387 / 1.083 = <b>2204 lbf</b>"]},
+{t:"CVT",stem:"A CVT runs with the engine at 3000 RPM. The input pulley's effective diameter is 60 mm and the output pulley's is 150 mm.",given:"",
+parts:[["Determine the output speed.",1,["1200 RPM","3000 RPM","4500 RPM","7500 RPM"],0],["The pulleys shift to 120 mm (input) and 90 mm (output). Determine the new output speed.",1,["2250 RPM","3000 RPM","4000 RPM","4500 RPM"],2]],
+work:["i = D<sub>out</sub>/D<sub>in</sub> = 150/60 = 2.5 → n<sub>out</sub> = 3000 / 2.5 = <b>1200 RPM</b>","i = 90/120 = 0.75 → n<sub>out</sub> = 3000 / 0.75 = <b>4000 RPM</b>"]}
+];
+const D=[
+{q:"Draw the output gear, shaft and dog clutch of a synchromesh transmission, before gear selection and once engaged. Label each component. Describe in three steps how the gear is engaged.",m:"syn",
+r:[["Output gear drawn with dog teeth and friction cone",1],["Dog clutch drawn with internal spline and inner friction cone",1],["Shaft drawn with spline connection to the dog clutch",1],["Step 1: shaft and dog clutch spin together through the spline; the output gear turns at its own speed",1],["Step 2: the selector fork slides the dog clutch along the shaft; the cones touch and friction matches the speeds",1],["Step 3: the dog teeth mesh with the gear, locking the gear to the shaft",1]]},
+{q:"Draw a centrifugal clutch and label the important components. Briefly describe how it works (2 to 3 sentences). Name a machine that would use one.",m:"cen",
+r:[["Sketch with correct overall arrangement (shoes inside an outer drum)",1],["Springs labelled",.5],["Friction material labelled",.5],["The input shaft drives an inner disc split into shoes held together by springs and lined with friction material",.5],["As speed rises, centrifugal force overcomes the springs and the shoes move outward to contact the drum",.5],["The outer drum is connected to the output and is driven once the shoes engage",.5],["A valid application (chainsaw, lawn mower, scooter, go-kart, moped)",.5]]},
+{q:"Draw a schematic of a 5-speed dual clutch transmission in the style of the manual gearbox from the notes. Label the clutches, both input shafts and the output shaft, and number the gears. Explain why shifting does not interrupt power delivery.",m:"dct",
+r:[["Concentric input shafts drawn correctly (solid inner shaft runs through the hollow outer shaft)",1],["Two clutches, each connected to one input shaft",1],["Odd gears on one input shaft and even gears on the other",1],["Output shaft with free output gears and dog clutches",1],["Labels: engine, C1, C2, shafts, gear numbers, to differential",1],["Explanation: the next gear is pre-selected on the other shaft; a shift swaps the clutches (one opens as the other closes)",1]]},
+{q:"Draw a plate clutch in cross-section and label its components. Explain what happens when the driver presses the clutch pedal.",m:"pla",
+r:[["Flywheel, connected to the engine",.5],["Clutch plate with friction material on both sides",.5],["Clutch plate on the splined transmission input shaft",.5],["Pressure plate with leaf springs",.5],["Diaphragm spring",.5],["Housing",.5],["Pedal pushes the diaphragm spring's inner circle, which pulls the pressure plate back and releases the clutch plate from the flywheel",1]]},
+{q:"Compare a dual clutch transmission with a standard manual transmission and with a conventional automatic transmission. Give three differences.",m:"cmp",
+r:[["One correct difference from a manual",1],["A second correct difference from a manual",1],["One correct difference from a conventional automatic",1]]}
+];
+const models={
+syn:`<ul><li><b>Before selection:</b> the collar (ring with internal dog teeth) sits on the splined hub between gears and spins with the mainshaft. The gear spins freely at a different speed. It has external dog teeth and a cone on its side.</li><li><b>Engaged:</b> the selector fork has slid the collar against the gear. The cones have matched the speeds, and the collar's dog teeth are meshed over the gear's dog teeth.</li><li>Reference sketch: Unit 4, slide 11, or Unit 5, slide 43. Labels to show are gear, dog teeth, cones, splined hub, ring with internal dog teeth, slot for selector fork and mainshaft.</li></ul>`,
+cen:`__CEN__<p class="cap">Inner hub and shoes connect to the input. The outer drum connects to the output. Springs pull the shoes inward. Friction lining is on the shoes' outer faces.</p>`,
+dct:`__DCT__<p class="cap">C1 drives the solid inner shaft (gears 1, 3, 5). C2 drives the hollow outer shaft (gears 2, 4). Dog clutches lock the output gears to the output shaft.</p>`,
+pla:`<ul><li>From the engine side, in order: flywheel → clutch plate (friction material on both faces, splined to the transmission input shaft) → pressure plate with leaf springs → diaphragm spring, all inside the housing.</li><li><b>Pedal released:</b> the springs clamp the clutch plate between the pressure plate and flywheel, so engine torque passes through friction.</li><li><b>Pedal pressed:</b> the fork pushes the diaphragm spring's inner circle. Its outer edge pulls the pressure plate's leaf springs back, and the clutch plate is released.</li><li>Reference sketch: Unit 5, slides 36 to 37.</li></ul>`,
+cmp:`<ul><li><b>Vs manual:</b> shifts automatically with no clutch pedal; no interruption in power delivery thanks to pre-selection; shifts in about 0.1 s against 0.5 to 1 s; about 3 to 5% more fuel efficient.</li><li><b>Vs automatic:</b> no torque converter, so 5 to 10% more fuel efficient; uses the manual's helical gears on parallel shafts instead of a planetary set; more expensive (newer technology).</li></ul>`
+};
+function cenSVG(){const c=150,p=(r,a)=>[c+r*Math.cos(a*Math.PI/180),c+r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(1)).join(' ');let s='';
+for(let k=0;k<3;k++){const a0=k*120+12,a1=k*120+108;s+=`<path d="M${p(104,a0)} A104 104 0 0 1 ${p(104,a1)} L${p(84,a1)} A84 84 0 0 0 ${p(84,a0)} Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${p(108,a0+3)} A108 108 0 0 1 ${p(108,a1-3)}" fill="none" stroke="var(--pen)" stroke-width="4"/>`;
+const b0=a1-6,b1=a1+18,pts=[];for(let i=0;i<=8;i++){const a=b0+(b1-b0)*i/8,r=i%2?70:80;pts.push(p(i==0||i==8?84:r,a))}s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+s+=`<line x1="${p(26,k*120+60).split(' ')[0]}" y1="${p(26,k*120+60).split(' ')[1]}" x2="${p(84,k*120+60).split(' ')[0]}" y2="${p(84,k*120+60).split(' ')[1]}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>`}
+return `<svg viewBox="0 0 300 300" role="img" aria-label="Centrifugal clutch: outer drum, three shoes with friction lining, springs between shoes, central hub"><circle cx="150" cy="150" r="122" fill="none" stroke="currentColor" stroke-width="3"/>${s}<circle cx="150" cy="150" r="24" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="150" cy="150" r="6" fill="currentColor"/></svg>`}
+function dctSVG(){const g=[[2,150,40],[4,220,56],[5,320,64],[3,390,50],[1,480,30]];let s='';
+g.forEach(([n,x,r])=>{const R=120-r;s+=`<rect x="${x-7}" y="${121-r}" width="14" height="${2*r}" fill="currentColor"/><rect x="${x-7}" y="${241-R}" width="14" height="${2*R}" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/><text x="${x}" y="${Math.min(348,241+R+16)}" text-anchor="middle" font-size="14" fill="currentColor">${n}</text>`});
+[[185],[355],[515]].forEach(([x])=>{s+=`<rect x="${x-7}" y="222" width="14" height="38" fill="none" stroke="var(--pen)" stroke-width="2.5"/>`});
+return `<svg viewBox="0 0 600 356" role="img" aria-label="DCT schematic with two clutches, concentric input shafts, odd and even gears, and an output shaft with dog clutches"><text x="10" y="108" font-size="13" fill="currentColor">Engine</text><rect x="10" y="117" width="50" height="8" fill="currentColor"/><rect x="60" y="48" width="48" height="146" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="66" y="56" width="12" height="22" fill="currentColor"/><rect x="66" y="164" width="12" height="22" fill="currentColor"/><rect x="78" y="70" width="4" height="102" fill="currentColor"/><rect x="86" y="86" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="86" y="138" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="98" y="104" width="4" height="34" fill="currentColor"/><text x="62" y="40" font-size="13" fill="currentColor">C1</text><text x="84" y="212" font-size="13" fill="currentColor">C2</text><rect x="82" y="117" width="20" height="8" fill="currentColor"/><rect x="102" y="110" width="160" height="22" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="102" y1="117" x2="262" y2="117" stroke="currentColor" stroke-dasharray="4 3"/><line x1="102" y1="125" x2="262" y2="125" stroke="currentColor" stroke-dasharray="4 3"/><rect x="262" y="117" width="290" height="8" fill="currentColor"/><rect x="120" y="237" width="470" height="8" fill="currentColor"/>${s}<text x="592" y="282" text-anchor="end" font-size="13" fill="currentColor">To differential</text></svg>`}
+models.cen=models.cen.replace('__CEN__',cenSVG());models.dct=models.dct.replace('__DCT__',dctSVG());
+
+const KEY='me2d03-final-clutch-quiz-v3';let S={a:{},b:{},c:{},d:{},o:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.a)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const L='abcde';const fmt=n=>(Math.round(n*10)/10).toString();
+function mark(ok){return `<span class="mk hand ${ok?'ok':''}">${ok?'✓':'✗'}</span>`}
+const cls=(done,sel,ok,isAns)=>done?(sel?(ok?'sel good':'sel bad'):(!ok&&isAns?'right':'')):'';
+const fbk=(done,ok,txt,e,k)=>`<p class="fb hand ${done?'show':''} ${ok?'ok':''}">${ok?'Correct.':txt}<small>${e}</small></p>${done?`<button class="again" data-retry="${k}">Try again</button>`:''}`;
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const PIN=/^(All of|None|It isn't|It's less|Output speed can't|No gear|Nothing|Both|Everything|Any of|There is none)/;
+const ORD=B.map((q,i)=>{const o=q[2].map((_,j)=>j);if(q[2].every(t=>/^[\d.,−-]+(\s|$)/.test(t)))return o;const free=o.filter(j=>!PIN.test(q[2][j])),pin=o.filter(j=>PIN.test(q[2][j]));const r=rng(i*7919+13);for(let k=free.length-1;k>0;k--){const m=Math.floor(r()*(k+1));[free[k],free[m]]=[free[m],free[k]]}return free.concat(pin)});
+const TN=Object.fromEntries(TOPICS);let topic=S.o.t||'all';
+function qA(i){const [tp,q,t,e]=A[i],v=S.a[i],done=v!==undefined,ok=done&&v===t;
+return `<div class="q" id="qa${i}"><div class="num">${i+1}.${done?mark(ok):''}</div><div><p class="stem">${q}</p><div class="tf">${[true,false].map(b=>`<button class="opt ${cls(done,v===b,ok,b===t)}" data-a="${i}" data-v="${b}" ${done?'disabled':''} aria-label="${b?'True':'False'}"><span class="let">${b?'T':'F'}</span></button>`).join('')}</div>${fbk(done,ok,'Not quite. The answer is '+(t?'True':'False')+'.',e,'a:'+i)}</div></div>`}
+function qB(i){const [tp,q,o,a,e]=B[i],v=S.b[i],done=v!==undefined,ok=done&&v===a,ord=ORD[i],al=L[ord.indexOf(a)];
+return `<div class="q" id="qb${i}"><div class="num">${i+1}.${done?mark(ok):''}</div><div><p class="stem">${q}</p>${ord.map((j,d)=>`<button class="opt ${cls(done,v===j,ok,j===a)}" data-b="${i}" data-v="${j}" ${done?'disabled':''}><span class="let">${L[d]}</span><span>${o[j]}</span></button>`).join('')}${fbk(done,ok,'Not quite. The answer is ('+al+').',e,'b:'+i)}</div></div>`}
+function group(arr,fn){let last='',out='';arr.forEach((q,i)=>{if(topic!=='all'&&q[0]!==topic)return;if(q[0]!==last){last=q[0];out+=`<h3 class="th3">${TN[q[0]]}</h3>`}out+=fn(i)});return out}
+function renderA(){document.getElementById('qa').innerHTML=group(A,qA)}
+function renderB(){document.getElementById('qb').innerHTML=group(B,qB)}
+function renderTopics(){const n=k=>[...A,...B].filter(q=>k==='all'||q[0]===k).length;document.getElementById('topics').innerHTML=[['all','All topics'],...TOPICS].map(([k,t])=>`<button class="chip ${topic===k?'on':''}" data-t="${k}">${t} <span>${n(k)}</span></button>`).join('')}
+function renderC(){document.getElementById('qc').innerHTML=C.map((p,i)=>{const tp=p.parts.reduce((s,x)=>s+x[1],0);const anyDone=p.parts.some((x,j)=>S.c[i+'.'+j]!==undefined);
+return `<div class="q prob"><div class="num">${i+1}.</div><div><p class="stem"><b>${p.t}</b> <span class="pts">(${fmt(tp)} points)</span><br>${p.stem}</p>${p.given?`<p class="given">${p.given}</p>`:''}${p.parts.map((x,j)=>{const k=i+'.'+j,v=S.c[k],done=v!==undefined,ok=done&&v===x[3];
+return `<div class="sp"><span>${L[j]})${done?mark(ok):''}</span><div>${x[0]} <span class="pts">(${fmt(x[1])})</span><div class="copts">${x[2].map((t,m)=>`<button class="opt ${cls(done,v===m,ok,m===x[3])}" data-c="${k}" data-v="${m}" ${done?'disabled':''}><span class="let">${L[m]}</span><span>${t}</span></button>`).join('')}</div>${done?`<p class="fb hand show ${ok?'ok':''}">${ok?'Correct.':'Not quite. The answer is '+x[2][x[3]]+'.'}</p><button class="again" data-retry="c:${k}">Try again</button>`:''}</div></div>`}).join('')}
+<details class="work" ${anyDone||S.o['w'+i]?'open':''} data-w="${i}"><summary>Show working</summary><div class="wk">${p.work.map(w=>`<p>${w}</p>`).join('')}</div></details></div></div>`}).join('')}
+function renderD(){document.getElementById('qd').innerHTML=D.map((d,i)=>{const tp=d.r.reduce((s,x)=>s+x[1],0),open=S.o['d'+i];const got=d.r.reduce((s,x,j)=>s+(S.d[i+'.'+j]?x[1]:0),0);
+return `<div class="q"><div class="num">${i+1}.${open?`<span class="mk hand" style="font-size:22px">${fmt(got)}/${fmt(tp)}</span>`:''}</div><div><p class="stem">${d.q} <span class="pts">(${fmt(tp)} points)</span></p>${open?`<div class="model">${models[d.m]}</div><p class="pts" style="margin:12px 0 0">Tick each mark your sketch earned:</p><ul class="rub">${d.r.map((x,j)=>`<li><input type="checkbox" id="d${i}_${j}" data-d="${i}.${j}" ${S.d[i+'.'+j]?'checked':''}><label for="d${i}_${j}">${x[0]}</label><span class="p">${fmt(x[1])}</span></li>`).join('')}</ul>`:`<button class="btn" data-open="${i}">Show answer</button>`}</div></div>`}).join('')}
+function score(){const a=A.reduce((s,x,i)=>s+(S.a[i]===x[1]?.5:0),0),b=B.reduce((s,x,i)=>s+(S.b[i]===x[2]?1:0),0);
+const c=C.reduce((s,p,i)=>s+p.parts.reduce((t,x,j)=>t+(S.c[i+'.'+j]===x[3]?x[1]:0),0),0);
+const d=D.reduce((s,q,i)=>s+q.r.reduce((t,x,j)=>t+(S.d[i+'.'+j]?x[1]:0),0),0);
+const ta=A.length/2,tb=B.length,tc=C.reduce((s,p)=>s+p.parts.reduce((t,x)=>t+x[1],0),0),td=D.reduce((s,q)=>s+q.r.reduce((t,x)=>t+x[1],0),0);
+const any=Object.keys(S.a).length+Object.keys(S.b).length+Object.keys(S.c).length+Object.keys(S.d).length;
+const cell=(g,t)=>`<span class="hand">${any?fmt(g):''}</span> / ${fmt(t)}`;
+document.querySelector('#gb tbody').innerHTML=[["Part A","True or false","1 to "+A.length,a,ta],["Part B","Multiple choice","1 to "+B.length,b,tb],["Part C","Calculations","1 to "+C.length,c,tc],["Part D","Sketch and explain","1 to "+D.length,d,td]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${cell(r[3],r[4])}</td></tr>`).join('')+`<tr class="tot"><td colspan="3">Total</td><td class="n">${cell(a+b+c+d,ta+tb+tc+td)}</td></tr>`}
+function all(){renderTopics();renderA();renderB();renderC();renderD();score()}
+document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
+if(t.dataset.a!==undefined){const i=+t.dataset.a;S.a[i]=t.dataset.v==='true';save();document.getElementById('qa'+i).outerHTML=qA(i);score()}
+else if(t.dataset.b!==undefined){const i=+t.dataset.b;S.b[i]=+t.dataset.v;save();document.getElementById('qb'+i).outerHTML=qB(i);score()}
+else if(t.dataset.t!==undefined){topic=t.dataset.t;S.o.t=topic;save();renderTopics();renderA();renderB()}
+else if(t.dataset.c!==undefined){S.c[t.dataset.c]=+t.dataset.v;save();renderC();score()}
+else if(t.dataset.retry!==undefined){const [part,k]=t.dataset.retry.split(':');delete S[part][k];save();if(part==='a')document.getElementById('qa'+k).outerHTML=qA(+k);else if(part==='b')document.getElementById('qb'+k).outerHTML=qB(+k);else renderC();score()}
+else if(t.dataset.open!==undefined){S.o['d'+t.dataset.open]=1;save();renderD();score()}
+else if(t.id==='reset'){document.getElementById('confirm').style.display='block'}
+else if(t.id==='no'){document.getElementById('confirm').style.display='none'}
+else if(t.id==='yes'){S={a:{},b:{},c:{},d:{},o:{}};save();document.getElementById('confirm').style.display='none';all();window.scrollTo({top:0})}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.d){S.d[t.dataset.d]=t.checked;save();renderD();score()}});
+document.addEventListener('toggle',ev=>{const t=ev.target;if(t.dataset&&t.dataset.w!==undefined){S.o['w'+t.dataset.w]=t.open;save()}},true);
+all();
+}
+</script>
+</body>
+</html>
