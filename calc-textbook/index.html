@@ -6,58 +6,33 @@
 <title>MATH 2Z03 Textbook</title>
 <meta name="description" content="Interactive textbook for MATH 2Z03: ODEs, Laplace transforms and PDEs, following Zill section numbers.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
 <style>
 /* Layout: a quiet reading app. Plain page, slim text-only sidebar, one narrow reading column,
    one calm accent. Extra detail lives behind dropdowns. */
 :root {
-  --bg: #ffffff;
-  --paper: #ffffff;
-  --ink: #202124;
-  --muted: #6b6e76;
-  --faint: #9a9da5;
-  --line: #ececef;
-  --line-2: #dfe0e4;
-  --soft: #f6f7f9;
-  --accent: #34588f;        /* the one accent: calm ink blue */
-  --accent-2: #284676;
-  --accent-ink: #ffffff;
-  --accent-soft: #eef2f8;
-  --btn: #34588f;
-  --btn-ink: #ffffff;
-  --gold: #8a6a1c;
-  --gold-hi: #8a6a1c;
-  --gold-soft: #faf6ec;
-  --ok: #2c7a51;
-  --ok-soft: #eef7f1;
-  --bad: #b2402f;
-  --bad-soft: #fbefed;
-  --plot-grid: #eff0f3;
-  --plot-axis: #9a9da5;
-  --c1: #34588f; --c2: #c0663a; --c3: #8a6a1c; --c4: #2c7a51;
-  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --f-ui: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --bg: #fbfaf7; --paper: #fbfaf7; --ink: #1f1f1f; --muted: #6f6d67; --faint: #9b988f;
+  --line: #e4e1da; --line-2: #cfcbc2; --soft: #f3f1ec;
+  --accent: #1f4f99; --accent-2: #173d78; --accent-ink: #ffffff; --accent-soft: #eef2f8;
+  --btn: #1f4f99; --btn-ink: #ffffff;
+  --gold: #8a6a1c; --gold-hi: #8a6a1c; --gold-soft: #f7f2e6;
+  --ok: #2d6a3e; --ok-soft: #edf4ee; --bad: #a1322a; --bad-soft: #f8ecea;
+  --plot-grid: #ece9e2; --plot-axis: #9b988f;
+  --c1: #1f4f99; --c2: #b5562b; --c3: #8a6a1c; --c4: #2d6a3e;
+  --f-display: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-body: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-ui: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --rail: 260px;
-  --col: 680px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #151618; --paper: #151618; --ink: #e6e6e9; --muted: #9c9ea6; --faint: #6f727a;
-    --line: #25272b; --line-2: #2f3237; --soft: #1c1e21;
-    --accent: #9fb9e3; --accent-2: #bccdec; --accent-ink: #151618; --accent-soft: #1f2632; --btn: #9fb9e3; --btn-ink: #151618;
-    --gold: #d9b867; --gold-hi: #d9b867; --gold-soft: #24211a; --ok: #7fc99f; --ok-soft: #18241d; --bad: #f0907f; --bad-soft: #2a1b19;
-    --plot-grid: #222428; --plot-axis: #6f727a; --c1: #9fb9e3; --c2: #e6a07a; --c3: #d9b867; --c4: #7fc99f;
-    color-scheme: dark;
-  }
+  --col: 700px;
 }
 :root[data-theme="dark"] {
-  --bg: #151618; --paper: #151618; --ink: #e6e6e9; --muted: #9c9ea6; --faint: #6f727a;
-  --line: #25272b; --line-2: #2f3237; --soft: #1c1e21;
-  --accent: #9fb9e3; --accent-2: #bccdec; --accent-ink: #151618; --accent-soft: #1f2632; --btn: #9fb9e3; --btn-ink: #151618;
-  --gold: #d9b867; --gold-hi: #d9b867; --gold-soft: #24211a; --ok: #7fc99f; --ok-soft: #18241d; --bad: #f0907f; --bad-soft: #2a1b19;
-  --plot-grid: #222428; --plot-axis: #6f727a; --c1: #9fb9e3; --c2: #e6a07a; --c3: #d9b867; --c4: #7fc99f;
+  --bg: #161616; --paper: #161616; --ink: #e6e3dc; --muted: #9a968c; --faint: #6c6962;
+  --line: #2b2a27; --line-2: #3c3a36; --soft: #1e1d1b;
+  --accent: #9db7e6; --accent-2: #bccdec; --accent-ink: #161616; --accent-soft: #1d2230; --btn: #9db7e6; --btn-ink: #161616;
+  --gold: #d9b867; --gold-hi: #d9b867; --gold-soft: #24211a; --ok: #8cc59b; --ok-soft: #18241d; --bad: #e59a8f; --bad-soft: #2a1b19;
+  --plot-grid: #232220; --plot-axis: #6c6962; --c1: #9db7e6; --c2: #e6a07a; --c3: #d9b867; --c4: #8cc59b;
   color-scheme: dark;
 }
 
@@ -334,9 +309,37 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
 
 .dmath { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 
+/* ---------- Print-style look shared with the rest of the site ---------- */
+body { font-size: 18px; line-height: 1.7; transition: background .2s, color .2s; }
+h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 1.95rem; padding-bottom: 12px; border-bottom: 1px solid var(--line-2); }
+h3 { font-size: 1.3rem; }
+.eyebrow, .idea > .tag, .box > .tag, .fig > .tag { font: 600 11px/1.5 var(--f-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.lede { font-style: italic; }
+code, kbd { border-radius: 2px; }
+.idea { background: none; border-radius: 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); padding: 16px 0; }
+.box.key, .box.warn { border-left: 2px solid var(--line-2); padding-left: 18px; }
+.box.warn { border-left-color: var(--gold); }
+.toc a { border-radius: 2px; }
+.toc a.active { background: none; }
+.brand b { font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; }
+.btn, .pr-row input[type=text], .choices label, .pr-hint, .pr-ans, .ctrls select, .ctrls input[type=text], .mock-bar select { border-radius: 3px; }
+.btn { font-size: 13px; }
+.practice { border-radius: 3px; background: transparent; border-color: var(--line-2); }
+.pr-hint { background: none; border-left: 2px solid var(--line-2); border-radius: 0; }
+.card { border-radius: 3px; }
+.fig canvas { border-radius: 2px; }
+.hero h1 { font-weight: 600; letter-spacing: -0.015em; }
+.score { font-family: var(--f-display); }
+.tut-intro { color: var(--muted); font-style: italic; }
+.example.tut > .ex-head b, .example.tut .ex-toggle b { font: 600 11px/1.5 var(--f-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+.theme-toggle { position: fixed; top: 14px; right: 22px; z-index: 40; font: 500 13px/1 var(--f-ui); color: var(--muted); background: var(--bg); border: none; padding: 6px 4px; cursor: pointer; }
+.theme-toggle:hover { color: var(--ink); }
+@media (max-width: 900px) { .theme-toggle { top: 9px; right: 14px; } .topbar { padding-right: 110px; } }
 </style>
 </head>
 <body>
+<button class="theme-toggle" type="button">Dark mode</button>
 <div id="app" data-page="book"><div class="shell"><aside class="rail" id="rail"></aside><main class="main"><div class="topbar"><button class="btn" type="button">Contents</button><b></b></div><div class="col">
 <section class="view" id="home" data-title="Start here" data-nopager="">
   <div class="hero">
@@ -355,6 +358,7 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <ul class="steps-list">
     <li>Type answers the way you would on a calculator: <code>3e^(2t) - t sin(4t)</code> means $3e^{2t}-t\sin 4t$, <code>(2s+1)/(s^2+9)</code> means $\dfrac{2s+1}{s^2+9}$, and <code>u(t-2)</code> means the unit step $\mathcal{U}(t-2)$. The line underneath shows how your answer was read, with proper fractions, so you can catch bracket mistakes before checking.</li>
     <li>Answers are checked by value, not by form. Any equivalent expression is accepted, and for “find a particular solution” questions any function that actually satisfies the equation is accepted.</li>
+    <li>Each section from 1.1 to 4.5 now ends with <b>Tutorial problems</b>: the questions from the weekly 2Z03 tutorials, with full solutions revealed one step at a time. Try them on paper before opening them.</li>
     <li>Hints come one at a time. The full solution is always one click away. Press <b>New problem</b> for different numbers.</li>
     <li>The dot next to each section in the contents fills in as you solve problems there. Progress stays in this browser.</li>
   </ul>
@@ -486,6 +490,28 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>First-order equations give one-parameter families of solutions.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorial 1. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 1 · Q1</b><span>Which equations are linear?</span></div><div class="ex-body">
+    <p>Decide whether each equation is linear in $y$: (a) $(7-3x)y''-18xy'+3y=\cos x$, (b) $(7-3x)y''-18xy'+3x=\cos y$, (c) $t^2y^{(5)}-2t^7y''+6y=0$, (d) $t^2y^5-2t^7y''+6y=0$.</p>
+    <ol class="reveal">
+      <li><b>The test.</b> Linear means it can be written $a_n(x)y^{(n)}+\cdots+a_1(x)y'+a_0(x)y=g(x)$: every $y$ term is $y$ or a derivative to the first power, times a function of the independent variable only.</li>
+      <li><b>(a)</b> $a_2=7-3x$, $a_1=-18x$, $a_0=3$, $g=\cos x$. Everything fits, so it is <b>linear</b>.</li>
+      <li><b>(b)</b> The right side is $\cos y$, a nonlinear function of the unknown. Moving it left gives a $\cos y$ term that cannot be written as $a_0(x)y$. <b>Nonlinear.</b> (The $3x$ is harmless: it is part of $g$.)</li>
+      <li><b>(c)</b> $a_5=t^2$, $a_2=-2t^7$, $a_0=6$, the other coefficients are $0$ and $g=0$. <b>Linear</b>, fifth order.</li>
+      <li><b>(d)</b> Now $y^5$ is a fifth <i>power</i>, not a fifth derivative. A power of $y$ is not allowed. <b>Nonlinear</b>, second order.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 1 · Q2</b><span>Exponential solutions and bounded behaviour</span></div><div class="ex-body">
+    <p>(a) Find the two values of $m$ for which $y=e^{mx}$ solves $y''-y'-72y=0$. (b) If $y(0)=1$ and $y'(0)=\alpha$, for which $\alpha$ does $y$ stay finite as $x\to\infty$? (c) As $x\to-\infty$?</p>
+    <ol class="reveal">
+      <li><b>Substitute.</b> $y'=me^{mx}$, $y''=m^2e^{mx}$, so $e^{mx}(m^2-m-72)=0$. Since $e^{mx}\neq0$, $m^2-m-72=(m-9)(m+8)=0$, so $m=9$ or $m=-8$.</li>
+      <li><b>General solution.</b> $y=c_1e^{9x}+c_2e^{-8x}$. Then $y(0)=c_1+c_2=1$ and $y'(0)=9c_1-8c_2=\alpha$.</li>
+      <li><b>(b) $x\to\infty$.</b> $e^{9x}$ blows up and $e^{-8x}\to0$, so we need $c_1=0$. Then $c_2=1$ and $\alpha=-8$.</li>
+      <li><b>(c) $x\to-\infty$.</b> Now $e^{-8x}$ blows up, so $c_2=0$, $c_1=1$ and $\alpha=9$.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="1.1"></div>
 </section>
 
@@ -557,6 +583,17 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <div class="box warn"><span class="tag">What the theorem does not say</span>
     <p>It guarantees a solution only on some interval $I_0$, which may be much smaller than the rectangle. It also gives sufficient conditions, not necessary ones: when they fail, there might still be a unique solution.</p>
   </div>
+  <h3>Finding the region where the theorem applies</h3>
+  <p>Tutorials often ask for the whole region of the $xy$-plane where Theorem 1.2.1 guarantees a unique solution. Work through it like this.</p>
+  <div class="box key"><span class="tag">Steps</span>
+    <ol>
+      <li>Write the equation as $y'=f(x,y)$ and compute $\dfrac{\partial f}{\partial y}$.</li>
+      <li>For each piece of $f$ and $f_y$, write down where it is defined and continuous: a logarithm needs a positive argument, a square root needs a non-negative argument, a fraction needs a non-zero denominator.</li>
+      <li>Intersect those conditions. The theorem needs $(x_0,y_0)$ to sit <b>inside</b> a rectangle where both are continuous, so throw away boundary lines. For $\sqrt x$ that means $x&gt;0$, not $x\ge0$.</li>
+      <li>A point outside the region is not proof that the solution fails to exist. The theorem simply makes no promise there.</li>
+    </ol>
+  </div>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>An $n$th-order IVP gives $n$ conditions at one point $x_0$.</li>
@@ -565,6 +602,29 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>If $f$ and $\partial f/\partial y$ are continuous near $(x_0,y_0)$, the solution exists and is unique.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorial 1. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 1 · Q3</b><span>Fitting a two-parameter family</span></div><div class="ex-body">
+    <p>$y=c_1\cos2x+c_2\sin2x$ solves $y''+4y=0$. Find $c_1,c_2$ for (a) $y(0)=0$, $y(\pi/4)=-1$; (b) $y(0)=1$, $y(\pi/4)=-1$; (c) $y(0)=1$, $y'(0)=-1$.</p>
+    <ol class="reveal">
+      <li><b>At $x=0$.</b> $\cos0=1$, $\sin0=0$, so $y(0)=c_1$.</li>
+      <li><b>At $x=\pi/4$.</b> $\cos\frac\pi2=0$, $\sin\frac\pi2=1$, so $y(\pi/4)=c_2$.</li>
+      <li><b>(a)</b> $c_1=0$, $c_2=-1$. <b>(b)</b> $c_1=1$, $c_2=-1$.</li>
+      <li><b>(c)</b> $y'=-2c_1\sin2x+2c_2\cos2x$, so $y'(0)=2c_2=-1$. With $c_1=1$: $c_1=1$, $c_2=-\tfrac12$.</li>
+      <li><b>Note.</b> (a) and (b) are boundary-value problems (conditions at two points). (c) is an initial-value problem (both conditions at one point).</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 1 · Q4</b><span>Where does Theorem 1.2.1 guarantee a unique solution?</span></div><div class="ex-body">
+    <p>For $y'=e^{\sqrt x}\ln(y^2-25)$: (a) at which of $(5,8)$, $(8,5)$, $(4,-3)$, $(-7,6)$ does the theorem guarantee a unique solution? (b) Describe the whole region.</p>
+    <ol class="reveal">
+      <li><b>Compute $f$ and $f_y$.</b> $f(x,y)=e^{\sqrt x}\ln(y^2-25)$ and $\dfrac{\partial f}{\partial y}=e^{\sqrt x}\,\dfrac{2y}{y^2-25}$.</li>
+      <li><b>Conditions on $x$.</b> $e^{\sqrt x}$ needs $x\ge0$. To be inside a rectangle we need $x&gt;0$.</li>
+      <li><b>Conditions on $y$.</b> The logarithm needs $y^2-25&gt;0$, that is $|y|&gt;5$. This also keeps the denominator of $f_y$ away from zero.</li>
+      <li><b>(a) Test the points.</b> $(5,8)$: $x&gt;0$, $|8|&gt;5$. Yes. $(8,5)$: $|5|=5$ fails. $(4,-3)$: $|-3|&lt;5$ fails. $(-7,6)$: $x&lt;0$ fails. Only $(5,8)$.</li>
+      <li><b>(b) Region.</b> $\{(x,y): x&gt;0,\ |y|&gt;5\}$, which is the two pieces $x&gt;0,\ y&gt;5$ and $x&gt;0,\ y&lt;-5$.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="1.2"></div>
 </section>
 
@@ -633,6 +693,21 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <div class="box key"><span class="tag">A quick test</span>
     <p>If $f'(c)&lt;0$ the critical point is an attractor. If $f'(c)&gt;0$ it is a repeller. If $f'(c)=0$ the test says nothing and you must look at the signs. (In Example 2, $f'(P)=a-2bP$, so $f'(0)=a&gt;0$ and $f'(a/b)=-a&lt;0$.)</p>
   </div>
+  <h3>Phase lines when factors repeat</h3>
+  <p>Tutorial questions love right sides like $(y-2)^3(y-4)^2(y-7)^5$. You do not need to test a number in every interval. Use the powers.</p>
+  <div class="idea"><span class="tag">Sign rule</span>
+    <p>A factor $(y-c)^k$ changes sign as $y$ crosses $c$ only when $k$ is <b>odd</b>. When $k$ is <b>even</b> the factor is never negative, so the arrows on both sides of $c$ point the same way and $c$ is <b>semi-stable</b>.</p>
+  </div>
+  <p>So: find the sign of $f(y)$ for very large $y$ (it is the sign of the leading coefficient), then move down the line, flipping the sign at each odd-power critical point and keeping it at each even-power one.</p>
+  <div class="box key"><span class="tag">Reading limits from the phase line</span>
+    <ul>
+      <li>If $y(x_0)=\alpha$ is a critical point, the solution is the constant $y=\alpha$.</li>
+      <li>A non-constant solution can never reach or cross a critical point. It stays in the interval between the two neighbouring critical points.</li>
+      <li>If it has a finite limit as $x\to\infty$, that limit is a critical point that the arrows point <b>toward</b>. A non-constant solution never tends to an unstable point as $x\to\infty$, and never to a number that is not a critical point.</li>
+      <li>Watch for infinitely many critical points: $\sin^2\!\left(\frac{\pi y}{4}\right)=0$ at every $y=4k$.</li>
+    </ul>
+  </div>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>$y'=f(x,y)$ gives the slope at each point. Solutions follow the direction field.</li>
@@ -641,6 +716,42 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Toward from both sides: attractor. Away from both: repeller. Mixed: semi-stable.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 1 and 2. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 1 · Q5</b><span>Classify with odd and even powers</span></div><div class="ex-body">
+    <p>$\dfrac{dy}{dx}=(y-2)^3(y-4)^2(y-7)^5$. (a) Find the critical points. (b) Classify each.</p>
+    <ol class="reveal">
+      <li><b>(a)</b> The right side is zero at $y=2$, $y=4$, $y=7$.</li>
+      <li><b>Far right.</b> For $y&gt;7$ every factor is positive, so $y'&gt;0$ (arrow up).</li>
+      <li><b>Cross $y=7$</b> (power 5, odd): sign flips. On $(4,7)$, $y'&lt;0$.</li>
+      <li><b>Cross $y=4$</b> (power 2, even): no flip. On $(2,4)$, $y'&lt;0$.</li>
+      <li><b>Cross $y=2$</b> (power 3, odd): flip. On $(-\infty,2)$, $y'&gt;0$.</li>
+      <li><b>(b) Read the arrows.</b> Phase line: up below 2, down between 2 and 7, up above 7. Arrows point into 2: <b>asymptotically stable</b>. At 4 both sides point down: <b>semi-stable</b>. Arrows leave 7: <b>unstable</b>.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 1 · Q6</b><span>Which limits are possible?</span></div><div class="ex-body">
+    <p>$\dfrac{dy}{dx}=(y^2-9)(y+1)(y-7)$, $y(0)=\alpha$. Find a value of $\alpha$ giving a non-constant solution with (1) $\lim_{x\to\infty}y=-3$, (2) $\lim y=7$, (3) $\lim y=0$, (4) $\lim y=-1$, or say none exists.</p>
+    <ol class="reveal">
+      <li><b>Critical points.</b> $(y-3)(y+3)(y+1)(y-7)=0$: $y=-3,-1,3,7$, each to the first power, so the sign flips at each.</li>
+      <li><b>Signs.</b> For $y&gt;7$ it is positive. Moving down: $(3,7)$ negative, $(-1,3)$ positive, $(-3,-1)$ negative, $(-\infty,-3)$ positive.</li>
+      <li><b>Classify.</b> $-3$ and $3$ have arrows pointing in: stable. $-1$ and $7$ have arrows pointing out: unstable.</li>
+      <li><b>(1)</b> Any $\alpha$ in $(-\infty,-3)$ or $(-3,-1)$, for example $\alpha=-10$.</li>
+      <li><b>(2) and (4)</b> $7$ and $-1$ are unstable, so no non-constant solution approaches them as $x\to\infty$. <b>None.</b></li>
+      <li><b>(3)</b> $0$ is not a critical point, so it cannot be a limit. <b>None.</b></li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 2 · Q1</b><span>Infinitely many critical points</span></div><div class="ex-body">
+    <p>$\dfrac{dy}{dx}=(y-2)(y-7)\sin^2\!\left(\dfrac{\pi y}{4}\right)$, $y(x_0)=\alpha$. (a) If $\alpha=-1$, find $\lim_{x\to\infty}y$. (b) If $\alpha=0$, find $y$. (c) Find $\alpha$ giving a non-constant solution with limit $2$, $4$, $-4$, $7$, or say none exists.</p>
+    <ol class="reveal">
+      <li><b>Critical points.</b> $y=2$, $y=7$, and $\sin^2(\pi y/4)=0$ at every $y=4k$: $\dots,-8,-4,0,4,8,\dots$</li>
+      <li><b>Signs.</b> $\sin^2\ge0$ never changes sign, so the sign of $y'$ is the sign of $(y-2)(y-7)$: positive for $y&lt;2$, negative on $(2,7)$, positive for $y&gt;7$.</li>
+      <li><b>(a)</b> $-1$ lies in $(-4,0)$ where $y'&gt;0$. The solution rises but cannot cross the critical point $0$: $\lim y=0$.</li>
+      <li><b>(b)</b> $0$ is a critical point, so $y(x)=0$ for all $x$.</li>
+      <li><b>(c) Limit 2.</b> On $(0,2)$, $y'&gt;0$, so start there: $\alpha=1$. <b>Limit 4.</b> On $(4,7)$, $y'&lt;0$, so solutions fall to 4: $\alpha=5$. <b>Limit $-4$.</b> On $(-8,-4)$, $y'&gt;0$: $\alpha=-5$.</li>
+      <li><b>Limit 7.</b> Below 7 (on $(4,7)$) solutions move down toward 4, and above 7 (on $(7,8)$) they move up toward 8. Nothing approaches 7. <b>None.</b></li>
+    </ol>
+  </div></div>
   <div data-practice-box="2.1"></div>
 </section>
 
@@ -717,6 +828,12 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <div class="box warn"><span class="tag">Be careful</span>
     <p>Add the constant as soon as you integrate, not after you rearrange. $\ln y=x+c$ gives $y=ce^x$, but forgetting $c$ until later can give the wrong $y=e^x+c$.</p>
   </div>
+  <h3>When the solution blows up</h3>
+  <p>The solution of a nonlinear IVP can run off to infinity at a finite $x$. That value ends the interval of definition. To find it, solve explicitly and see where the denominator (or the argument of a square root) hits zero.</p>
+  <div class="box key"><span class="tag">Pattern</span>
+    <p>$y'=ky^2$, $y(0)=y_0&gt;0$ gives $-\dfrac1y=kx-\dfrac1{y_0}$, so $y=\dfrac{y_0}{1-ky_0x}$, which blows up at $x=\dfrac{1}{ky_0}$.</p>
+  </div>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>Separable: $y'=g(x)h(y)$. Separate, integrate both sides, add one constant.</li>
@@ -724,6 +841,65 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Check whether a constant solution $h(r)=0$ was lost when you divided.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 2, 3 and 5. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 2 · Q2(a)</b><span>Exponential of a sum</span></div><div class="ex-body">
+    <p>Solve $\dfrac{dy}{dx}=e^{3x+2y}$.</p>
+    <ol class="reveal">
+      <li><b>Split the exponential.</b> $e^{3x+2y}=e^{3x}e^{2y}$, so $e^{-2y}\,dy=e^{3x}\,dx$.</li>
+      <li><b>Integrate.</b> $-\tfrac12e^{-2y}=\tfrac13e^{3x}+C$, or $e^{-2y}=\tilde C-\tfrac23e^{3x}$.</li>
+      <li><b>Solve for $y$.</b> $y=-\tfrac12\ln\!\left(\tilde C-\tfrac23e^{3x}\right)$, wherever the argument is positive.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 2 · Q2(b)</b><span>Partial fractions, and the solutions you lose</span></div><div class="ex-body">
+    <p>Solve $\dfrac{dP}{dt}=P^2-1$.</p>
+    <ol class="reveal">
+      <li><b>Separate</b> (for $P\neq\pm1$): $\dfrac{dP}{P^2-1}=dt$.</li>
+      <li><b>Partial fractions.</b> $\dfrac{1}{P^2-1}=\dfrac12\left(\dfrac{1}{P-1}-\dfrac{1}{P+1}\right)$.</li>
+      <li><b>Integrate.</b> $\tfrac12\ln\left|\dfrac{P-1}{P+1}\right|=t+C$, so $\dfrac{P-1}{P+1}=\tilde Ce^{2t}$.</li>
+      <li><b>Solve for $P$.</b> $P(t)=\dfrac{1+\tilde Ce^{2t}}{1-\tilde Ce^{2t}}$.</li>
+      <li><b>Constant solutions.</b> Dividing by $P^2-1$ threw away $P=1$ and $P=-1$. Both solve the equation. $P=1$ is the family with $\tilde C=0$, but $P=-1$ is not in the family, so list it separately.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 2 · Q3</b><span>A separable IVP</span></div><div class="ex-body">
+    <p>Solve $\dfrac{dy}{dx}=ye^{-x}$, $y(4)=1$.</p>
+    <ol class="reveal">
+      <li><b>Separate.</b> $\dfrac{dy}{y}=e^{-x}\,dx$.</li>
+      <li><b>Integrate.</b> $\ln|y|=-e^{-x}+C$, so $y=\tilde Ce^{-e^{-x}}$.</li>
+      <li><b>Apply $y(4)=1$.</b> $1=\tilde Ce^{-e^{-4}}$, so $\tilde C=e^{e^{-4}}$.</li>
+      <li><b>Answer.</b> $y(x)=e^{e^{-4}}e^{-e^{-x}}=e^{\,e^{-4}-e^{-x}}$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 2 · Q5</b><span>Factor, then partial fractions</span></div><div class="ex-body">
+    <p>Solve $\dfrac{dy}{dx}=y^2-15y+54$, $y(0)=1$.</p>
+    <ol class="reveal">
+      <li><b>Factor.</b> $y^2-15y+54=(y-6)(y-9)$, so $\dfrac{dy}{(y-6)(y-9)}=dx$.</li>
+      <li><b>Partial fractions.</b> $\dfrac{1}{(y-6)(y-9)}=\dfrac13\left(\dfrac{1}{y-9}-\dfrac{1}{y-6}\right)$.</li>
+      <li><b>Integrate.</b> $\tfrac13\ln\left|\dfrac{y-9}{y-6}\right|=x+C$, so $\dfrac{y-9}{y-6}=\tilde Ce^{3x}$.</li>
+      <li><b>Initial condition.</b> At $x=0$, $y=1$: $\dfrac{-8}{-5}=\tilde C$, so $\tilde C=\tfrac85$.</li>
+      <li><b>Solve for $y$.</b> $5(y-9)=8e^{3x}(y-6)$ gives $y(5-8e^{3x})=45-48e^{3x}$, so $$y(x)=\frac{45-48e^{3x}}{5-8e^{3x}}.$$</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 3 · Q1</b><span>A trigonometric identity first</span></div><div class="ex-body">
+    <p>Solve $y^2\,dx-\left(\cot^2 2x+1\right)dy=0$, $y(0)=10$.</p>
+    <ol class="reveal">
+      <li><b>Separate.</b> $\dfrac{dx}{\cot^22x+1}=\dfrac{dy}{y^2}$.</li>
+      <li><b>Simplify.</b> $\cot^22x+1=\csc^22x$, so the left side is $\sin^22x\,dx$.</li>
+      <li><b>Half-angle.</b> $\sin^22x=\tfrac12(1-\cos4x)$, so $\displaystyle\int\sin^22x\,dx=\tfrac12x-\tfrac18\sin4x$.</li>
+      <li><b>Integrate both sides.</b> $\tfrac12x-\tfrac18\sin4x=-\dfrac1y+C$. Multiply by 2 and rename: $-\dfrac2y=x-\tfrac14\sin4x+C$.</li>
+      <li><b>Initial condition.</b> $-\tfrac{2}{10}=C$, so $C=-\tfrac15$.</li>
+      <li><b>Answer.</b> $$y(x)=\frac{-2}{x-\frac14\sin4x-\frac15}.$$</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 5 · Q6</b><span>Find the blow-up point</span></div><div class="ex-body">
+    <p>For $y'=xy^3$, $y(0)=57$, find the positive $x$ at which the solution blows up.</p>
+    <ol class="reveal">
+      <li><b>Separate.</b> $y^{-3}\,dy=x\,dx$, so $-\dfrac{1}{2y^2}=\dfrac{x^2}{2}+c$, that is $\dfrac1{y^2}=\tilde c-x^2$.</li>
+      <li><b>Initial condition.</b> $\tilde c=\dfrac1{57^2}$. Since $y(0)&gt;0$ take the positive root: $y=\dfrac{1}{\sqrt{1/57^2-x^2}}$.</li>
+      <li><b>Blow-up.</b> The denominator is zero when $x^2=\dfrac1{57^2}$. The positive value is $x=\dfrac1{57}$.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="2.2"></div>
 </section>
 
@@ -806,6 +982,17 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Forgetting to divide the constant $c$ by the integrating factor at the end.</li>
     </ul>
   </div>
+  <h3>Integrals that keep showing up</h3>
+  <p>Once the integrating factor is found, the hard part is often one integral. These came up in the tutorials.</p>
+  <div class="idea"><span class="tag">Useful integrals</span>
+    $$\int x^n\ln x\,dx=\frac{x^{n+1}\ln x}{n+1}-\frac{x^{n+1}}{(n+1)^2}+C\quad(n\neq-1)$$
+    $$\int\sec^3x\,dx=\tfrac12\sec x\tan x+\tfrac12\ln|\sec x+\tan x|+C$$
+    $$\int\tan x\,dx=\ln|\sec x|+C\quad\Longrightarrow\quad e^{\int\tan x\,dx}=\sec x$$
+  </div>
+  <div class="box warn"><span class="tag">Standard form first</span>
+    <p>Divide by the coefficient of $y'$ before reading off $P(x)$. In $2\cos^2x\,y'+\sin2x\,y=8$, the $P(x)$ is $\dfrac{\sin2x}{2\cos^2x}=\tan x$, not $\sin 2x$. Use $\sin2x=2\sin x\cos x$ to simplify.</p>
+  </div>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>Standard form $y'+P(x)y=f(x)$. Integrating factor $e^{\int P\,dx}$.</li>
@@ -813,6 +1000,30 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Solutions are valid on intervals where $P$ and $f$ are continuous.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 2 and 3. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 2 · Q4</b><span>Integrating factor with a logarithm</span></div><div class="ex-body">
+    <p>Solve $x\dfrac{dy}{dx}+(3x+8)y=e^{-3x}\ln x$, $y(1)=0$.</p>
+    <ol class="reveal">
+      <li><b>Standard form.</b> $\ln x$ needs $x&gt;0$. Divide by $x$: $y'+\left(3+\dfrac8x\right)y=\dfrac{e^{-3x}\ln x}{x}$.</li>
+      <li><b>Integrating factor.</b> $\mu=e^{\int(3+8/x)\,dx}=e^{3x+8\ln x}=x^8e^{3x}$.</li>
+      <li><b>Multiply.</b> $\dfrac{d}{dx}\left[x^8e^{3x}y\right]=x^7\ln x$.</li>
+      <li><b>Integrate by parts</b> (or use the formula above with $n=7$): $\displaystyle\int x^7\ln x\,dx=\frac{x^8\ln x}{8}-\frac{x^8}{64}+C$.</li>
+      <li><b>Solve for $y$.</b> $y=e^{-3x}\left(\dfrac{\ln x}{8}-\dfrac1{64}+\dfrac{C}{x^8}\right)$.</li>
+      <li><b>Initial condition.</b> $0=e^{-3}\left(0-\tfrac1{64}+C\right)$, so $C=\tfrac1{64}$: $$y(x)=e^{-3x}\left[\frac{\ln x}{8}+\frac1{64}\left(\frac1{x^8}-1\right)\right],\quad x&gt;0.$$</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 3 · Q4</b><span>Trig coefficients</span></div><div class="ex-body">
+    <p>Solve $2\cos^2x\,\dfrac{dy}{dx}+\sin(2x)\,y=8$.</p>
+    <ol class="reveal">
+      <li><b>Standard form.</b> Divide by $2\cos^2x$ and use $\sin2x=2\sin x\cos x$: $y'+\tan x\,y=4\sec^2x$.</li>
+      <li><b>Integrating factor.</b> $e^{\int\tan x\,dx}=e^{\ln|\sec x|}=\sec x$.</li>
+      <li><b>Multiply.</b> $\dfrac{d}{dx}\left[\sec x\,y\right]=4\sec^3x$.</li>
+      <li><b>Integrate.</b> $\sec x\,y=2\sec x\tan x+2\ln|\sec x+\tan x|+C$.</li>
+      <li><b>Multiply by $\cos x$.</b> $$y=2\tan x+2\cos x\ln|\sec x+\tan x|+C\cos x.$$</li>
+    </ol>
+  </div></div>
   <div data-practice-box="2.3"></div>
 </section>
 
@@ -866,14 +1077,14 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   $$\frac{dA}{dt}=(\text{rate in})-(\text{rate out})=R_{\text{in}}-R_{\text{out}}.$$
   <p>Each rate is (concentration) times (flow rate). The concentration leaving is $\dfrac{A(t)}{\text{volume}}$, assuming the tank is well stirred.</p>
   <div class="example"><div class="ex-head"><b>Example 4</b><span>A brine tank</span></div><div class="ex-body">
-    <p>A tank holds $300$ gal of brine containing $50$ lb of salt. Brine with $2$ lb/gal flows in at $3$ gal/min, and the well-mixed solution flows out at $3$ gal/min. Find $A(t)$.</p>
+    <p>A tank holds $300$ L of brine containing $50$ g of salt. Brine with $2$ g/L flows in at $3$ L/min, and the well-mixed solution flows out at $3$ L/min. Find $A(t)$.</p>
     <ol class="reveal">
-      <li><b>Rate in.</b> $(2\ \text{lb/gal})(3\ \text{gal/min})=6$ lb/min.</li>
-      <li><b>Rate out.</b> In and out flows are equal, so the volume stays $300$ gal. Concentration out is $\dfrac{A}{300}$, so rate out is $\dfrac{A}{300}\cdot3=\dfrac{A}{100}$ lb/min.</li>
+      <li><b>Rate in.</b> $(2\ \text{g/L})(3\ \text{L/min})=6$ g/min.</li>
+      <li><b>Rate out.</b> In and out flows are equal, so the volume stays $300$ L. Concentration out is $\dfrac{A}{300}$, so rate out is $\dfrac{A}{300}\cdot3=\dfrac{A}{100}$ g/min.</li>
       <li><b>Equation.</b> $\dfrac{dA}{dt}=6-\dfrac{A}{100}$, or $\dfrac{dA}{dt}+\dfrac{1}{100}A=6$, with $A(0)=50$.</li>
       <li><b>Integrating factor</b> $e^{t/100}$: $\dfrac{d}{dt}\big[e^{t/100}A\big]=6e^{t/100}$, so $e^{t/100}A=600e^{t/100}+c$ and $A=600+ce^{-t/100}$.</li>
       <li><b>Initial condition.</b> $50=600+c$, so $c=-550$: $A(t)=600-550e^{-t/100}$.</li>
-      <li><b>Long run.</b> $A\to600$ lb, which is $2$ lb/gal times $300$ gal: the tank ends up with the incoming concentration.</li>
+      <li><b>Long run.</b> $A\to600$ g, which is $2$ g/L times $300$ L: the tank ends up with the incoming concentration.</li>
     </ol>
   </div></div>
   <div class="box warn"><span class="tag">When the flow rates differ</span>
@@ -894,6 +1105,15 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li><b>Interpretation.</b> $-\tfrac65e^{-20t}$ is the transient term. The steady-state current is $\tfrac65=\dfrac{E}{R}$ A.</li>
     </ol>
   </div></div>
+  <h3>Newton’s law when the surrounding temperature is unknown</h3>
+  <p>Sometimes you are given three readings and asked for $T_m$ itself, as in “how hot is the oven?”. With $T(t)=T_m+Ae^{kt}$ and readings at equally spaced times $0$, $h$, $2h$:</p>
+  $$T_0-T_m=A,\qquad T_1-T_m=Ae^{kh},\qquad T_2-T_m=Ae^{2kh}.$$
+  <p>The middle one squared equals the product of the outer two, because $(Ae^{kh})^2=A\cdot Ae^{2kh}$. So</p>
+  <div class="idea"><span class="tag">Three equally spaced readings</span>
+    $$(T_1-T_m)^2=(T_0-T_m)(T_2-T_m)\quad\Longrightarrow\quad T_m=\frac{T_0T_2-T_1^2}{T_0+T_2-2T_1}.$$
+  </div>
+  <p>Only use this shortcut when the times are equally spaced. Otherwise solve the two equations for $A$ and $k$ directly.</p>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>Growth/decay: $x'=kx$, $x=x_0e^{kt}$. Find $k$ from one measurement.</li>
@@ -902,6 +1122,31 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Circuits: $Li'+Ri=E$ or $Rq'+q/C=E$.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 3 and 4. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 3 · Q3</b><span>How hot is the oven?</span></div><div class="ex-body">
+    <p>A thermometer reading $26^\circ$C is placed in an oven at a constant temperature. It reads $33^\circ$C after $20$ s and $38^\circ$C after $40$ s. How hot is the oven?</p>
+    <ol class="reveal">
+      <li><b>Model.</b> $\dfrac{dT}{dt}=k(T-T_m)$ gives $T(t)=T_m+Ae^{kt}$ with $A=26-T_m$.</li>
+      <li><b>The two readings.</b> $33=T_m+Ae^{20k}$ and $38=T_m+Ae^{40k}$.</li>
+      <li><b>Eliminate $k$.</b> $e^{40k}=(e^{20k})^2$, so $(33-T_m)^2=A(38-T_m)=(26-T_m)(38-T_m)$.</li>
+      <li><b>Expand.</b> $1089-66T_m+T_m^2=988-64T_m+T_m^2$. The $T_m^2$ terms cancel: $101=2T_m$.</li>
+      <li><b>Answer.</b> $T_m=50.5^\circ$C. (The shortcut formula gives $\dfrac{26\cdot38-33^2}{26+38-66}=\dfrac{-101}{-2}=50.5$.)</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 4 · Q1</b><span>Mixing tank with a changing volume</span></div><div class="ex-body">
+    <p>A tank holds $80$ L of water with $17$ g of salt dissolved. Brine with $12$ g/L is pumped in at $7$ L/min, and the well-mixed solution is pumped out at $2$ L/min. (a) Find $V(t)$. (b) Find $\dfrac{dx}{dt}$ for the salt $x(t)$. (c) The tank holds $300$ L. How much salt is in it when it starts to overflow?</p>
+    <ol class="reveal">
+      <li><b>(a) Volume.</b> Net inflow $7-2=5$ L/min, so $V(t)=80+5t$.</li>
+      <li><b>(b) Rates.</b> In: $(12)(7)=84$ g/min. Out: concentration $\dfrac{x}{80+5t}$ times $2$ L/min. So $$\frac{dx}{dt}=84-\frac{2x}{80+5t}.$$</li>
+      <li><b>(c) Overflow time.</b> $80+5t=300$ gives $t=44$ min.</li>
+      <li><b>Integrating factor.</b> $\mu=e^{\int\frac{2}{80+5t}dt}=e^{\frac25\ln(80+5t)}=(80+5t)^{2/5}$.</li>
+      <li><b>Integrate.</b> $\left[(80+5t)^{2/5}x\right]'=84(80+5t)^{2/5}$, so $(80+5t)^{2/5}x=\dfrac{84}{7}(80+5t)^{7/5}+C$, using $\int(80+5t)^{2/5}dt=\dfrac{(80+5t)^{7/5}}{7}$.</li>
+      <li><b>So</b> $x(t)=12(80+5t)+\dfrac{C}{(80+5t)^{2/5}}$. At $t=0$: $17=960+\dfrac{C}{80^{2/5}}$, so $C=-943\cdot80^{2/5}$.</li>
+      <li><b>Evaluate.</b> $x(t)=12(80+5t)-943\left(\dfrac{80}{80+5t}\right)^{2/5}$, and $x(44)=3600-943\left(\tfrac{80}{300}\right)^{2/5}\approx3044.2$ g, about $3.04$ kg.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="2.7"></div>
 </section>
 
@@ -941,6 +1186,17 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <p><b>Harvesting.</b> If a population is harvested at a constant rate $h$, the model becomes $\dfrac{dP}{dt}=P(a-bP)-h$. Its critical points move, and if $h$ is too large there are none and the population dies out.</p>
   <p><b>Chemical reactions.</b> When $a$ grams of substance $A$ and $b$ grams of $B$ combine to form $X$, the rate is proportional to the amounts of $A$ and $B$ remaining: $\dfrac{dX}{dt}=k(\alpha-X)(\beta-X)$. This is separable and solved with partial fractions, just like the logistic equation.</p>
   <p><b>Gompertz.</b> $\dfrac{dP}{dt}=P(a-b\ln P)$ is used for tumour growth. Its carrying capacity is $e^{a/b}$.</p>
+  <h3>Questions about these models</h3>
+  <div class="box key"><span class="tag">Limits without solving</span>
+    <p>For an autonomous model $\dfrac{dP}{dt}=f(P)$, find the critical points, evaluate the sign of $f$ at $P(0)$, and follow the arrow to the next critical point. That is $\lim_{t\to\infty}P(t)$, and you never need the formula.</p>
+  </div>
+  <div class="box key"><span class="tag">Substitute what repeats</span>
+    <p>When $\ln(P-a)$ and $P-a$ both appear, as in $\dfrac{dP}{dt}=k(P-a)\big(b-\ln(P-a)\big)$, let $u=\ln(P-a)$. Then $du=\dfrac{dP}{P-a}$ and the equation becomes $\dfrac{du}{b-u}=k\,dt$.</p>
+  </div>
+  <div class="box key"><span class="tag">Growth proportional to $P^2$</span>
+    <p>$\dfrac{dP}{dt}=kP^2$, $P(0)=P_0$ gives $P=\dfrac{P_0}{1-kP_0t}$, which blows up at the finite time $t=\dfrac1{kP_0}$. Faster than exponential growth reaches infinity in finite time.</p>
+  </div>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>Logistic: $P'=P(a-bP)$, carrying capacity $K=\frac ab$.</li>
@@ -948,6 +1204,38 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Fastest growth at $P=\frac{a}{2b}$, the inflection point.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 3 and 6. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 3 · Q2</b><span>Logistic population</span></div><div class="ex-body">
+    <p>$\dfrac{dP}{dt}=P\left(10^{-2}-10^{-6}P\right)$, $P(0)=50$. (a) Find $\lim_{t\to\infty}P$ without solving. (b) Find $P(t)$. (c) When is $P$ two thirds of that limit?</p>
+    <ol class="reveal">
+      <li><b>(a)</b> Critical points: $P=0$ and $P=\dfrac{10^{-2}}{10^{-6}}=10^4$. At $P=50$ the right side is positive, so $P$ rises to the stable point: $\lim P=10^4$.</li>
+      <li><b>(b) Separate.</b> With $a=10^{-2}$, $b=10^{-6}$: $\dfrac{1}{P(a-bP)}=\dfrac{1/a}{P}+\dfrac{b/a}{a-bP}=\dfrac{100}{P}+\dfrac{10^{-4}}{10^{-2}-10^{-6}P}$.</li>
+      <li><b>Integrate.</b> $100\ln P-100\ln|10^{-2}-10^{-6}P|=t+C$, so $\ln\left|\dfrac{P}{10^{-2}-10^{-6}P}\right|=10^{-2}t+C$.</li>
+      <li><b>Solve for $P$.</b> $P(t)=\dfrac{10^4}{1+Ae^{-10^{-2}t}}$. At $t=0$: $50=\dfrac{10^4}{1+A}$, so $A=199$.</li>
+      <li><b>(c)</b> $\dfrac{1}{1+199e^{-t/100}}=\dfrac23$ gives $3=2+398e^{-t/100}$, $e^{-t/100}=\dfrac1{398}$, so $t=100\ln398\approx598.6$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 3 · Q5</b><span>A logarithmic growth model</span></div><div class="ex-body">
+    <p>$\dfrac{dP}{dt}=8(P-5)\big(12-\ln(P-5)\big)$, $P(0)=6$. (a) Find $\lim_{t\to\infty}P$ without solving. (b) Find $P(t)$.</p>
+    <ol class="reveal">
+      <li><b>(a) Critical points.</b> $P=5$, or $\ln(P-5)=12$, that is $P=5+e^{12}$.</li>
+      <li><b>Direction.</b> At $P=6$: $8(1)(12-0)=96&gt;0$, so $P$ rises to $5+e^{12}$. $\lim P=5+e^{12}$.</li>
+      <li><b>(b) Substitute.</b> $u=\ln(P-5)$, $du=\dfrac{dP}{P-5}$: $\displaystyle\int\frac{du}{12-u}=\int8\,dt$.</li>
+      <li><b>Integrate.</b> $-\ln|12-u|=8t+C$, so $12-\ln(P-5)=Ae^{-8t}$.</li>
+      <li><b>Solve.</b> $P=5+e^{12-Ae^{-8t}}$. At $t=0$: $6=5+e^{12-A}$, so $A=12$ and $$P(t)=5+e^{12-12e^{-8t}}.$$</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 6 · Q6</b><span>Blow-up in finite time</span></div><div class="ex-body">
+    <p>A bacteria population grows at a rate proportional to the square of the population, with constant $4$. Set up and solve the IVP with $P(0)=166$, and find when the population blows up.</p>
+    <ol class="reveal">
+      <li><b>Model.</b> $\dfrac{dP}{dt}=4P^2$, $P(0)=166$.</li>
+      <li><b>Separate.</b> $P^{-2}dP=4\,dt$, so $-\dfrac1P=4t+C$. At $t=0$: $C=-\dfrac1{166}$.</li>
+      <li><b>Solve.</b> $\dfrac1P=\dfrac1{166}-4t$, so $P(t)=\dfrac{166}{1-664t}$.</li>
+      <li><b>Blow-up.</b> The denominator is zero at $t=\dfrac1{664}$. The population is infinite after a finite time.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="2.8"></div>
 </section>
 
@@ -1038,6 +1326,24 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <div class="box aside"><span class="tag">Reduction of order (Zill 3.2)</span>
     <p>If you know one solution $y_1$ of $y''+P(x)y'+Q(x)y=0$, a second is $y_2=y_1\displaystyle\int\frac{e^{-\int P\,dx}}{y_1^2}\,dx$. This is how the $xe^{mx}$ and $x^m\ln x$ solutions for repeated roots are found.</p>
   </div>
+  <h3>Four tutorial skills for linear equations</h3>
+  <div class="box key"><span class="tag">1 · Largest interval from Theorem 3.1.1</span>
+    <ol>
+      <li>Find every $x$ where the leading coefficient $a_n(x)$ is zero.</li>
+      <li>Find every $x$ where some coefficient or $g(x)$ is discontinuous (a zero denominator, a logarithm of a non-positive number, and so on).</li>
+      <li>Those points cut the line into intervals. The answer is the one interval that contains $x_0$. Its ends are open.</li>
+    </ol>
+  </div>
+  <div class="box key"><span class="tag">2 · Is this the general solution?</span>
+    <p>A proposed $y=c_1y_1+c_2y_2+y_p$ is the general solution of a second-order equation only if all three checks pass: $y_1$ and $y_2$ solve the homogeneous equation, their Wronskian is not zero on the interval, and $y_p$ really produces $g(x)$ when substituted. One failed check is enough to say no.</p>
+  </div>
+  <div class="box key"><span class="tag">3 · Superposition with an operator</span>
+    <p>Write the left side as $L(y)$. Because $L$ is linear, $L(ay_1+by_2)=aL(y_1)+bL(y_2)$. If you know what $L$ does to $y_1,y_2,y_3$, match the right side term by term to find the multipliers.</p>
+  </div>
+  <div class="box key"><span class="tag">4 · Recovering $y_2$ from the Wronskian</span>
+    <p>$W(y_1,y_2)=y_1y_2'-y_1'y_2$. If $W$ and $y_1$ are known, this is a first-order linear equation for $y_2$. When $y_1$ is constant it is just $y_1y_2'=W$, so integrate.</p>
+  </div>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>Continuous coefficients and $a_n\neq0$: an IVP has exactly one solution.</li>
@@ -1046,6 +1352,68 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>General solution $y=y_c+y_p$.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 4, 5 and 9. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 4 · Q2</b><span>Largest interval of existence</span></div><div class="ex-body">
+    <p>Find the largest interval on which Theorem 3.1.1 guarantees a unique solution: (a) $(x+1)y'''+(x^2-9)y''+12y=\dfrac1{x-8}$, (b) $(x-1)y'''+(x^2-9)y''+12y=\dfrac1{x-8}$, both with $y(0)=5$, $y'(0)=6$, $y''(0)=10$.</p>
+    <ol class="reveal">
+      <li><b>Trouble spots in (a).</b> The leading coefficient $x+1$ is zero at $x=-1$, and $g=\dfrac{1}{x-8}$ is discontinuous at $x=8$. The other coefficients are polynomials, which are fine.</li>
+      <li><b>(a) Pick the interval.</b> The points split the line into $(-\infty,-1)$, $(-1,8)$, $(8,\infty)$. The one containing $x_0=0$ is $(-1,8)$.</li>
+      <li><b>(b)</b> Now the trouble spots are $x=1$ and $x=8$, giving $(-\infty,1)$, $(1,8)$, $(8,\infty)$. The one containing $0$ is $(-\infty,1)$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 4 · Q3</b><span>Is it the general solution?</span></div><div class="ex-body">
+    <p>(a) Is $y=c_1e^{2x}+c_2xe^{2x}+3\sin x$ the general solution of $y''-4y'+4y=9\sin x-21\cos x$? (b) Is $y=c_1x^5+c_2x^6+\dfrac5x$ the general solution of $x^2y''-10xy'+30y=\dfrac{210}{x}$ on $(0,\infty)$?</p>
+    <ol class="reveal">
+      <li><b>(a) Complementary part.</b> $m^2-4m+4=(m-2)^2$, so $e^{2x}$ and $xe^{2x}$ are right, and $W=e^{4x}\neq0$.</li>
+      <li><b>(a) Particular part.</b> $y_p=3\sin x$: $y_p''-4y_p'+4y_p=-3\sin x-12\cos x+12\sin x=9\sin x-12\cos x$. That is not $9\sin x-21\cos x$, so <b>no</b>.</li>
+      <li><b>(b) Complementary part.</b> Try $x^r$: $r(r-1)-10r+30=r^2-11r+30=(r-5)(r-6)$. So $x^5,x^6$ are right, and $W=x^{10}\neq0$ on $(0,\infty)$.</li>
+      <li><b>(b) Particular part.</b> $y_p=5x^{-1}$, $y_p'=-5x^{-2}$, $y_p''=10x^{-3}$: $x^2y_p''-10xy_p'+30y_p=\dfrac{10}x+\dfrac{50}x+\dfrac{150}x=\dfrac{210}x$. <b>Yes</b>, it is the general solution.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 4 · Q4</b><span>Fundamental sets</span></div><div class="ex-body">
+    <p>Do the functions form a fundamental set? (a) $y''-10y'+16y=0$; $4e^{8x},8e^{8x}$. (b) $y''-18y'+81y=0$; $3e^{9x},7xe^{9x}$. (c) $x^2y''-6xy'+12y=0$; $4x^4,2x^5$ on $(0,\infty)$.</p>
+    <ol class="reveal">
+      <li><b>What is needed.</b> Both functions must be solutions, and they must be linearly independent.</li>
+      <li><b>(a)</b> $8e^{8x}=2\cdot4e^{8x}$, so they are dependent. <b>No.</b></li>
+      <li><b>(b)</b> $(m-9)^2=0$ so $e^{9x}$ and $xe^{9x}$ are solutions, and constant multiples still are. $W=\begin{vmatrix}3e^{9x}&amp;7xe^{9x}\\27e^{9x}&amp;7e^{9x}+63xe^{9x}\end{vmatrix}=21e^{18x}\neq0$. <b>Yes.</b></li>
+      <li><b>(c)</b> $r(r-1)-6r+12=r^2-7r+12=(r-3)(r-4)$, so the solutions are $x^3$ and $x^4$. $2x^5$ is not a solution. <b>No.</b></li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 4 · Q5</b><span>Superposition with an operator</span></div><div class="ex-body">
+    <p>$L$ is a linear differential operator with $L[y_1]=11xe^{3x}$, $L[y_2]=2e^{3x}\sin x$, $L[y_3]=4e^{3x}\cos x$. Find a solution of $L(y)=19xe^{3x}+12e^{3x}\sin x$.</p>
+    <ol class="reveal">
+      <li><b>Try a combination.</b> $L[ay_1+by_2+cy_3]=11a\,xe^{3x}+2b\,e^{3x}\sin x+4c\,e^{3x}\cos x$.</li>
+      <li><b>Match terms.</b> No cosine on the right, so $c=0$. $11a=19$ gives $a=\tfrac{19}{11}$. $2b=12$ gives $b=6$.</li>
+      <li><b>Answer.</b> $y=\tfrac{19}{11}y_1+6y_2$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 5 · Q5</b><span>Find $y_2$ from the Wronskian</span></div><div class="ex-body">
+    <p>$W(y_1,y_2)=7x$, $y_1=5$ and $y_2(0)=8$. Find $y_2$.</p>
+    <ol class="reveal">
+      <li><b>Expand.</b> $W=y_1y_2'-y_1'y_2$. Here $y_1'=0$, so $W=5y_2'$.</li>
+      <li><b>Integrate.</b> $5y_2'=7x$ gives $y_2=\tfrac{7}{10}x^2+c$.</li>
+      <li><b>Condition.</b> $y_2(0)=8$ gives $c=8$: $y_2=\tfrac7{10}x^2+8$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 5 · Q4</b><span>Second derivative and a tangent line</span></div><div class="ex-body">
+    <p>Find $y$ with $y''=\cos5x$ whose graph has tangent line $y=8x+3$ at $x=\pi$.</p>
+    <ol class="reveal">
+      <li><b>Integrate twice.</b> $y'=\tfrac15\sin5x+c_1$ and $y=-\tfrac1{25}\cos5x+c_1x+c_2$.</li>
+      <li><b>Tangent means two conditions.</b> Same slope: $y'(\pi)=8$. Same height: $y(\pi)=8\pi+3$.</li>
+      <li><b>Slope.</b> $\sin5\pi=0$, so $c_1=8$.</li>
+      <li><b>Height.</b> $\cos5\pi=-1$, so $\tfrac1{25}+8\pi+c_2=8\pi+3$ and $c_2=\tfrac{74}{25}$.</li>
+      <li><b>Answer.</b> $y=-\tfrac1{25}\cos5x+8x+\tfrac{74}{25}$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 9 · Q4(a)</b><span>A quick Wronskian</span></div><div class="ex-body">
+    <p>$y_1=e^{2x}$ and $y_2=e^{-2x}$ solve $10xy''-40xy=0$. Find $W(y_1,y_2)$.</p>
+    <ol class="reveal">
+      <li><b>Derivatives.</b> $y_1'=2e^{2x}$, $y_2'=-2e^{-2x}$.</li>
+      <li><b>Wronskian.</b> $W=y_1y_2'-y_1'y_2=e^{2x}(-2e^{-2x})-2e^{2x}e^{-2x}=-2-2=-4$.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="3.1"></div>
 </section>
 
@@ -1128,6 +1496,17 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li><b>Solution.</b> The pair $\pm i$ gives $\cos x$, $\sin x$. Its repeat multiplies by $x$: $y=c_1\cos x+c_2\sin x+c_3x\cos x+c_4x\sin x$.</li>
     </ol>
   </div></div>
+  <h3>Cubic auxiliary equations without a calculator</h3>
+  <p>Third-order tutorial problems are built so that one root is a small integer. Find it, then divide.</p>
+  <div class="box key"><span class="tag">Steps</span>
+    <ol>
+      <li>Any integer root divides the constant term. For $m^3-15m^2+63m-49$, try $\pm1,\pm7,\pm49$.</li>
+      <li>A quick check: if the coefficients add to zero, $m=1$ is a root ($1-15+63-49=0$).</li>
+      <li>Divide by $(m-r)$ with synthetic division to get a quadratic, then factor it or use the quadratic formula.</li>
+      <li>Repeated roots give extra factors of $x$: a root of multiplicity 2 gives $e^{rx}$ and $xe^{rx}$.</li>
+    </ol>
+  </div>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>$y=e^{mx}$ turns $ay''+by'+cy=0$ into $am^2+bm+c=0$.</li>
@@ -1135,6 +1514,21 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Higher order: factor the polynomial; repeated roots pick up powers of $x$.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorial 5. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 5 · Q1</b><span>A third-order IVP</span></div><div class="ex-body">
+    <p>Solve $y'''-15y''+63y'-49y=0$, $y(0)=0$, $y'(0)=0$, $y''(0)=7$.</p>
+    <ol class="reveal">
+      <li><b>Auxiliary equation.</b> $r^3-15r^2+63r-49=0$. The coefficients add to $0$, so $r=1$ is a root.</li>
+      <li><b>Divide.</b> $r^3-15r^2+63r-49=(r-1)(r^2-14r+49)=(r-1)(r-7)^2$.</li>
+      <li><b>General solution.</b> $y=c_1e^x+c_2e^{7x}+c_3xe^{7x}$.</li>
+      <li><b>Derivatives.</b> $y'=c_1e^x+7c_2e^{7x}+c_3(1+7x)e^{7x}$ and $y''=c_1e^x+49c_2e^{7x}+c_3(14+49x)e^{7x}$.</li>
+      <li><b>Conditions.</b> $c_1+c_2=0$, $c_1+7c_2+c_3=0$, $c_1+49c_2+14c_3=7$.</li>
+      <li><b>Solve.</b> $c_1=-c_2$, then $c_3=-6c_2$, then $-c_2+49c_2-84c_2=-36c_2=7$, so $c_2=-\tfrac7{36}$, $c_1=\tfrac7{36}$, $c_3=\tfrac76$.</li>
+      <li><b>Answer.</b> $y=\tfrac7{36}e^x-\tfrac7{36}e^{7x}+\tfrac76xe^{7x}$.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="3.3"></div>
 </section>
 
@@ -1228,6 +1622,16 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <div class="box warn"><span class="tag">When the method does not apply</span>
     <p>Undetermined coefficients only works for constant coefficients and right sides like those in the table. For $\ln x$, $\dfrac1x$, $\tan x$, $\sec x$ and similar, use variation of parameters (3.5).</p>
   </div>
+  <h3>Building trial forms like the tutorials do</h3>
+  <ol>
+    <li>Split $g(x)$ into pieces of different types and handle each piece separately (superposition).</li>
+    <li>For each piece write the full family: a degree-$n$ polynomial needs all powers up to $n$; $\cos\beta x$ needs both $\cos$ and $\sin$; $xe^{x}\cos x$ needs $e^{x}\big[(Ax+B)\cos x+(Cx+D)\sin x\big]$.</li>
+    <li>Compare each family with $y_c$. Multiply <b>only that family</b> by the smallest power of $x$ that removes every overlap. The other pieces stay as they are.</li>
+  </ol>
+  <div class="box warn"><span class="tag">Constants and $x$ already in $y_c$</span>
+    <p>If $r=0$ is a double root, $y_c$ contains $1$ and $x$. A polynomial guess $Ax+B$ then overlaps twice, so use $x^2(Ax+B)=Ax^3+Bx^2$.</p>
+  </div>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>Find $y_c$ first. Then guess $y_p$ of the same type as $g$, with full polynomials and both sine and cosine.</li>
@@ -1236,6 +1640,41 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Split sums on the right side and add the particular solutions.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 5 and 6. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 5 · Q2</b><span>Superposition with an overlap</span></div><div class="ex-body">
+    <p>Solve $y''-4y'+3y=4x+e^{3x}$, $y(0)=0$, $y'(0)=3$.</p>
+    <ol class="reveal">
+      <li><b>Complementary.</b> $r^2-4r+3=(r-1)(r-3)$, so $y_c=c_1e^x+c_2e^{3x}$.</li>
+      <li><b>Piece 1: $4x$.</b> Try $Ax+B$: $-4A+3(Ax+B)=4x$, so $A=\tfrac43$, $3B-4A=0$, $B=\tfrac{16}9$.</li>
+      <li><b>Piece 2: $e^{3x}$.</b> $e^{3x}$ is in $y_c$, so try $Cxe^{3x}$. Then $y''-4y'+3y=2Ce^{3x}$, so $C=\tfrac12$.</li>
+      <li><b>General solution.</b> $y=c_1e^x+c_2e^{3x}+\tfrac43x+\tfrac{16}9+\tfrac12xe^{3x}$.</li>
+      <li><b>Conditions.</b> $y(0)=c_1+c_2+\tfrac{16}9=0$ and $y'(0)=c_1+3c_2+\tfrac43+\tfrac12=3$.</li>
+      <li><b>Solve.</b> Subtracting: $2c_2=3-\tfrac{11}6+\tfrac{16}9=\tfrac{53}{18}$, so $c_2=\tfrac{53}{36}$ and $c_1=-\tfrac{13}4$.</li>
+      <li><b>Answer.</b> $y=-\tfrac{13}4e^x+\tfrac{53}{36}e^{3x}+\tfrac43x+\tfrac{16}9+\tfrac12xe^{3x}$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 5 · Q3 / Tutorial 6 · Q1</b><span>Fourth order, with $1$ and $x$ in $y_c$</span></div><div class="ex-body">
+    <p>Solve $y^{(4)}-6y'''+5y''=2x$, with $y(0)=y'(0)=y''(0)=y'''(0)=0$.</p>
+    <ol class="reveal">
+      <li><b>Complementary.</b> $r^4-6r^3+5r^2=r^2(r-1)(r-5)$, so $y_c=c_1+c_2x+c_3e^x+c_4e^{5x}$.</li>
+      <li><b>Trial form.</b> $Ax+B$ overlaps with both $1$ and $x$, so multiply by $x^2$: $y_p=Ax^3+Bx^2$.</li>
+      <li><b>Substitute.</b> $y_p''=6Ax+2B$, $y_p'''=6A$, $y_p^{(4)}=0$: $-36A+5(6Ax+2B)=2x$. So $30A=2$, $A=\tfrac1{15}$, and $10B=36A$, $B=\tfrac6{25}$.</li>
+      <li><b>Conditions.</b> $c_1+c_3+c_4=0$, $c_2+c_3+5c_4=0$, $c_3+25c_4+\tfrac{12}{25}=0$, $c_3+125c_4+\tfrac25=0$.</li>
+      <li><b>Solve from the bottom.</b> Subtract the third from the fourth: $100c_4=\tfrac{12}{25}-\tfrac25=\tfrac{2}{25}$, so $c_4=\tfrac1{1250}$ and $c_3=-\tfrac12$. Then $c_2=\tfrac{62}{125}$, $c_1=\tfrac{312}{625}$.</li>
+      <li><b>Answer.</b> $y=\tfrac{312}{625}+\tfrac{62}{125}x-\tfrac12e^x+\tfrac1{1250}e^{5x}+\tfrac1{15}x^3+\tfrac6{25}x^2$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 5 · Q7</b><span>Choose the trial form</span></div><div class="ex-body">
+    <p>For $ay''+by'+cy=6xe^x\cos x+14x$, write the trial $y_p$ when (a) $y_c=c_1\cos2x+c_2\sin2x$, (b) $y_c=c_1e^x\cos x+c_2e^x\sin x$.</p>
+    <ol class="reveal">
+      <li><b>Piece $6xe^x\cos x$.</b> Needs $e^x$, a full degree-one polynomial, and both cosine and sine: $e^x\big[(Ax+B)\cos x+(Cx+D)\sin x\big]$.</li>
+      <li><b>Piece $14x$.</b> $Ex+F$.</li>
+      <li><b>(a)</b> Nothing overlaps with $\cos2x,\sin2x$: $y_p=e^x\big[(Ax+B)\cos x+(Cx+D)\sin x\big]+Ex+F$.</li>
+      <li><b>(b)</b> $Be^x\cos x$ and $De^x\sin x$ are in $y_c$. Multiply that family by $x$, and leave $Ex+F$ alone: $y_p=xe^x\big[(Ax+B)\cos x+(Cx+D)\sin x\big]+Ex+F$.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="3.4"></div>
 </section>
 
@@ -1310,6 +1749,18 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <div class="box aside"><span class="tag">Higher-order equations</span>
     <p>For $y'''+P_2y''+P_1y'+P_0y=f$ the same idea gives $u_k'=\dfrac{W_k}{W}$, where $W_k$ is the Wronskian with its $k$th column replaced by $(0,0,f)$. For second order this reduces to the formulas above.</p>
   </div>
+  <h3>Variation of parameters checklist</h3>
+  <div class="box key"><span class="tag">Before you integrate</span>
+    <ul>
+      <li>Divide by the leading coefficient first. $f(x)$ is the right side <b>after</b> dividing. For $x^2y''-14xy'+54y=x^2\ln x$, $f=\ln x$. For $10xy''-40xy=5xe^{2x}$, $f=\tfrac12e^{2x}$.</li>
+      <li>$u_1=-\displaystyle\int\frac{y_2f}{W}dx$ and $u_2=\displaystyle\int\frac{y_1f}{W}dx$. Getting the minus sign on the wrong one is the most common error.</li>
+      <li>Leave out the constants of integration. Any term of $y_p$ that is already in $y_c$ can be dropped.</li>
+    </ul>
+  </div>
+  <div class="idea"><span class="tag">Integrals that appear</span>
+    $$\int\frac{x}{a^2+x^2}dx=\tfrac12\ln(a^2+x^2),\qquad\int\frac{dx}{a^2+x^2}=\frac1a\tan^{-1}\frac xa,\qquad\int\cot2x\,dx=\tfrac12\ln|\sin2x|.$$
+  </div>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>Standard form first: $f(x)$ is the right side after dividing by the coefficient of $y''$.</li>
@@ -1317,6 +1768,37 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Works for any continuous $f$ and for variable coefficients, given $y_1$, $y_2$.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 6, 8 and 9. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 6 · Q2</b><span>Repeated root and an arctangent</span></div><div class="ex-body">
+    <p>Find a particular solution of $y''-16y'+64y=\dfrac{e^{8x}}{25+x^2}$.</p>
+    <ol class="reveal">
+      <li><b>Complementary.</b> $(m-8)^2=0$: $y_1=e^{8x}$, $y_2=xe^{8x}$, and $W=e^{16x}$.</li>
+      <li><b>$u_1$.</b> $u_1=-\displaystyle\int\frac{xe^{8x}\cdot e^{8x}}{e^{16x}(25+x^2)}dx=-\int\frac{x}{25+x^2}dx=-\tfrac12\ln(25+x^2)$.</li>
+      <li><b>$u_2$.</b> $u_2=\displaystyle\int\frac{e^{8x}\cdot e^{8x}}{e^{16x}(25+x^2)}dx=\int\frac{dx}{25+x^2}=\tfrac15\tan^{-1}\tfrac x5$.</li>
+      <li><b>Answer.</b> $y_p=-\tfrac12e^{8x}\ln(25+x^2)+\tfrac15xe^{8x}\tan^{-1}\tfrac x5$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 8 · Q1</b><span>A cosecant right side</span></div><div class="ex-body">
+    <p>Find a particular solution of $y''+4y=\csc2x$ on $0&lt;x&lt;\pi/2$.</p>
+    <ol class="reveal">
+      <li><b>Complementary.</b> $r=\pm2i$: $y_1=\cos2x$, $y_2=\sin2x$, $W=2\cos^22x+2\sin^22x=2$.</li>
+      <li><b>$u_1$.</b> $u_1=-\displaystyle\int\frac{\sin2x\csc2x}{2}dx=-\int\tfrac12dx=-\tfrac x2$.</li>
+      <li><b>$u_2$.</b> $u_2=\displaystyle\int\frac{\cos2x\csc2x}{2}dx=\tfrac12\int\cot2x\,dx=\tfrac14\ln|\sin2x|$.</li>
+      <li><b>Answer.</b> $y_p=-\tfrac x2\cos2x+\tfrac14\sin2x\ln|\sin2x|$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 9 · Q4(b)</b><span>Divide first, then drop a homogeneous term</span></div><div class="ex-body">
+    <p>Using $y_1=e^{2x}$, $y_2=e^{-2x}$ and $W=-4$, find a particular solution of $10xy''-40xy=5xe^{2x}$.</p>
+    <ol class="reveal">
+      <li><b>Standard form.</b> Divide by $10x$: $y''-4y=\tfrac12e^{2x}$, so $f=\tfrac12e^{2x}$.</li>
+      <li><b>$u_1$.</b> $u_1=-\displaystyle\int\frac{e^{-2x}\cdot\frac12e^{2x}}{-4}dx=\int\tfrac18dx=\tfrac x8$.</li>
+      <li><b>$u_2$.</b> $u_2=\displaystyle\int\frac{e^{2x}\cdot\frac12e^{2x}}{-4}dx=-\tfrac18\int e^{4x}dx=-\tfrac1{32}e^{4x}$.</li>
+      <li><b>Combine.</b> $y_p=\tfrac x8e^{2x}-\tfrac1{32}e^{4x}e^{-2x}=\tfrac x8e^{2x}-\tfrac1{32}e^{2x}$.</li>
+      <li><b>Tidy.</b> $-\tfrac1{32}e^{2x}$ solves the homogeneous equation, so drop it: $y_p=\tfrac18xe^{2x}$.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="3.5"></div>
 </section>
 
@@ -1450,6 +1932,21 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <div class="box aside"><span class="tag">Optional: the shifted equation and solutions for $x&lt;0$</span>
     <p>The equation $a(x-x_0)^2y''+b(x-x_0)y'+cy=0$ is solved the same way with $y=(x-x_0)^m$. To solve on $x&lt;0$, substitute $t=-x$; the equation keeps its form in $t$ and you can replace $x^m$ by $|x|^m$ in the answers.</p>
   </div>
+  <h3>Reading a Cauchy–Euler solution backwards</h3>
+  <p>Tutorials often give you a solution and ask for the equation, or ask whether a function could possibly be a solution. Divide the equation into the form $x^2y''+bxy'+cy=0$. Its auxiliary equation is $m(m-1)+bm+c=0$, that is $m^2+(b-1)m+c=0$.</p>
+  <div class="scroll"><table class="t">
+    <thead><tr><th>A solution looks like</th><th>Auxiliary root(s)</th></tr></thead>
+    <tbody>
+      <tr><td>$x^{m_1}$</td><td>$m_1$ is a root</td></tr>
+      <tr><td>$x^{m_1}\ln x$</td><td>$m_1$ is a <b>double</b> root</td></tr>
+      <tr><td>$x^{\alpha}\cos(\beta\ln x)$ or $x^{\alpha}\sin(\beta\ln x)$</td><td>$\alpha\pm i\beta$</td></tr>
+      <tr><td>$x^{\alpha}\ln x\,\sin(\beta\ln x)$</td><td>double complex pair: impossible for a second-order equation</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box warn"><span class="tag">Not $e^{mx}$</span>
+    <p>For Cauchy–Euler, roots $\pm4$ give $x^{4}$ and $x^{-4}$, not $e^{\pm4x}$. Roots $\pm4i$ give $\cos(4\ln x)$ and $\sin(4\ln x)$, not $\cos4x$ and $\sin 4x$.</p>
+  </div>
+
   <div class="box key"><span class="tag">Summary for $ax^2y''+bxy'+cy=0$</span>
     <ul>
       <li>Solve $am(m-1)+bm+c=0$.</li>
@@ -1459,6 +1956,52 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Nonhomogeneous: divide by $ax^2$, then variation of parameters.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 6 and 9. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 6 · Q3</b><span>Complex roots IVP</span></div><div class="ex-body">
+    <p>Solve $x^2y''+9xy'+65y=0$, $y(1)=9$, $y'(1)=6$.</p>
+    <ol class="reveal">
+      <li><b>Auxiliary.</b> $m(m-1)+9m+65=m^2+8m+65=0$, so $m=\dfrac{-8\pm\sqrt{64-260}}{2}=-4\pm7i$.</li>
+      <li><b>General solution.</b> $y=x^{-4}\big[C_1\cos(7\ln x)+C_2\sin(7\ln x)\big]$.</li>
+      <li><b>At $x=1$.</b> $\ln1=0$, so $y(1)=C_1=9$.</li>
+      <li><b>Derivative at 1.</b> $y'=-4x^{-5}[\dots]+7x^{-5}\big[-C_1\sin(7\ln x)+C_2\cos(7\ln x)\big]$, so $y'(1)=-4C_1+7C_2=6$ and $C_2=6$.</li>
+      <li><b>Answer.</b> $y=x^{-4}\big[9\cos(7\ln x)+6\sin(7\ln x)\big]$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 6 · Q4</b><span>Third-order Cauchy–Euler</span></div><div class="ex-body">
+    <p>Solve $x^2y'''-7xy''-9y'=0$, $y(1)=7$, $y'(1)=0$, $y''(1)=4$.</p>
+    <ol class="reveal">
+      <li><b>Try $x^m$.</b> $y'=mx^{m-1}$, $y''=m(m-1)x^{m-2}$, $y'''=m(m-1)(m-2)x^{m-3}$. Every term then carries $x^{m-1}$, which cancels: $m(m-1)(m-2)-7m(m-1)-9m=0$.</li>
+      <li><b>Simplify.</b> $m^3-3m^2+2m-7m^2+7m-9m=m^3-10m^2=m^2(m-10)$. Roots $0,0,10$.</li>
+      <li><b>General solution.</b> The double root $0$ gives $x^0=1$ and $\ln x$: $y=C_1+C_2\ln x+C_3x^{10}$.</li>
+      <li><b>Conditions.</b> $y(1)=C_1+C_3=7$, $y'(1)=C_2+10C_3=0$, $y''(1)=-C_2+90C_3=4$.</li>
+      <li><b>Solve.</b> Adding the last two: $100C_3=4$, $C_3=\tfrac1{25}$, $C_2=-\tfrac25$, $C_1=\tfrac{174}{25}$.</li>
+      <li><b>Answer.</b> $y=\tfrac{174}{25}-\tfrac25\ln x+\tfrac1{25}x^{10}$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 6 · Q5</b><span>Variation of parameters on a Cauchy–Euler equation</span></div><div class="ex-body">
+    <p>Find a particular solution of $x^2y''-14xy'+54y=x^2\ln x$.</p>
+    <ol class="reveal">
+      <li><b>Complementary.</b> $m^2-15m+54=(m-6)(m-9)$: $y_1=x^6$, $y_2=x^9$, $W=9x^{14}-6x^{14}=3x^{14}$.</li>
+      <li><b>Standard form.</b> Divide by $x^2$: the right side becomes $f=\ln x$.</li>
+      <li><b>$u_1$.</b> $u_1=-\dfrac13\displaystyle\int x^{-5}\ln x\,dx=\frac{x^{-4}\ln x}{12}+\frac{x^{-4}}{48}$.</li>
+      <li><b>$u_2$.</b> $u_2=\dfrac13\displaystyle\int x^{-8}\ln x\,dx=-\frac{x^{-7}\ln x}{21}-\frac{x^{-7}}{147}$.</li>
+      <li><b>Combine.</b> $y_p=x^6u_1+x^9u_2=x^2\ln x\left(\tfrac1{12}-\tfrac1{21}\right)+x^2\left(\tfrac1{48}-\tfrac1{147}\right)$.</li>
+      <li><b>Answer.</b> $y_p=x^2\left(\dfrac{\ln x}{28}+\dfrac{11}{784}\right)$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 9 · Q1</b><span>Working backwards from a solution</span></div><div class="ex-body">
+    <p>Consider $x^4y''+bx^3y'+cx^2y=0$. (a) If $y=x^4\ln x$ is a solution, find $b$ and $c$. (b) Can $y=x^3\ln x\sin(4\ln x)$ be a solution for real $b,c$? (c)–(e) True or false: if the auxiliary equation is $m^2-16=0$ the fundamental set is $\{e^{4x},e^{-4x}\}$; if it is $m^2+16=0$ the set is $\{\sin4x,\cos4x\}$; if it is $m^2+16=0$ the set is $\{\sin(4\ln x),\cos(4\ln x)\}$.</p>
+    <ol class="reveal">
+      <li><b>Reduce.</b> Divide by $x^2$: $x^2y''+bxy'+cy=0$, with auxiliary equation $m^2+(b-1)m+c=0$.</li>
+      <li><b>(a)</b> $x^4\ln x$ means $m=4$ is a double root: $m^2+(b-1)m+c=(m-4)^2=m^2-8m+16$. So $b-1=-8$, $c=16$: $b=-7$, $c=16$.</li>
+      <li><b>(b)</b> $x^3\sin(4\ln x)$ comes from $3\pm4i$. The extra $\ln x$ would need $3\pm4i$ to be double roots, which takes a degree-4 auxiliary equation. A quadratic cannot do it. <b>No.</b></li>
+      <li><b>(c) False.</b> Roots $\pm4$ give $\{x^4,x^{-4}\}$.</li>
+      <li><b>(d) False.</b> Cauchy–Euler gives functions of $\ln x$, not of $x$.</li>
+      <li><b>(e) True.</b> Roots $0\pm4i$ give $x^0\cos(4\ln x)$ and $x^0\sin(4\ln x)$ on $x&gt;0$.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="3.6"></div>
 </section>
 
@@ -1469,7 +2012,7 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <p class="lede">A mass on a spring and an LRC circuit obey the same second-order linear equation. This section builds that equation from physics and then reads its three kinds of solutions as three kinds of motion: free, damped and driven.</p>
 
   <h3>Spring/mass systems: free undamped motion</h3>
-  <p><b>Hooke’s law.</b> A spring stretched (or compressed) by $s$ pushes back with a force proportional to $s$: $F=ks$. The constant $k$ is the <b>spring constant</b>. For example, if a 10-lb weight stretches a spring $\tfrac12$ ft, then $10=k\cdot\tfrac12$, so $k=20$ lb/ft.</p>
+  <p><b>Hooke’s law.</b> A spring stretched (or compressed) by $s$ pushes back with a force proportional to $s$: $F=ks$. The constant $k$ is the <b>spring constant</b>. For example, if a force of $10$ N stretches a spring $0.5$ m, then $10=k(0.5)$, so $k=20$ N/m.</p>
   <p><b>Equilibrium.</b> Hang a mass $m$ on the spring. It stretches by $s$ and comes to rest where the spring force balances gravity:</p>
   $$mg=ks\qquad\text{or}\qquad mg-ks=0.$$
   <p><b>Newton’s second law.</b> Now pull the mass $x$ units below equilibrium and let it go. The net force is gravity minus the spring force on the total stretch $s+x$:</p>
@@ -1481,23 +2024,23 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   </div>
   <div class="box key"><span class="tag">Conventions and units</span>
     <ul>
-      <li>$x$ is measured from the <b>equilibrium</b> position, and <b>down is positive</b>. A mass released “2 ft above equilibrium” has $x(0)=-2$. An “upward velocity” is a negative $x'(0)$.</li>
-      <li>Weight $W$ and mass are related by $W=mg$. In the US system $g=32$ ft/s², so a 2-lb weight has mass $m=\tfrac{2}{32}=\tfrac1{16}$ slug. In SI, $g=9.8$ m/s² and masses are given in kg.</li>
-      <li>Convert inches to feet before using Hooke’s law: 6 in $=\tfrac12$ ft.</li>
+      <li>$x$ is measured from the <b>equilibrium</b> position, and <b>down is positive</b>. A mass released “20 cm above equilibrium” has $x(0)=-0.2$ m. An “upward velocity” is a negative $x'(0)$.</li>
+      <li>Work in SI units: metres, kilograms, seconds, newtons. Weight and mass are related by $W=mg$ with $g=9.8$ m/s², so a $2$ kg mass weighs $19.6$ N. Then $k$ is in N/m and $\beta$ in N·s/m.</li>
+      <li>Convert centimetres to metres before using Hooke’s law: $25$ cm $=0.25$ m. A hanging mass stretches the spring by $s=\dfrac{mg}{k}$.</li>
     </ul>
   </div>
   <p><b>Reading the solution.</b> The <b>period</b> is $T=\dfrac{2\pi}{\omega}$, the time for one full cycle. The <b>frequency</b> is $f=\dfrac1T=\dfrac{\omega}{2\pi}$, the number of cycles per unit time. The <b>circular frequency</b> is $\omega$ itself, measured in radians per second.</p>
   <div class="example"><div class="ex-head"><b>Example 1</b><span>Free undamped motion</span></div><div class="ex-body">
-    <p>A mass weighing 2 pounds stretches a spring 6 inches. At $t=0$ the mass is released from a point 8 inches below the equilibrium position with an upward velocity of $\tfrac43$ ft/s. Find the equation of motion.</p>
+    <p>A force of $8$ N stretches a spring $25$ cm. A $0.5$ kg mass is attached. At $t=0$ the mass is released from $20$ cm below the equilibrium position with an upward velocity of $0.4$ m/s. Find the equation of motion.</p>
     <ol class="reveal">
-      <li><b>Convert units.</b> We work in feet: 6 in $=\tfrac12$ ft and 8 in $=\tfrac23$ ft.</li>
-      <li><b>Find the mass.</b> $m=\dfrac Wg=\dfrac{2}{32}=\dfrac1{16}$ slug.</li>
-      <li><b>Find $k$ from Hooke’s law.</b> The 2-lb weight stretches the spring $\tfrac12$ ft: $2=k\cdot\tfrac12$, so $k=4$ lb/ft.</li>
-      <li><b>Write the equation.</b> $\dfrac1{16}x''=-4x$, so $x''+64x=0$ and $\omega=8$.</li>
-      <li><b>Initial conditions.</b> Below equilibrium is positive: $x(0)=\tfrac23$. Upward velocity is negative: $x'(0)=-\tfrac43$.</li>
-      <li><b>General solution.</b> $x=c_1\cos8t+c_2\sin8t$. At $t=0$: $x(0)=c_1=\tfrac23$.</li>
-      <li><b>Use the velocity.</b> $x'=-8c_1\sin8t+8c_2\cos8t$, so $x'(0)=8c_2=-\tfrac43$ and $c_2=-\tfrac16$.</li>
-      <li><b>Answer.</b> $x(t)=\tfrac23\cos8t-\tfrac16\sin8t$. The period is $\dfrac{2\pi}{8}=\dfrac\pi4$ s.</li>
+      <li><b>Convert units.</b> We work in metres: $25$ cm $=0.25$ m and $20$ cm $=0.2$ m.</li>
+      <li><b>The mass</b> is given directly: $m=0.5$ kg.</li>
+      <li><b>Find $k$ from Hooke’s law.</b> $8=k(0.25)$, so $k=32$ N/m.</li>
+      <li><b>Write the equation.</b> $0.5x''=-32x$, so $x''+64x=0$ and $\omega=8$ rad/s.</li>
+      <li><b>Initial conditions.</b> Below equilibrium is positive: $x(0)=0.2$. Upward velocity is negative: $x'(0)=-0.4$.</li>
+      <li><b>General solution.</b> $x=c_1\cos8t+c_2\sin8t$. At $t=0$: $x(0)=c_1=0.2$.</li>
+      <li><b>Use the velocity.</b> $x'=-8c_1\sin8t+8c_2\cos8t$, so $x'(0)=8c_2=-0.4$ and $c_2=-0.05$.</li>
+      <li><b>Answer.</b> $x(t)=0.2\cos8t-0.05\sin8t$ m. The period is $\dfrac{2\pi}{8}=\dfrac\pi4$ s.</li>
     </ol>
   </div></div>
   <h3>Amplitude: the alternative form</h3>
@@ -1546,26 +2089,26 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
     </ol>
   </div></div>
   <div class="example"><div class="ex-head"><b>Example 4</b><span>Critically damped motion</span></div><div class="ex-body">
-    <p>An 8-lb weight stretches a spring 2 ft. A damping force numerically equal to 2 times the instantaneous velocity acts on the system. Find the equation of motion if the weight is released from equilibrium with an upward velocity of 3 ft/s.</p>
+    <p>A force of $2$ N stretches a spring $0.5$ m. A $0.25$ kg mass is attached, and a damping force numerically equal to $2$ times the instantaneous velocity acts on the system. Find the equation of motion if the mass is released from equilibrium with an upward velocity of $3$ m/s.</p>
     <ol class="reveal">
-      <li><b>Constants.</b> $m=\tfrac8{32}=\tfrac14$ slug. Hooke: $8=k\cdot2$, so $k=4$. Damping: $\beta=2$.</li>
+      <li><b>Constants.</b> $m=0.25$ kg. Hooke: $2=k(0.5)$, so $k=4$ N/m. Damping: $\beta=2$ N·s/m.</li>
       <li><b>Equation.</b> $\tfrac14x''+2x'+4x=0$. Multiply by 4: $x''+8x'+16x=0$.</li>
       <li><b>Roots.</b> $m^2+8m+16=(m+4)^2=0$, a repeated root $m=-4$: critically damped.</li>
       <li><b>General solution.</b> $x=c_1e^{-4t}+c_2te^{-4t}$.</li>
       <li><b>Conditions.</b> Released from equilibrium: $x(0)=c_1=0$. Upward velocity: $x'(0)=-3$. Since $x'=c_2(1-4t)e^{-4t}$ when $c_1=0$, $x'(0)=c_2=-3$.</li>
-      <li><b>Answer.</b> $x(t)=-3te^{-4t}$. It reaches its highest point when $x'=0$, at $t=\tfrac14$ s, where $x=-\tfrac34e^{-1}\approx-0.276$ ft (about 3.3 in above equilibrium), and then returns.</li>
+      <li><b>Answer.</b> $x(t)=-3te^{-4t}$. It reaches its highest point when $x'=0$, at $t=\tfrac14$ s, where $x=-\tfrac34e^{-1}\approx-0.276$ m (about $27.6$ cm above equilibrium), and then returns.</li>
     </ol>
   </div></div>
   <div class="example"><div class="ex-head"><b>Example 5</b><span>Underdamped motion</span></div><div class="ex-body">
-    <p>A 16-lb weight is attached to a 5-ft spring. At equilibrium the spring measures 8.2 ft. The weight is pushed up and released from rest 2 ft above equilibrium. The medium offers a damping force numerically equal to the instantaneous velocity. Find $x(t)$.</p>
+    <p>A $0.5$ kg mass is attached to a spring $1.5$ m long. At equilibrium the spring measures $2.48$ m. The mass is pushed up and released from rest $20$ cm above equilibrium. The medium offers a damping force numerically equal to the instantaneous velocity. Take $g=9.8$ m/s². Find $x(t)$.</p>
     <ol class="reveal">
-      <li><b>Stretch.</b> The spring went from 5 ft to 8.2 ft, so $s=3.2$ ft. Hooke: $16=k(3.2)$, so $k=5$ lb/ft.</li>
-      <li><b>Mass and damping.</b> $m=\tfrac{16}{32}=\tfrac12$ slug, $\beta=1$.</li>
+      <li><b>Stretch.</b> The spring went from $1.5$ m to $2.48$ m, so $s=0.98$ m. Hooke: $mg=ks$ gives $(0.5)(9.8)=k(0.98)$, so $k=5$ N/m.</li>
+      <li><b>Mass and damping.</b> $m=0.5$ kg, $\beta=1$ N·s/m.</li>
       <li><b>Equation.</b> $\tfrac12x''+x'+5x=0$, or $x''+2x'+10x=0$.</li>
       <li><b>Roots.</b> $m=\dfrac{-2\pm\sqrt{4-40}}{2}=-1\pm3i$: underdamped.</li>
       <li><b>General solution.</b> $x=e^{-t}(c_1\cos3t+c_2\sin3t)$.</li>
-      <li><b>Conditions.</b> 2 ft above: $x(0)=c_1=-2$. From rest: $x'(0)=-c_1+3c_2=0$, so $c_2=\tfrac{c_1}{3}=-\tfrac23$.</li>
-      <li><b>Answer.</b> $x(t)=e^{-t}\left(-2\cos3t-\tfrac23\sin3t\right)$. It oscillates with “quasi period” $\tfrac{2\pi}3$ s while the amplitude shrinks like $e^{-t}$.</li>
+      <li><b>Conditions.</b> $20$ cm above: $x(0)=c_1=-0.2$. From rest: $x'(0)=-c_1+3c_2=0$, so $c_2=\tfrac{c_1}{3}=-\tfrac1{15}$.</li>
+      <li><b>Answer.</b> $x(t)=e^{-t}\left(-\tfrac15\cos3t-\tfrac1{15}\sin3t\right)$ m. It oscillates with “quasi period” $\tfrac{2\pi}3$ s while the amplitude shrinks like $e^{-t}$.</li>
     </ol>
   </div></div>
   <div class="box aside"><span class="tag">Optional: amplitude form for damped motion</span>
@@ -1581,7 +2124,7 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <div class="example"><div class="ex-head"><b>Example 6</b><span>Interpreting and solving a driven IVP</span></div><div class="ex-body">
     <p>Interpret and solve $\tfrac15x''+1.2x'+2x=5\cos4t$, $x(0)=\tfrac12$, $x'(0)=0$.</p>
     <ol class="reveal">
-      <li><b>Interpret.</b> Mass $m=\tfrac15$ slug, damping $\beta=1.2$, spring constant $k=2$, driving force $5\cos4t$. The mass starts at rest $\tfrac12$ unit below equilibrium.</li>
+      <li><b>Interpret.</b> Mass $m=\tfrac15$ kg, damping $\beta=1.2$ N·s/m, spring constant $k=2$ N/m, driving force $5\cos4t$. The mass starts at rest $\tfrac12$ unit below equilibrium.</li>
       <li><b>Clear the fraction.</b> Multiply by 5: $x''+6x'+10x=25\cos4t$.</li>
       <li><b>Homogeneous part.</b> $m^2+6m+10=0$ gives $m=-3\pm i$, so $x_c=e^{-3t}(c_1\cos t+c_2\sin t)$.</li>
       <li><b>Guess $x_p$.</b> The right side is a cosine, so try $x_p=A\cos4t+B\sin4t$. Then $x_p''=-16x_p$ and $x_p'=-4A\sin4t+4B\cos4t$.</li>
@@ -1645,6 +2188,44 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li><b>Guess.</b> The steady state is the particular solution $q_p=A\sin\gamma t+B\cos\gamma t$.</li>
       <li><b>Solve for $A,B$.</b> Substituting into $Lq''+Rq'+\dfrac qC=E_0\sin\gamma t$ and matching sines and cosines gives, with the <b>reactance</b> $X=L\gamma-\dfrac1{C\gamma}$, $A=-\dfrac{E_0X}{\gamma(X^2+R^2)}$, $B=-\dfrac{E_0R}{\gamma(X^2+R^2)}$.</li>
       <li><b>Current.</b> $i_p=q_p'=\dfrac{E_0}{Z}\left(\dfrac RZ\sin\gamma t-\dfrac XZ\cos\gamma t\right)$, where the <b>impedance</b> is $Z=\sqrt{X^2+R^2}$.</li>
+    </ol>
+  </div></div>
+  <h3>Questions the tutorials always ask</h3>
+  <div class="box key"><span class="tag">Reading the motion</span>
+    <ul>
+      <li><b>When does it pass through equilibrium?</b> Solve $x(t)=0$. For critically damped motion $x=(c_1+c_2t)e^{-\lambda t}$, that is $t=-c_1/c_2$, which only counts if it is positive.</li>
+      <li><b>When is the displacement extreme?</b> The mass turns around when the velocity is zero, so solve $x'(t)=0$.</li>
+      <li><b>Where is it at a given time?</b> Substitute, and use $\cos2n\pi=1$, $\sin n\pi=0$.</li>
+      <li><b>What is the amplitude after a long time?</b> Terms with a decaying exponential are <b>transient</b> and vanish. What is left, $C_1\cos\omega t+C_2\sin\omega t$, is the <b>steady state</b>, with amplitude $\sqrt{C_1^2+C_2^2}$.</li>
+    </ul>
+  </div>
+
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorial 7. The first problem has been rewritten in SI units. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 7 · Q1 (SI version)</b><span>Critically damped: crossing time and extreme displacement</span></div><div class="ex-body">
+    <p>A force of $2$ N stretches a spring $0.25$ m. A $2$ kg mass is attached, and a damping force numerically equal to $8$ times the instantaneous velocity acts on it. The mass is released from $0.5$ m above equilibrium with a downward velocity of $3$ m/s. Take down as positive. (a) When does the mass pass through equilibrium? (b) When does it reach its extreme displacement, and how far is that?</p>
+    <ol class="reveal">
+      <li><b>Constants.</b> Hooke: $k=\dfrac{2}{0.25}=8$ N/m. $m=2$ kg, $\beta=8$ N·s/m.</li>
+      <li><b>Equation.</b> $2x''+8x'+8x=0$, or $x''+4x'+4x=0$. Roots: $(r+2)^2=0$, $r=-2$ twice. Critically damped.</li>
+      <li><b>General solution.</b> $x=(c_1+c_2t)e^{-2t}$.</li>
+      <li><b>Initial conditions.</b> Above equilibrium: $x(0)=-0.5$, so $c_1=-0.5$. $x'=\big(c_2-2(c_1+c_2t)\big)e^{-2t}$, so $x'(0)=c_2-2c_1=c_2+1=3$ and $c_2=2$.</li>
+      <li><b>Solution.</b> $x(t)=(-0.5+2t)e^{-2t}$ m.</li>
+      <li><b>(a) Equilibrium.</b> $e^{-2t}\neq0$, so $-0.5+2t=0$: $t=0.25$ s.</li>
+      <li><b>(b) Extreme.</b> $x'(t)=\big(2-2(-0.5+2t)\big)e^{-2t}=(3-4t)e^{-2t}=0$ at $t=0.75$ s. There $x=(1)e^{-1.5}\approx0.223$ m below equilibrium.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 7 · Q2</b><span>Forced motion with a decaying force</span></div><div class="ex-body">
+    <p>A $7$ kg mass on a spring with $k=252$ N/m rests at equilibrium. From $t=0$ a force $f(t)=35e^{-5t}\cos4t$ N acts. No damping. (a) Find the position at $t=\pi$. (b) Find the amplitude after a long time.</p>
+    <ol class="reveal">
+      <li><b>Equation.</b> $7x''+252x=35e^{-5t}\cos4t$, or $x''+36x=5e^{-5t}\cos4t$, with $x(0)=0$, $x'(0)=0$.</li>
+      <li><b>Complementary.</b> $r=\pm6i$: $x_c=C_1\cos6t+C_2\sin6t$.</li>
+      <li><b>Trial.</b> $x_p=e^{-5t}(A\cos4t+B\sin4t)$. Differentiating twice: $x_p''=e^{-5t}\big[(9A-40B)\cos4t+(40A+9B)\sin4t\big]$.</li>
+      <li><b>Match.</b> $x_p''+36x_p$: $45A-40B=5$ and $40A+45B=0$. So $A=\tfrac9{145}$, $B=-\tfrac8{145}$.</li>
+      <li><b>Constants.</b> $x(0)=C_1+\tfrac9{145}=0$ gives $C_1=-\tfrac9{145}$. $x'(0)=6C_2-\tfrac{45}{145}-\tfrac{32}{145}=0$ gives $C_2=\tfrac{77}{870}$.</li>
+      <li><b>Solution.</b> $x=-\tfrac9{145}\cos6t+\tfrac{77}{870}\sin6t+\tfrac{1}{145}e^{-5t}(9\cos4t-8\sin4t)$.</li>
+      <li><b>(a)</b> At $t=\pi$: $\cos6\pi=\cos4\pi=1$, $\sin6\pi=\sin4\pi=0$, so $x(\pi)=\tfrac9{145}\left(e^{-5\pi}-1\right)\approx-0.0621$ m.</li>
+      <li><b>(b)</b> The $e^{-5t}$ part dies out. The steady state $-\tfrac9{145}\cos6t+\tfrac{77}{870}\sin6t$ has amplitude $\sqrt{\left(\tfrac9{145}\right)^2+\left(\tfrac{77}{870}\right)^2}\approx0.108$ m.</li>
     </ol>
   </div></div>
   <div data-practice-box="3.8"></div>
@@ -1727,6 +2308,54 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <div class="box aside"><span class="tag">Optional: the rotating string</span>
     <p>A string of length $L$, density $\rho$ and tension $T$, fixed at both ends and spun at angular speed $\omega$, satisfies $Ty''+\rho\omega^2y=0$, $y(0)=y(L)=0$. Nontrivial shapes need $\dfrac{\rho\omega^2}{T}=\dfrac{n^2\pi^2}{L^2}$, so the string only bulges out at the critical speeds $\omega_n=\dfrac{n\pi}{L}\sqrt{\dfrac T\rho}$.</p>
   </div>
+  <h3>Eigenvalue problems: the three-case routine</h3>
+  <p>Tutorial eigenvalue problems are not always $y''+\lambda y=0$. The equation may have a damping term or be Cauchy–Euler. The routine is the same.</p>
+  <ol>
+    <li>Write the auxiliary equation with $\lambda$ in it and solve for the roots. You will get something like $r=a\pm\sqrt{-\lambda}$.</li>
+    <li><b>$\lambda&gt;0$:</b> complex roots $a\pm i\sqrt\lambda$. Apply the boundary conditions. The first usually kills one constant, the second gives $\sin(\text{something}\cdot\sqrt\lambda)=0$, which picks out $\lambda_n$.</li>
+    <li><b>$\lambda=0$:</b> a repeated root. Check whether a non-zero solution survives (it usually does not).</li>
+    <li><b>$\lambda&lt;0$:</b> two real roots. Check whether a non-zero solution survives (it usually does not).</li>
+  </ol>
+  <div class="box key"><span class="tag">What changes</span>
+    <p>With $e^{-x}$ in front (from a $2y'$ term), the eigenfunctions are $e^{-x}\sin\frac{n\pi x}{L}$. For Cauchy–Euler, the trig functions are of $\ln x$, and $\ln$ of the endpoints sets the length: on $[e^{-1},1]$, $\ln x$ runs over $[-1,0]$.</p>
+  </div>
+
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 7 and 9. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 7 · Q3</b><span>Cauchy–Euler eigenvalue problem</span></div><div class="ex-body">
+    <p>Find the eigenvalues and eigenfunctions of $x^2y''-7xy'+(16+\lambda)y=0$, $y(e^{-1})=0$, $y(1)=0$.</p>
+    <ol class="reveal">
+      <li><b>Auxiliary.</b> $r(r-1)-7r+16+\lambda=r^2-8r+16+\lambda=0$, so $r=4\pm\sqrt{-\lambda}$.</li>
+      <li><b>$\lambda&gt;0$.</b> $r=4\pm i\sqrt\lambda$: $y=x^4\big[C_1\cos(\sqrt\lambda\ln x)+C_2\sin(\sqrt\lambda\ln x)\big]$.</li>
+      <li><b>$y(1)=0$.</b> $\ln1=0$, so $C_1=0$.</li>
+      <li><b>$y(e^{-1})=0$.</b> $\ln e^{-1}=-1$: $C_2e^{-4}\sin(-\sqrt\lambda)=0$. For $C_2\neq0$, $\sin\sqrt\lambda=0$, so $\sqrt\lambda=n\pi$.</li>
+      <li><b>$\lambda=0$.</b> Double root $4$: $y=x^4(C_1+C_2\ln x)$. $y(1)=0$ gives $C_1=0$; $y(e^{-1})=-C_2e^{-4}=0$ gives $C_2=0$. Trivial only.</li>
+      <li><b>$\lambda&lt;0$.</b> $y=C_1x^{4+\sqrt{-\lambda}}+C_2x^{4-\sqrt{-\lambda}}$. $y(1)=0$ gives $C_2=-C_1$, then $y(e^{-1})=C_1\big(e^{-4-\sqrt{-\lambda}}-e^{-4+\sqrt{-\lambda}}\big)=0$ forces $C_1=0$. Trivial only.</li>
+      <li><b>Answer.</b> $\lambda_n=n^2\pi^2$, $y_n=x^4\sin(n\pi\ln x)$, $n=1,2,3,\dots$</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 9 · Q6</b><span>Eigenvalue problem with a damping term</span></div><div class="ex-body">
+    <p>Find the eigenvalues and eigenfunctions of $y''+2y'+(1+\lambda)y=0$, $y(0)=0$, $y(5)=0$.</p>
+    <ol class="reveal">
+      <li><b>Auxiliary.</b> $m^2+2m+1+\lambda=0$, so $m=-1\pm\sqrt{-\lambda}$.</li>
+      <li><b>$\lambda&gt;0$.</b> $y=e^{-x}\big[C_1\cos\sqrt\lambda x+C_2\sin\sqrt\lambda x\big]$. $y(0)=0$ gives $C_1=0$. $y(5)=C_2e^{-5}\sin5\sqrt\lambda=0$ gives $5\sqrt\lambda=n\pi$.</li>
+      <li><b>$\lambda=0$.</b> $y=e^{-x}(C_1+C_2x)$. $y(0)=0$ gives $C_1=0$, and $y(5)=5C_2e^{-5}=0$ gives $C_2=0$.</li>
+      <li><b>$\lambda&lt;0$.</b> With $a=\sqrt{-\lambda}&gt;0$: $y=e^{-x}(C_1e^{ax}+C_2e^{-ax})$. $y(0)=0$ gives $C_2=-C_1$; $y(5)=C_1e^{-5}(e^{5a}-e^{-5a})=0$ forces $C_1=0$.</li>
+      <li><b>Answer.</b> $\lambda_n=\dfrac{n^2\pi^2}{25}$, $y_n=e^{-x}\sin\dfrac{n\pi x}{5}$, $n=1,2,3,\dots$</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 7 · Q4</b><span>Beam: embedded at one end, simply supported at the other</span></div><div class="ex-body">
+    <p>A beam on $0&lt;x&lt;1$ satisfies $5\dfrac{d^4y}{dx^4}=35$. It is embedded at $x=0$ and simply supported at $x=1$. Find $y(x)$.</p>
+    <ol class="reveal">
+      <li><b>Boundary conditions.</b> Embedded: $y(0)=0$, $y'(0)=0$. Simply supported: $y(1)=0$, $y''(1)=0$. (Free would be $y''=0$, $y'''=0$.)</li>
+      <li><b>Integrate four times.</b> $y^{(4)}=7$ gives $y=\dfrac{7x^4}{24}+\dfrac{C_1x^3}{6}+\dfrac{C_2x^2}2+C_3x+C_4$.</li>
+      <li><b>At $x=0$.</b> $C_4=0$ and $C_3=0$.</li>
+      <li><b>At $x=1$.</b> $y(1)=\tfrac7{24}+\tfrac{C_1}6+\tfrac{C_2}2=0$, i.e. $4C_1+12C_2=-7$. $y''(1)=\tfrac72+C_1+C_2=0$.</li>
+      <li><b>Solve.</b> $C_2=-\tfrac72-C_1$, so $4C_1-42-12C_1=-7$, giving $C_1=-\tfrac{35}8$ and $C_2=\tfrac78$.</li>
+      <li><b>Answer.</b> $y(x)=\tfrac7{24}x^4-\tfrac{35}{48}x^3+\tfrac7{16}x^2$.</li>
+    </ol>
+  </div></div>
   <div data-practice-box="3.9"></div>
 </section>
 
@@ -2040,6 +2669,36 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Transform, solve for $Y$, decompose, invert. Then check the initial conditions.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 8 and 10. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 8 · Q2</b><span>Partial fractions with a quadratic factor</span></div><div class="ex-body">
+    <p>Find $\mathcal L^{-1}\left\{\dfrac{s-9}{(s+3)(s^2+16)}\right\}$.</p>
+    <ol class="reveal">
+      <li><b>Set up.</b> $\dfrac{s-9}{(s+3)(s^2+16)}=\dfrac{A}{s+3}+\dfrac{Bs+C}{s^2+16}$, so $s-9=A(s^2+16)+(Bs+C)(s+3)$.</li>
+      <li><b>Cover-up for $A$.</b> At $s=-3$: $-12=25A$, so $A=-\tfrac{12}{25}$.</li>
+      <li><b>Match coefficients.</b> $s^2$: $A+B=0$, so $B=\tfrac{12}{25}$. Constant: $16A+3C=-9$, so $C=-\tfrac{11}{25}$.</li>
+      <li><b>Split the quadratic term.</b> $\dfrac{Bs+C}{s^2+16}=\dfrac{12}{25}\dfrac{s}{s^2+16}-\dfrac{11}{25}\cdot\dfrac14\cdot\dfrac{4}{s^2+16}$.</li>
+      <li><b>Invert.</b> $f(t)=-\tfrac{12}{25}e^{-3t}+\tfrac{12}{25}\cos4t-\tfrac{11}{100}\sin4t$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 8 · Q3</b><span>Transform an IVP</span></div><div class="ex-body">
+    <p>$y''+7y=e^{9t}$, $y(0)=8$, $y'(0)=3$. Find $Y(s)$.</p>
+    <ol class="reveal">
+      <li><b>Transform each term.</b> $\mathcal L\{y''\}=s^2Y-sy(0)-y'(0)=s^2Y-8s-3$, and $\mathcal L\{e^{9t}\}=\dfrac1{s-9}$.</li>
+      <li><b>Collect.</b> $(s^2+7)Y=\dfrac1{s-9}+8s+3$.</li>
+      <li><b>Answer.</b> $Y(s)=\dfrac{1}{(s-9)(s^2+7)}+\dfrac{8s+3}{s^2+7}$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 10 · Q3</b><span>A high power on the right side</span></div><div class="ex-body">
+    <p>$y''-13y'+42y=t^9e^{2t}$, $y(0)=1$, $y'(0)=1$. Find $Y(s)$.</p>
+    <ol class="reveal">
+      <li><b>Right side.</b> $\mathcal L\{t^9\}=\dfrac{9!}{s^{10}}$, and the factor $e^{2t}$ shifts $s\to s-2$: $\mathcal L\{t^9e^{2t}\}=\dfrac{9!}{(s-2)^{10}}$.</li>
+      <li><b>Left side.</b> $(s^2Y-s-1)-13(sY-1)+42Y=(s^2-13s+42)Y-s+12$.</li>
+      <li><b>Solve.</b> $(s-6)(s-7)Y=\dfrac{9!}{(s-2)^{10}}+s-12$.</li>
+      <li><b>Answer.</b> $$Y(s)=\frac{9!}{(s-2)^{10}(s-6)(s-7)}+\frac{s-12}{(s-6)(s-7)},\qquad 9!=362880.$$</li>
+    </ol>
+  </div></div>
   <p class="src">50 numbered problems with full solutions: <a href="laplace.html">Laplace transforms page</a>.</p>
   <div data-practice-box="4.2"></div>
 </section>
@@ -2216,6 +2875,14 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   <div class="box aside"><span class="tag">Beams with point loads</span>
     <p>Zill also uses the unit step for beams in 4.3: a load that acts only on part of a beam, such as $w(x)=w_0\big[1-\mathcal{U}(x-\tfrac{L}{2})\big]$, turns the fourth-order beam equation of 3.9 into an IVP in $x$ that the Laplace transform handles with unknown $y''(0)$ and $y'''(0)$ found from the far-end conditions.</p>
   </div>
+  <h3>Two moves the tutorials use every time</h3>
+  <div class="box key"><span class="tag">Complete the square, then rewrite the numerator</span>
+    <p>For $\dfrac{8s+5}{s^2-6s+10}$: the denominator is $(s-3)^2+1$, so write the numerator in terms of $s-3$: $8s+5=8(s-3)+29$. Each piece now matches $\dfrac{s-a}{(s-a)^2+b^2}$ or $\dfrac{b}{(s-a)^2+b^2}$. If the completed square has a minus sign, $(s-a)^2-b^2$, you get $\cosh$ and $\sinh$ instead.</p>
+  </div>
+  <div class="box key"><span class="tag">Shift the function, not just the step</span>
+    <p>The second translation theorem needs $g(t-a)\,\mathcal U(t-a)$. If you have $f(t)\,\mathcal U(t-a)$, rewrite $f(t)$ in powers of $(t-a)$ first. For example $2t=2(t-4)+8$, and $t^2=(t-9)^2+18(t-9)+81$. Equivalently, $\mathcal L\{f(t)\mathcal U(t-a)\}=e^{-as}\mathcal L\{f(t+a)\}$.</p>
+  </div>
+
   <div class="box"><span class="tag">Summary</span>
     <ul>
       <li>$\mathcal{L}\{e^{at}f(t)\}=F(s-a)$. Complete the square to spot $s-a$.</li>
@@ -2224,6 +2891,80 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>$\mathcal{L}\{f(t-a)\mathcal{U}(t-a)\}=e^{-as}F(s)$ and $\mathcal{L}\{g(t)\mathcal{U}(t-a)\}=e^{-as}\mathcal{L}\{g(t+a)\}$.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 8, 9 and 10. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 8 · Q4</b><span>Complete the square</span></div><div class="ex-body">
+    <p>Find $\mathcal L^{-1}\left\{\dfrac{8s+5}{s^2-6s+10}\right\}$.</p>
+    <ol class="reveal">
+      <li><b>Denominator.</b> $s^2-6s+10=(s-3)^2+1$.</li>
+      <li><b>Numerator.</b> $8s+5=8(s-3)+29$.</li>
+      <li><b>Split.</b> $F=8\dfrac{s-3}{(s-3)^2+1}+29\dfrac{1}{(s-3)^2+1}$.</li>
+      <li><b>Invert with the first shift.</b> $f(t)=8e^{3t}\cos t+29e^{3t}\sin t$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 8 · Q5</b><span>A perfect square</span></div><div class="ex-body">
+    <p>Find $\mathcal L^{-1}\left\{\dfrac{5s+9}{s^2-4s+4}\right\}$.</p>
+    <ol class="reveal">
+      <li><b>Denominator.</b> $s^2-4s+4=(s-2)^2$. Numerator: $5s+9=5(s-2)+19$.</li>
+      <li><b>Split.</b> $F=\dfrac{5}{s-2}+\dfrac{19}{(s-2)^2}$.</li>
+      <li><b>Invert.</b> $\mathcal L^{-1}\left\{\dfrac1{(s-a)^2}\right\}=te^{at}$, so $f(t)=5e^{2t}+19te^{2t}$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 9 · Q2</b><span>Overdamped spring with Laplace</span></div><div class="ex-body">
+    <p>$x''+20x'+64x=0$, $x(0)=8$, $x'(0)=5$. (a) Find $X(s)$. (b) Find $x(t)$.</p>
+    <ol class="reveal">
+      <li><b>Transform.</b> $(s^2X-8s-5)+20(sX-8)+64X=0$, so $(s^2+20s+64)X=8s+165$.</li>
+      <li><b>(a)</b> $X(s)=\dfrac{8s+165}{s^2+20s+64}$.</li>
+      <li><b>Complete the square.</b> $s^2+20s+64=(s+10)^2-36$, and $8s+165=8(s+10)+85$.</li>
+      <li><b>Split.</b> $X=8\dfrac{s+10}{(s+10)^2-6^2}+\dfrac{85}{6}\cdot\dfrac{6}{(s+10)^2-6^2}$.</li>
+      <li><b>(b) Invert.</b> With $\mathcal L^{-1}\left\{\dfrac{s}{s^2-a^2}\right\}=\cosh at$ and $\mathcal L^{-1}\left\{\dfrac{a}{s^2-a^2}\right\}=\sinh at$, and the shift giving $e^{-10t}$: $$x(t)=8e^{-10t}\cosh6t+\tfrac{85}{6}e^{-10t}\sinh6t.$$</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 8 · Q6</b><span>A pulse made of unit steps</span></div><div class="ex-body">
+    <p>$f(t)=2t\big[\mathcal U(t-4)-\mathcal U(t-9)\big]$. (a) Write $f$ piecewise. (b) Find $F(s)$.</p>
+    <ol class="reveal">
+      <li><b>(a)</b> Before $4$ both steps are $0$; between $4$ and $9$ only the first is on; after $9$ they cancel. So $f=0$ on $[0,4)$, $2t$ on $[4,9)$, $0$ for $t\ge9$.</li>
+      <li><b>Rewrite for the shifts.</b> $2t=2(t-4)+8$ and $2t=2(t-9)+18$.</li>
+      <li><b>So</b> $f=\big[2(t-4)+8\big]\mathcal U(t-4)-\big[2(t-9)+18\big]\mathcal U(t-9)$.</li>
+      <li><b>(b)</b> $F(s)=e^{-4s}\left(\dfrac2{s^2}+\dfrac8s\right)-e^{-9s}\left(\dfrac2{s^2}+\dfrac{18}s\right)$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 9 · Q5 / Tutorial 10 · Q1</b><span>A sloped pulse</span></div><div class="ex-body">
+    <p>Find $\mathcal L\{f\}$ for $f(t)=(4-t)\big[\mathcal U(t-2)-\mathcal U(t-4)\big]$.</p>
+    <ol class="reveal">
+      <li><b>First step.</b> Around $t=2$: $4-t=2-(t-2)$, so $(4-t)\mathcal U(t-2)=\big[2-(t-2)\big]\mathcal U(t-2)$.</li>
+      <li><b>Second step.</b> Around $t=4$: $-(4-t)=t-4$, so $-(4-t)\mathcal U(t-4)=(t-4)\mathcal U(t-4)$.</li>
+      <li><b>Transform.</b> $F(s)=e^{-2s}\left(\dfrac2s-\dfrac1{s^2}\right)+\dfrac{e^{-4s}}{s^2}$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 8 · Q7 / Tutorial 10 · Q2</b><span>Piecewise functions</span></div><div class="ex-body">
+    <p>Find the Laplace transforms of (a) $f=4$ on $0&lt;t&lt;6$, $7$ for $t\ge6$; (b) $f=t^2$ on $0\le t&lt;9$, $0$ for $t\ge9$; (c) $f=0$ on $0\le t&lt;\frac\pi2$, $\cos\!\big(5(t-\frac\pi2)\big)$ for $t\ge\frac\pi2$.</p>
+    <ol class="reveal">
+      <li><b>(a)</b> The jump at $6$ is $7-4=3$: $f=4+3\mathcal U(t-6)$, so $F=\dfrac4s+\dfrac{3e^{-6s}}{s}$.</li>
+      <li><b>(b)</b> $f=t^2-t^2\mathcal U(t-9)$ with $t^2=(t-9)^2+18(t-9)+81$. So $F=\dfrac2{s^3}-e^{-9s}\left(\dfrac2{s^3}+\dfrac{18}{s^2}+\dfrac{81}s\right)$.</li>
+      <li><b>(c)</b> It is already in shifted form: $f=\cos\!\big(5(t-\frac\pi2)\big)\mathcal U(t-\frac\pi2)$, so $F=e^{-\pi s/2}\dfrac{s}{s^2+25}$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 10 · Q5</b><span>Inverse transforms with $e^{-as}$</span></div><div class="ex-body">
+    <p>Find $\mathcal L^{-1}$ of (a) $\dfrac{8e^{-9s}}{s^2+64}$, (b) $\dfrac{e^{-3s}(6s-7)}{s^2+16}$.</p>
+    <ol class="reveal">
+      <li><b>Method.</b> Invert without the exponential, then replace $t$ by $t-a$ and multiply by $\mathcal U(t-a)$.</li>
+      <li><b>(a)</b> $\mathcal L^{-1}\left\{\dfrac{8}{s^2+64}\right\}=\sin8t$, so $f=\sin\!\big(8(t-9)\big)\,\mathcal U(t-9)$.</li>
+      <li><b>(b)</b> $\dfrac{6s-7}{s^2+16}=6\dfrac{s}{s^2+16}-\dfrac74\dfrac{4}{s^2+16}$ inverts to $6\cos4t-\tfrac74\sin4t$.</li>
+      <li><b>Shift.</b> $f=\left[6\cos\!\big(4(t-3)\big)-\tfrac74\sin\!\big(4(t-3)\big)\right]\mathcal U(t-3)$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 10 · Q6</b><span>A first-order IVP with a pulse</span></div><div class="ex-body">
+    <p>Solve $y'+4y=g(t)$, $y(0)=2$, where $g=12$ on $3\le t&lt;6$ and $0$ otherwise.</p>
+    <ol class="reveal">
+      <li><b>Write $g$ with steps.</b> $g=12\big[\mathcal U(t-3)-\mathcal U(t-6)\big]$, so $G(s)=\dfrac{12}{s}\left(e^{-3s}-e^{-6s}\right)$.</li>
+      <li><b>Transform.</b> $sY-2+4Y=G$, so $Y=\dfrac{2}{s+4}+\dfrac{12}{s(s+4)}\left(e^{-3s}-e^{-6s}\right)$.</li>
+      <li><b>Partial fractions.</b> $\dfrac{12}{s(s+4)}=3\left(\dfrac1s-\dfrac1{s+4}\right)$, which inverts to $3\left(1-e^{-4t}\right)$.</li>
+      <li><b>Shift each piece.</b> $$y(t)=2e^{-4t}+3\left(1-e^{-4(t-3)}\right)\mathcal U(t-3)-3\left(1-e^{-4(t-6)}\right)\mathcal U(t-6).$$</li>
+      <li><b>Check.</b> For $3\le t&lt;6$: $y'=-8e^{-4t}+12e^{-4(t-3)}$ and $4y=8e^{-4t}+12-12e^{-4(t-3)}$, which add to $12$. Good.</li>
+    </ol>
+  </div></div>
   <p class="src">More practice: <a href="laplace.html">Laplace transforms page</a> and <a href="test2.html">Test 2 practice</a>.</p>
   <div data-practice-box="4.3"></div>
 </section>
@@ -2350,6 +3091,26 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>Periodic $f$: $\frac{1}{1-e^{-sT}}\int_0^Te^{-st}f\,dt$.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorials 9 and 10. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 10 · Q4</b><span>An integral equation by convolution</span></div><div class="ex-body">
+    <p>Solve $\displaystyle\int_0^t\sin\!\big(2(t-w)\big)\,y(w)\,dw=5t^2$ for $t\ge0$.</p>
+    <ol class="reveal">
+      <li><b>Recognise a convolution.</b> The left side is $(\sin2t)*y$, so its transform is $\dfrac{2}{s^2+4}Y(s)$.</li>
+      <li><b>Transform the right.</b> $\mathcal L\{5t^2\}=\dfrac{10}{s^3}$.</li>
+      <li><b>Solve for $Y$.</b> $Y=\dfrac{10}{s^3}\cdot\dfrac{s^2+4}{2}=\dfrac{5}{s}+\dfrac{20}{s^3}$.</li>
+      <li><b>Invert.</b> $y(t)=5+10t^2$.</li>
+    </ol>
+  </div></div>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 9 · Q3</b><span>Resonance: the displacement never peaks</span></div><div class="ex-body">
+    <p>$x''+64x=\cos8t$, $x(0)=-7$, $x'(0)=-3$. (a) Find $X(s)$. (b) True or false: there is a $t&gt;0$ at which the mass reaches its maximum displacement.</p>
+    <ol class="reveal">
+      <li><b>(a)</b> $s^2X+7s+3+64X=\dfrac{s}{s^2+64}$, so $X=\dfrac{-7s-3}{s^2+64}+\dfrac{s}{(s^2+64)^2}$.</li>
+      <li><b>Invert.</b> Use $\mathcal L^{-1}\left\{\dfrac{s}{(s^2+a^2)^2}\right\}=\dfrac{t}{2a}\sin at$: $x=-7\cos8t-\tfrac38\sin8t+\tfrac{t}{16}\sin8t$.</li>
+      <li><b>(b)</b> The forcing frequency equals the natural frequency, so this is resonance. At $t_n=\dfrac{\pi/2+2\pi n}{8}$, $x(t_n)=-\tfrac38+\tfrac{t_n}{16}\to\infty$. The displacement grows without bound, so there is no maximum. <b>False.</b></li>
+    </ol>
+  </div></div>
   <p class="src">More practice: <a href="laplace.html">Laplace transforms page</a>.</p>
   <div data-practice-box="4.4"></div>
 </section>
@@ -2426,6 +3187,18 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
       <li>An impulse makes the velocity jump. The position stays continuous.</li>
     </ul>
   </div>
+
+  <h3>Tutorial problems</h3>
+  <p class="tut-intro">From Tutorial 10. Try each one on paper first, then open it and reveal the solution one step at a time.</p>
+  <div class="example foldable tut"><div class="ex-head"><b>Tutorial 10 · Q7</b><span>An impulse at $t=4$</span></div><div class="ex-body">
+    <p>Solve $y''-4y'-32y=\delta(t-4)$, $y(0)=0$, $y'(0)=0$.</p>
+    <ol class="reveal">
+      <li><b>Transform.</b> $\mathcal L\{\delta(t-4)\}=e^{-4s}$, so $(s^2-4s-32)Y=e^{-4s}$.</li>
+      <li><b>Factor.</b> $s^2-4s-32=(s-8)(s+4)$, and $\dfrac{1}{(s-8)(s+4)}=\dfrac1{12}\left(\dfrac1{s-8}-\dfrac1{s+4}\right)$.</li>
+      <li><b>Invert and shift.</b> $$y(t)=\frac1{12}\left(e^{8(t-4)}-e^{-4(t-4)}\right)\mathcal U(t-4).$$</li>
+      <li><b>Interpretation.</b> Nothing happens until $t=4$. Then the impulse gives the system a unit jump in velocity: $y'(4^+)=\tfrac1{12}(8+4)=1$.</li>
+    </ol>
+  </div></div>
   <p class="src">More practice: <a href="laplace.html">Laplace transforms page</a>.</p>
   <div data-practice-box="4.5"></div>
 </section>
@@ -3612,13 +4385,13 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
     };
   });
   add('2.8', 'g28b', 'Draining a tank', () => {
-    const Rt = pick([1, 2, 3]); const H = pick([4, 9, 16, 10, 20]); const r = pick([1, 2]);
-    const k = 8 * Math.pow(r / 12, 2) / (Rt * Rt); const T = 2 * Math.sqrt(H) / k;
+    const Rt = pick([0.5, 1, 2]); const H = pick([1, 2, 4, 9]); const r = pick([1, 2, 5]);
+    const k = Math.pow(r / 100, 2) / (Rt * Rt) * Math.sqrt(2 * 9.8); const T = 2 * Math.sqrt(H) / k;
     return {
-      q: `<p>An upright cylindrical tank of radius ${Rt} ft is full of water to a height of ${H} ft. Water leaks through a circular hole of radius ${r} in at the bottom. Using Torricelli’s law $\\dfrac{dh}{dt}=-\\dfrac{A_h}{A_w}\\sqrt{2gh}$ with $g=32$ ft/s², how many seconds does the tank take to empty?</p>`,
+      q: `<p>An upright cylindrical tank of radius ${Rt} m is full of water to a height of ${H} m. Water leaks through a circular hole of radius ${r} cm at the bottom. Using Torricelli’s law $\\dfrac{dh}{dt}=-\\dfrac{A_h}{A_w}\\sqrt{2gh}$ with $g=9.8$ m/s², how many seconds does the tank take to empty?</p>`,
       parts: [{ label: 'Time (s):', type: 'num', answer: T, tol: 0.005 }],
-      hints: [R`$A_h=\pi\left(\dfrac{${r}}{12}\right)^2$ ft² and $A_w=\pi(${Rt})^2$ ft², so $\dfrac{dh}{dt}=-k\sqrt{h}$ with $k=\dfrac{A_h}{A_w}\cdot 8$.`, R`Separate: $2\sqrt h=-kt+2\sqrt{${H}}$. Set $h=0$.`],
-      sol: R`<p>$k=8\cdot\dfrac{(${r}/12)^2}{${Rt * Rt}}\approx${fmt(k, 6)}$. Then $\sqrt h=\sqrt{${H}}-\dfrac{k}{2}t$, which is zero when $t=\dfrac{2\sqrt{${H}}}{k}\approx${fmt(T, 1)}$ s (about ${fmt(T / 60, 1)} min).</p>`,
+      hints: [R`Work in metres: the hole radius is $${r / 100}$ m. $A_h=\pi(${r / 100})^2$ m² and $A_w=\pi(${Rt})^2$ m², so $\dfrac{dh}{dt}=-k\sqrt{h}$ with $k=\dfrac{A_h}{A_w}\sqrt{2(9.8)}$.`, R`Separate: $2\sqrt h=-kt+2\sqrt{${H}}$. Set $h=0$.`],
+      sol: R`<p>$k=\dfrac{(${r / 100})^2}{(${Rt})^2}\sqrt{19.6}\approx${fmt(k, 6)}$. Then $\sqrt h=\sqrt{${H}}-\dfrac{k}{2}t$, which is zero when $t=\dfrac{2\sqrt{${H}}}{k}\approx${fmt(T, 1)}$ s (about ${fmt(T / 60, 1)} min).</p>`,
     };
   });
 
@@ -3975,23 +4748,22 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
   // ================= 3.8 =================
   const S = (n) => (n === 1 ? '' : n === -1 ? '-' : n);
   add('3.8', 'g38a', 'Free undamped motion', () => {
-    const w = ri(2, 8); const m = pick([q(1, 4), q(1, 2), q(1), q(2)]); const W = m.mul(32); const k = m.mul(w * w); const s = W.div(k);
-    const x0 = pick([q(1, 2), q(1, 3), q(1, 4), q(2, 3), q(-1, 2), q(-1, 3), q(-1, 4), q(1), q(-1)]); const v0 = nz(-4, 4);
+    const w = ri(2, 8); const m = pick([q(1, 2), q(1), q(2), q(4)]); const k = m.mul(w * w); const d = pick([q(1, 10), q(1, 5), q(1, 4), q(1, 2)]); const F = k.mul(d);
+    const x0 = pick([q(1, 10), q(1, 5), q(1, 4), q(1, 2), q(-1, 10), q(-1, 5), q(-1, 4), q(-1, 2)]); const v0 = nz(-4, 4);
     const amp = Math.sqrt(x0.v ** 2 + (v0 / w) ** 2);
     const pos = (x) => (x.v > 0 ? 'below' : 'above');
-    const inches = x0.mul(12);
+    const cm = Math.round(Math.abs(x0.v) * 100);
     return {
-      q: `<p>A ${fmt(W.v)}-lb weight stretches a spring $${s.tex()}$ ft. The weight is released from ${inches.isInt() ? Math.abs(inches.v) + ' in' : '$' + x0.v * (x0.v < 0 ? -1 : 1) + '$ ft'} ${pos(x0)} the equilibrium position with ${v0 > 0 ? 'a downward' : 'an upward'} velocity of ${Math.abs(v0)} ft/s. Take down as positive and $g=32$ ft/s². No damping.</p><p>(a) Find the angular frequency $\\omega$. (b) Find $x(t)$ in feet. (c) Find the amplitude in feet.</p>`,
+      q: `<p>A force of ${fmt(F.v)} N stretches a spring ${fmt(d.v)} m. A mass of ${fmt(m.v)} kg is attached to it and released from ${cm} cm ${pos(x0)} the equilibrium position with ${v0 > 0 ? 'a downward' : 'an upward'} velocity of ${Math.abs(v0)} m/s. Take down as positive. No damping.</p><p>(a) Find the angular frequency $\\omega$. (b) Find $x(t)$ in metres. (c) Find the amplitude in metres.</p>`,
       parts: [{ label: '(a) $\\omega=$', type: 'num', answer: w }, { label: '(b) $x(t)=$', type: 'expr', vars: ['t'], answer: `${x0.str()}*cos(${w}*t)+${new Q(v0, w).str()}*sin(${w}*t)`, domain: { t: [0, 3] }, chk: { v: 't', coefs: [m.v, 0, k.v], g: () => 0, ics: [[0, 0, x0.v], [0, 1, v0]] } }, { label: '(c) Amplitude:', type: 'num', answer: amp }],
-      hints: [R`Mass $m=\dfrac{W}{g}=\dfrac{${fmt(W.v)}}{32}=${m.tex()}$ slug; Hooke: $k=\dfrac{W}{s}=${k.tex()}$ lb/ft.`, R`$\omega=\sqrt{k/m}$. Convert inches to feet: $x(0)=${x0.tex()}$.`, R`$x=c_1\cos\omega t+c_2\sin\omega t$ with $c_1=x(0)$, $c_2=x'(0)/\omega$; amplitude $=\sqrt{c_1^2+c_2^2}$.`],
+      hints: [R`Hooke: $k=\dfrac{F}{d}=\dfrac{${fmt(F.v)}}{${fmt(d.v)}}=${k.tex()}$ N/m. The mass is $m=${m.tex()}$ kg.`, R`$\omega=\sqrt{k/m}$. Convert centimetres to metres: $x(0)=${x0.tex()}$.`, R`$x=c_1\cos\omega t+c_2\sin\omega t$ with $c_1=x(0)$, $c_2=x'(0)/\omega$; amplitude $=\sqrt{c_1^2+c_2^2}$.`],
       sol: steps([
-        R`<b>Mass.</b> Weight is $W=mg$, so $m=\dfrac{W}{g}=\dfrac{${fmt(W.v)}}{32}=${m.tex()}$ slug.`,
-        R`<b>Spring constant.</b> At equilibrium the weight balances the spring: $W=ks$ with $s=${s.tex()}$ ft, so $k=\dfrac{W}{s}=${k.tex()}$ lb/ft.`,
-        R`<b>(a) Equation of motion.</b> $mx''+kx=0$, or $x''+\omega^2x=0$ with $\omega^2=\dfrac{k}{m}=${w * w}$. So $\omega=${w}$ rad/s.`,
+        R`<b>Spring constant.</b> Hooke’s law $F=kd$: $k=\dfrac{${fmt(F.v)}}{${fmt(d.v)}}=${k.tex()}$ N/m.`,
+        R`<b>(a) Equation of motion.</b> $mx''+kx=0$ with $m=${m.tex()}$ kg, or $x''+\omega^2x=0$ with $\omega^2=\dfrac{k}{m}=${w * w}$. So $\omega=${w}$ rad/s.`,
         R`<b>General solution.</b> $x(t)=c_1\cos ${w}t+c_2\sin ${w}t$, so $x'(t)=-${w}c_1\sin ${w}t+${w}c_2\cos ${w}t$.`,
-        R`<b>Initial conditions.</b> Down is positive, so starting ${pos(x0)} equilibrium means $x(0)=${x0.tex()}$ ft, and ${v0 > 0 ? 'a downward' : 'an upward'} velocity means $x'(0)=${v0}$. Then $x(0)=c_1$ gives $c_1=${x0.tex()}$, and $x'(0)=${w}c_2$ gives $c_2=\dfrac{${v0}}{${w}}=${new Q(v0, w).tex()}$.`,
+        R`<b>Initial conditions.</b> Down is positive, so starting ${cm} cm ${pos(x0)} equilibrium means $x(0)=${x0.tex()}$ m, and ${v0 > 0 ? 'a downward' : 'an upward'} velocity means $x'(0)=${v0}$. Then $x(0)=c_1$ gives $c_1=${x0.tex()}$, and $x'(0)=${w}c_2$ gives $c_2=\dfrac{${v0}}{${w}}=${new Q(v0, w).tex()}$.`,
         R`<b>(b)</b>` + D$(R`x(t)=${sum([[x0, R`\cos ${w}t`], [new Q(v0, w), R`\sin ${w}t`]])}`),
-        R`<b>(c) Amplitude.</b> In the form $x=A\sin(\omega t+\phi)$, $A=\sqrt{c_1^2+c_2^2}=\sqrt{\left(${x0.tex()}\right)^2+\left(${new Q(v0, w).tex()}\right)^2}\approx${fmt(amp, 4)}$ ft.`]),
+        R`<b>(c) Amplitude.</b> In the form $x=A\sin(\omega t+\phi)$, $A=\sqrt{c_1^2+c_2^2}=\sqrt{\left(${x0.tex()}\right)^2+\left(${new Q(v0, w).tex()}\right)^2}\approx${fmt(amp, 4)}$ m.`]),
     };
   });
   function dampedCase() {
@@ -4001,7 +4773,7 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
     const l = ri(1, 4), mu = ri(1, 5); return { kind, l, mu, lam: q(l), w2: l * l + mu * mu };
   }
   add('3.8', 'g38b', 'Damped motion', () => {
-    const c = dampedCase(); const m = pick([q(1, 4), q(1, 2), q(1), q(2)]); const W = m.mul(32); const k = m.mul(c.w2); const beta = m.mul(c.lam.mul(2));
+    const c = dampedCase(); const m = pick([q(1, 4), q(1, 2), q(1), q(2)]); const k = m.mul(c.w2); const beta = m.mul(c.lam.mul(2));
     let c1, c2, x0, v0, ans, ansT, extra, extraT;
     if (c.kind === 'over') {
       do { c1 = nz(-4, 4); c2 = nz(-6, 6); } while (!(c1 * c2 < 0 && Math.abs(c2) > Math.abs(c1)));
@@ -4019,11 +4791,11 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
     const ci = { over: 0, crit: 1, under: 2 }[c.kind];
     const where = x0 > 0 ? 'below' : x0 < 0 ? 'above' : 'at';
     return {
-      q: `<p>A ${fmt(W.v)}-lb weight is attached to a spring with constant $k=${k.tex()}$ lb/ft. The medium offers a damping force numerically equal to $${beta.tex()}$ times the instantaneous velocity. The weight is released ${x0 === 0 ? 'from the equilibrium position' : Math.abs(x0) + ' ft ' + where + ' the equilibrium position'} with ${v0 === 0 ? 'zero velocity' : (v0 > 0 ? 'a downward' : 'an upward') + ' velocity of ' + Math.abs(v0) + ' ft/s'}. Take down as positive and $g=32$ ft/s².</p><p>(a) Classify the motion. (b) Find $x(t)$. (c) ${c.kind === 'under' ? 'Find the quasi-period.' : 'At what time does the weight pass through the equilibrium position?'}</p>`,
+      q: `<p>A mass of ${fmt(m.v)} kg is attached to a spring with constant $k=${k.tex()}$ N/m. The medium offers a damping force numerically equal to $${beta.tex()}$ times the instantaneous velocity. The mass is released ${x0 === 0 ? 'from the equilibrium position' : Math.abs(x0) + ' m ' + where + ' the equilibrium position'} with ${v0 === 0 ? 'zero velocity' : (v0 > 0 ? 'a downward' : 'an upward') + ' velocity of ' + Math.abs(v0) + ' m/s'}. Take down as positive.</p><p>(a) Classify the motion. (b) Find $x(t)$. (c) ${c.kind === 'under' ? 'Find the quasi-period.' : 'At what time does the weight pass through the equilibrium position?'}</p>`,
       parts: [{ label: '(a)', type: 'choice', options: names, answer: ci, noShuffle: true }, { label: '(b) $x(t)=$', type: 'expr', vars: ['t'], answer: ans, domain: { t: [0, 2] }, chk: { v: 't', coefs: [m.v, beta.v, k.v], g: () => 0, ics: [[0, 0, x0], [0, 1, v0]], root: c.kind === 'under' ? null : extra } }, { label: c.kind === 'under' ? '(c) Quasi-period (s):' : '(c) Time (s):', type: 'num', answer: extra, tol: 0.005 }],
-      hints: [R`$m=\dfrac{${fmt(W.v)}}{32}=${m.tex()}$. Divide $mx''+\beta x'+kx=0$ by $m$: $x''+${c.lam.mul(2).tex()}x'+${c.w2}x=0$.`, R`Compare $\lambda^2$ with $\omega^2$ where $2\lambda=\beta/m$ and $\omega^2=k/m$. Here $\lambda^2-\omega^2=${c.lam.mul(c.lam).sub(c.w2).tex()}$.`, R`Use $x(0)=${x0}$ and $x'(0)=${v0}$ to fix the constants.`],
+      hints: [R`$m=${m.tex()}$ kg. Divide $mx''+\beta x'+kx=0$ by $m$: $x''+${c.lam.mul(2).tex()}x'+${c.w2}x=0$.`, R`Compare $\lambda^2$ with $\omega^2$ where $2\lambda=\beta/m$ and $\omega^2=k/m$. Here $\lambda^2-\omega^2=${c.lam.mul(c.lam).sub(c.w2).tex()}$.`, R`Use $x(0)=${x0}$ and $x'(0)=${v0}$ to fix the constants.`],
       sol: steps([
-        R`<b>Mass.</b> $m=\dfrac{W}{32}=\dfrac{${fmt(W.v)}}{32}=${m.tex()}$ slug.`,
+        R`<b>Data.</b> $m=${m.tex()}$ kg, $\beta=${beta.tex()}$ N·s/m, $k=${k.tex()}$ N/m.`,
         R`<b>Equation of motion.</b> Newton's law with spring force $-kx$ and damping force $-\beta x'$: $mx''=-kx-\beta x'$, so $${sum([[m, "x''"], [beta, "x'"], [k, 'x']])}=0$. Dividing by $m$: $x''+${c.lam.mul(2).tex()}x'+${c.w2}x=0$.`,
         R`<b>(a) Classify.</b> Here $2\lambda=${c.lam.mul(2).tex()}$ and $\omega^2=${c.w2}$, so $\lambda^2-\omega^2=${c.lam.mul(c.lam).sub(c.w2).tex()}$. ${c.kind === 'over' ? 'This is positive' : c.kind === 'crit' ? 'This is zero' : 'This is negative'}, so the motion is <b>${names[ci].toLowerCase()}</b>.`,
         c.kind === 'over' ? R`<b>Roots.</b> $r^2+${c.lam.mul(2).tex()}r+${c.w2}=${rfac(c.r1)}${rfac(c.r2)}=0$ gives $r=${c.r1}$ and $r=${c.r2}$, so $x=c_1e^{${c.r1}t}+c_2e^{${c.r2}t}$.`
@@ -4033,7 +4805,7 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
           : c.kind === 'crit' ? R`$x(0)=c_1=${x0}$. Since $x'=c_2e^{${-c.l}t}-${c.l}(c_1+c_2t)e^{${-c.l}t}$, $x'(0)=c_2-${c.l}c_1=${v0}$, so $c_2=${c2}$.`
           : R`$x(0)=c_1=${x0}$. Differentiating with the product rule and setting $t=0$: $x'(0)=-${c.l}c_1+${c.mu}c_2=${v0}$, so $c_2=${c2}$.`),
         R`<b>(b)</b>` + D$(R`x(t)=${ansT}`),
-        R`<b>(c)</b> ${c.kind === 'under' ? 'The quasi period is the time between successive maxima of the oscillating factor. ' : 'The weight is at equilibrium when $x(t)=0$, so solve: '}${extraT}`]),
+        R`<b>(c)</b> ${c.kind === 'under' ? 'The quasi period is the time between successive maxima of the oscillating factor. ' : 'The mass is at equilibrium when $x(t)=0$, so solve: '}${extraT}`]),
     };
   });
   add('3.8', 'g38c', 'Forced motion and resonance', () => {
@@ -6004,6 +6776,10 @@ ${E}-volt battery is connected to an LR series circuit with inductance ${L} H an
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildShell); else buildShell();
 })();
 
+</script>
+<script>
+(function(){var b=document.querySelectorAll('.theme-toggle');function lab(){var d=document.documentElement.dataset.theme==='dark';b.forEach(function(x){x.textContent=d?'Light mode':'Dark mode';});}
+b.forEach(function(x){x.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab();});});lab();})();
 </script>
 </body>
 </html>
