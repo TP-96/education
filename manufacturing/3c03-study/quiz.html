@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MECHENG 3C03 Concept Quiz</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1d1f23;--muted:#5d636e;--line:#e3e4e8;--accent:#2f5bd3;--accent-soft:#e8eefc;--good:#1f8a4c;--good-soft:#e5f5ec;--bad:#c0392b;--bad-soft:#fbe9e7;--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--panel:#1c1f25;--ink:#e7e9ee;--muted:#9aa1ad;--line:#2c3038;--accent:#7b9cff;--accent-soft:#232c45;--good:#4cc283;--good-soft:#1b3127;--bad:#ff7b6b;--bad-soft:#3a1f1c;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 80px}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:1.7rem;margin:6px 0}
+.muted{color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.88rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button.act{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:10px}
+button.act:hover{border-color:var(--accent);color:var(--accent)}
+.score{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score b{font-size:1.15rem}
+.bar{flex:1;min-width:120px;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+.q .tag{font-size:.72rem;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px;margin-right:6px}
+.q .type{font-size:.72rem;color:var(--muted)}
+.q .stem{margin:8px 0 12px;font-weight:500}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--accent);background:var(--accent-soft)}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tf{display:flex;gap:10px}.tf .opt{text-align:center}
+.exp{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}
+.q.done .exp{display:block}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><a href="index.html">← Back to study guide</a><h1>Concept Quiz</h1><div class="muted">Multiple choice and true/false on the post-midterm material. Pick an answer to see the explanation.</div></div>
+  </div>
+  <div class="controls" id="topics"></div>
+  <div class="controls">
+    <button class="chip on" data-type="all">All types</button>
+    <button class="chip" data-type="mc">Multiple choice</button>
+    <button class="chip" data-type="tf">True / False</button>
+    <span style="flex:1"></span>
+    <button class="act" id="shuffle">Shuffle</button>
+    <button class="act" id="retry">Retry wrong only</button>
+    <button class="act" id="restart">Restart</button>
+  </div>
+  <div class="score"><span>Score <b id="sc">0</b> / <span id="ans">0</span></span><span class="muted">(<span id="pct">0</span>% · <span id="shown">0</span> questions shown)</span><div class="bar"><span id="bar"></span></div></div>
+  <div id="list"></div>
+</div>
+<script>
+// type: mc = multiple choice (c = index of correct), tf = true/false (c = true/false)
+const Q=[
+// ---------------- Machining operations ----------------
+{t:"Operations",y:"mc",q:"Which operation has the feed built into the tool, so no separate feed motion is needed?",o:["Shaping","Broaching","Reaming","Planing"],c:1,e:"In broaching each successive tooth is slightly taller, so one pass removes the full depth."},
+{t:"Operations",y:"mc",q:"Which operation is used to locate the lathe centre and guide a following drill?",o:["Spot facing","Counterboring","Center drilling","Reaming"],c:2,e:"Center drilling makes a shallow hole with a conical bottom used as a guide."},
+{t:"Operations",y:"mc",q:"Which operation gives a fine surface finish in a previously drilled hole?",o:["Boring","Reaming","Center drilling","Broaching"],c:1,e:"Reaming removes a small amount of material to give accurate size and a fine finish."},
+{t:"Operations",y:"mc",q:"For a very large workpiece needing a flat surface, which operation is preferred over shaping?",o:["Planing","Facing","Threading","Up milling"],c:0,e:"Planing moves the workpiece (slow linear primary motion) and feeds the tool, avoiding the stroke and overhang limits of a shaper."},
+{t:"Operations",y:"tf",q:"In turning, feeding the tool perpendicular to the workpiece axis produces a cylindrical surface.",c:false,e:"Perpendicular feed gives a flat surface (facing or parting). Feed parallel to the axis gives cylinders."},
+{t:"Operations",y:"tf",q:"Vertical boring machines are used for large-diameter workpieces (about 1–10 m), and the workpiece rotates.",c:true,e:"Horizontal boring is for heavy non-cylindrical parts with a stationary workpiece."},
+{t:"Operations",y:"tf",q:"The primary motion supplies the cutting action and consumes most of the energy.",c:true,e:"The secondary (feed) motion just moves the tool past the work."},
+{t:"Operations",y:"mc",q:"Which statement about down (climb) milling is correct?",o:["Chip thickness starts at zero and increases","The cutting force tends to lift the workpiece off the table","Chip thickness starts at maximum, which minimises ploughing","It is preferred when the workpiece has a hardened outer skin"],c:2,e:"Down milling starts thick, so ploughing is minimised and the force pushes the part onto the table. Up milling is preferred for hardened skins."},
+{t:"Operations",y:"tf",q:"Up milling tends to give poorer surface finish and shorter tool life because the chip starts too thin and the tool ploughs.",c:true,e:"At engagement the chip is thinner than the critical thickness for cutting."},
+{t:"Operations",y:"mc",q:"A part is turned at $N = 500$ rev/min with diameter $D = 80$ mm. The cutting speed is about:",o:["$40$ m/min","$126$ m/min","$251$ m/min","$1257$ m/min"],c:1,e:"$V = \\pi D N/1000 = \\pi(80)(500)/1000 \\approx 125.7$ m/min."},
+{t:"Operations",y:"mc",q:"Which list contains only multi-point tool operations?",o:["Turning, boring, shaping","Milling, drilling, reaming, broaching","Grinding, turning, milling","Shaping, planing, drilling"],c:1,e:"Single-point: turning, boring, shaping. Abrasive: grinding."},
+// ---------------- Tool geometry ----------------
+{t:"Geometry",y:"mc",q:"A positive side cutting edge (lead) angle $C_s$ changes the uncut chip thickness to:",o:["$t = f/\\cos C_s$","$t = f\\cos C_s$","$t = f\\sin C_s$","$t = f\\tan C_s$"],c:1,e:"The chip becomes thinner ($t = f\\cos C_s$) and wider ($b = B/\\cos C_s$)."},
+{t:"Geometry",y:"tf",q:"A positive side cutting edge angle allows a higher feed for the same chip load, raising productivity.",c:true,e:"Since $t = f\\cos C_s$, the same chip thickness is reached at a higher feed."},
+{t:"Geometry",y:"mc",q:"Which is NOT an advantage of a positive side cutting edge angle?",o:["Tool tip protection","Reduced uncut chip thickness","Higher allowable feed","Stronger tool tip from a more negative rake"],c:3,e:"Lead angle doesn't change the rake angle. The other three are the listed advantages."},
+{t:"Geometry",y:"mc",q:"Negative rake angles are best suited to:",o:["Soft, ductile aluminium","Work-hardening materials where low force matters","Hard and brittle materials needing a strong edge","Minimising power consumption"],c:2,e:"Negative rake strengthens the edge but raises power and chip thickness."},
+{t:"Geometry",y:"tf",q:"A positive rake angle gives thinner chips and lower power consumption but a weaker tool tip.",c:true,e:"That is the classic trade-off."},
+{t:"Geometry",y:"mc",q:"In the tool geometry lecture, rake $\\gamma$, relief $\\alpha$ and wedge $\\beta$ angles satisfy:",o:["$\\alpha+\\beta+\\gamma = 180^\\circ$","$\\alpha+\\beta+\\gamma = 90^\\circ$","$\\alpha+\\beta = \\gamma$","$\\beta = 90^\\circ + \\gamma - \\alpha$"],c:1,e:"The three angles fill a right angle."},
+{t:"Geometry",y:"mc",q:"A relief (clearance) angle that is too small causes:",o:["A weak edge and dimensional errors","Rubbing, heating and tool failure","Thicker chips","Chips flowing onto the machined surface"],c:1,e:"Too large a relief angle weakens the edge and causes dimensional errors."},
+{t:"Geometry",y:"tf",q:"Positive inclination (back rake) angles are generally preferred because they direct chips toward the machined surface.",c:false,e:"Negative angles are mostly used. Positive angles send chips toward the machined surface, which can damage it."},
+{t:"Geometry",y:"mc",q:"Which surface of the workpiece is produced by the major cutting edge?",o:["Machined surface","Work surface","Transient surface","Flank surface"],c:2,e:"The machined surface is generated by the nose and minor cutting edge."},
+{t:"Geometry",y:"mc",q:"A large nose radius gives:",o:["Better chip breaking and less vibration","A stronger edge and better finish, but higher radial force and vibration","A weaker edge for small depths of cut","Lower radial force"],c:1,e:"Small nose radius: less vibration, better chip breaking, weaker edge."},
+{t:"Geometry",y:"tf",q:"When machining at low depth of cut with a round insert, the feed should be increased to avoid ploughing.",c:true,e:"This keeps the chip thick enough relative to the edge radius."},
+{t:"Geometry",y:"tf",q:"If the uncut chip thickness is smaller than the cutting edge radius, the tool ploughs instead of cutting.",c:true,e:"Ploughing pushes material aside, causing wear, tool plastic deformation and poor finish."},
+{t:"Geometry",y:"mc",q:"A material with JC constants $A=460$ MPa, $B=322$ MPa, $n=0.198$, $C=0.002$ should be machined with:",o:["A strongly negative rake to protect the tip","A positive rake, as it's easy to machine","Zero rake only","A negative rake because $C$ is low"],c:1,e:"Low strength, low strain hardening and low rate sensitivity mean tip protection isn't needed."},
+// ---------------- Mechanics ----------------
+{t:"Mechanics",y:"mc",q:"In the Merchant notation, $F_P$ is:",o:["The friction force on the rake face","The cutting force along the cutting velocity","The shear force along the shear plane","The feed force"],c:1,e:"$F_P$ = cutting force, $F_Q$ = feed force, $F_c$ = friction force, $F_s$ = shear force."},
+{t:"Mechanics",y:"mc",q:"On the Merchant slides, $F_c$ and $N_c$ are the components of $R$:",o:["Along and perpendicular to the shear plane","Along and perpendicular to the rake face","Along the cutting and feed directions","In the radial and axial directions"],c:1,e:"$F_c$ = friction along the rake face, $N_c$ = normal to it. $\\mu = F_c/N_c$."},
+{t:"Mechanics",y:"mc",q:"Which force component does almost all the work in cutting?",o:["$F_Q$","$N_s$","$F_P$","$N_c$"],c:2,e:"$P_c = F_P V$. The feed velocity is tiny, so $F_Q$ does almost no work."},
+{t:"Mechanics",y:"mc",q:"The chip thickness ratio $r$ is:",o:["$t_c/t$, always greater than 1","$t/t_c$, usually 0.2–0.5","$\\cos\\phi$","$\\tan\\beta$"],c:1,e:"$r = t/t_c \\lt 1$ because the chip is thicker than the uncut layer."},
+{t:"Mechanics",y:"mc",q:"Which equation gives the shear angle from the chip ratio?",o:["$\\tan\\phi = \\dfrac{r\\cos\\alpha}{1 - r\\sin\\alpha}$","$\\tan\\phi = \\dfrac{r\\sin\\alpha}{1 - r\\cos\\alpha}$","$\\phi = 45^\\circ + \\alpha - \\beta$","$\\sin\\phi = r$"],c:0,e:"Derived from the triangles on the shear plane: $r = \\sin\\phi/\\cos(\\phi-\\alpha)$."},
+{t:"Mechanics",y:"mc",q:"Merchant's shear angle relation is:",o:["$\\phi = 45^\\circ + \\alpha - \\beta$","$\\phi = 45^\\circ + \\dfrac{\\alpha}{2} - \\dfrac{\\beta}{2}$","$\\phi = 90^\\circ - \\beta$","$\\phi = \\alpha + \\beta$"],c:1,e:"From minimum energy: $2\\phi + \\beta - \\alpha = 90^\\circ$. The first option is Lee and Shaffer."},
+{t:"Mechanics",y:"tf",q:"Lee and Shaffer's model assumes the resultant force acts at $45^\\circ$ to the shear plane.",c:true,e:"Giving $\\phi - \\alpha + \\beta = 45^\\circ$."},
+{t:"Mechanics",y:"mc",q:"If the friction angle equals the rake angle ($\\beta = \\alpha$), the feed force is:",o:["Equal to the cutting force","Zero","Maximum","Equal to $R$"],c:1,e:"$F_Q = R\\sin(\\beta - \\alpha) = 0$."},
+{t:"Mechanics",y:"mc",q:"With zero rake angle, the coefficient of friction is:",o:["$F_P/F_Q$","$F_Q/F_P$","$F_s/N_s$","$1$"],c:1,e:"At $\\alpha = 0$: $F_c = F_Q$ and $N_c = F_P$."},
+{t:"Mechanics",y:"tf",q:"Better lubrication lowers $\\beta$, which lowers the feed force and raises the shear angle.",c:true,e:"$F_Q = R\\sin(\\beta-\\alpha)$ falls and $\\phi = 45 + \\alpha/2 - \\beta/2$ rises."},
+{t:"Mechanics",y:"mc",q:"A higher shear angle gives:",o:["Thicker chips and more energy","Thinner chips and less cutting energy","No change in chip thickness","Higher friction"],c:1,e:"Larger $\\phi$ means a shorter shear plane and thinner chip."},
+{t:"Mechanics",y:"mc",q:"The secondary shear zone is located:",o:["Along the shear plane","At the chip–tool (rake face) interface","Where the flank rubs the machined surface","Inside the tool"],c:1,e:"Primary = shear plane; tertiary = flank/machined surface."},
+{t:"Mechanics",y:"tf",q:"In ideal orthogonal cutting the cutting edge is perpendicular to the cutting velocity and the tool is perfectly sharp.",c:true,e:"Other assumptions: single shear plane, no side flow, plane strain."},
+{t:"Mechanics",y:"tf",q:"Measured friction coefficient decreases as rake angle increases, as expected from classical friction.",c:false,e:"It increases (the paradox). Under seizure $\\tau_c$ is constant while $\\sigma_c$ drops, so $\\mu = \\tau_c/\\sigma_c$ rises."},
+{t:"Mechanics",y:"mc",q:"Restricted contact tools reduce cutting forces by:",o:["Increasing contact length","Increasing shear angle and decreasing chip thickness","Making the rake more negative","Increasing friction"],c:1,e:"Downside: the tool is weakened."},
+{t:"Mechanics",y:"mc",q:"Which formula gives the shear plane area?",o:["$A_s = t\\,w\\sin\\phi$","$A_s = \\dfrac{t\\,w}{\\sin\\phi}$","$A_s = \\dfrac{t\\,w}{\\cos\\phi}$","$A_s = t_c w$"],c:1,e:"The shear plane is longer than $t$ by a factor $1/\\sin\\phi$."},
+{t:"Mechanics",y:"mc",q:"$r = 0.5$ and $\\alpha = 0^\\circ$. The shear angle is about:",o:["$26.6^\\circ$","$30^\\circ$","$45^\\circ$","$60^\\circ$"],c:0,e:"$\\tan\\phi = 0.5$, so $\\phi \\approx 26.6^\\circ$."},
+// ---------------- Friction ----------------
+{t:"Friction",y:"tf",q:"Under classical friction, the friction force is independent of the apparent contact area.",c:true,e:"Bigger apparent area means lower pressure, so the real area stays the same."},
+{t:"Friction",y:"mc",q:"Normal force doubles and contact area halves. Under classical friction, the friction force:",o:["Doubles","Quadruples","Halves","Stays the same"],c:0,e:"$F_f = \\mu F_N$."},
+{t:"Friction",y:"mc",q:"Normal force doubles and contact area halves. Under seizure, the friction force:",o:["Doubles","Quadruples","Halves","Stays the same"],c:2,e:"Under seizure $F_f \\propto A_a$ and is independent of $F_N$."},
+{t:"Friction",y:"mc",q:"Seizure occurs when:",o:["The real contact area equals the apparent contact area","The coefficient of friction is exactly 1","Lubricant is perfectly hydrodynamic","Normal stress is very low"],c:0,e:"Friction becomes the force to shear the weaker material over the whole interface."},
+{t:"Friction",y:"tf",q:"The real area of contact between engineering surfaces is typically less than 1/100 of the apparent area.",c:true,e:"Contact happens only at asperity tips."},
+{t:"Friction",y:"tf",q:"In the sticking zone on the rake face, shear stress falls in proportion to the normal stress.",c:false,e:"In the sticking zone $\\tau$ is constant. It falls with $\\sigma$ only in the sliding zone."},
+{t:"Friction",y:"mc",q:"Normal stresses at the tool–chip interface can reach about:",o:["$40$ MPa","$400$ MPa","$4$ GPa","$40$ GPa"],c:2,e:"Roughly $4$ GPa, which is why seizure occurs."},
+{t:"Friction",y:"tf",q:"Hydrodynamic lubrication (a full fluid film) is typical in metal cutting.",c:false,e:"Temperatures and pressures are too high; at best boundary lubrication occurs."},
+{t:"Friction",y:"tf",q:"Lowering the normal load and seeing friction rise is a sign that seizure, not classical friction, is controlling.",c:true,e:"Friction then follows apparent area, not normal force."},
+// ---------------- Tool wear ----------------
+{t:"Wear",y:"mc",q:"Crater wear is deepest:",o:["At the cutting edge","Near the middle of the chip–tool contact length","At the end of the flank","On the shank"],c:1,e:"That is where the rake-face temperature peaks. Its depth is $K_T$."},
+{t:"Wear",y:"mc",q:"A common flank wear criterion for uniform wear is:",o:["$VB = 0.03$ mm","$VB = 0.3$ mm","$VB = 3$ mm","$VB_{max} = 0.3$ mm"],c:1,e:"$VB_{max} = 0.6$ mm for irregular wear; $K_T = 0.06 + 0.3f$ for carbide crater wear."},
+{t:"Wear",y:"tf",q:"The steady-state (second) stage of the tool wear curve is the normal operating region.",c:true,e:"The third (accelerated) stage should be avoided."},
+{t:"Wear",y:"mc",q:"Diamond tools are unsuitable for machining steel mainly because of:",o:["Abrasion","Diffusion (chemical affinity at high temperature)","Thermal fatigue","Notch wear"],c:1,e:"Carbon diffuses into iron at cutting temperatures."},
+{t:"Wear",y:"mc",q:"Built-up edge is most likely when machining:",o:["Inconel at high speed","Aluminium at very low speed and feed","Hardened steel with CBN","Cast iron with coolant"],c:1,e:"Adhesive materials, low speed and feed, poor lubrication."},
+{t:"Wear",y:"mc",q:"A good remedy for adhesion and BUE is:",o:["Lower the cutting speed","Raise cutting speed and feed, use flood coolant","Use a larger edge radius","Use a more negative rake"],c:1,e:"Also lubricious coatings, positive rake and smooth edges."},
+{t:"Wear",y:"tf",q:"Thermal fatigue cracks are typical of interrupted cutting (e.g. milling) due to temperature cycling.",c:true,e:"Remedies: tougher grade, coolant for hard-to-cut materials, higher speed for easy materials."},
+{t:"Wear",y:"mc",q:"Abrasive wear can be reduced by:",o:["Raising the cutting speed","Using a harder tool and lowering speed","Using a larger edge radius","Lowering the clearance angle"],c:1,e:"Also more positive rake, chip breaker, larger clearance, laser-assisted machining."},
+{t:"Wear",y:"tf",q:"A line of equal wear is generally preferred over the curve of maximum wear as a tool-life criterion.",c:false,e:"A single wear level either underuses tools at some speeds or lets them reach stage 3 at others."},
+{t:"Wear",y:"mc",q:"Notch wear is promoted by:",o:["High-work-hardening materials, low feed and depth, high temperature","Low temperatures","Very large depth of cut","Using coolant"],c:0,e:"Control by tougher grades, higher feed and depth, varying depth of cut."},
+// ---------------- Surface integrity ----------------
+{t:"Surface",y:"mc",q:"Ideal peak-to-valley roughness in turning with a nose radius is approximately:",o:["$R_t = \\dfrac{f}{8r}$","$R_t = \\dfrac{f^2}{8r}$","$R_t = \\dfrac{8r}{f^2}$","$R_t = \\dfrac{f^2}{r}$"],c:1,e:"$R_a \\approx R_t/4 = f^2/(32r)$."},
+{t:"Surface",y:"mc",q:"Doubling the feed (all else constant) changes ideal $R_t$ by a factor of:",o:["$0.5$","$2$","$4$","$1$"],c:2,e:"$R_t \\propto f^2$."},
+{t:"Surface",y:"tf",q:"Natural surface roughness is usually much lower than the ideal (theoretical) roughness.",c:false,e:"Natural roughness is much higher due to BUE, chatter, machine errors, etc."},
+{t:"Surface",y:"mc",q:"Roughness values are unexpectedly low and the waviness profile looks bumpy. The likely cause is:",o:["Cut-off too high","Cut-off too low","Evaluation length too long","Stylus too sharp"],c:1,e:"Too low a cut-off pushes roughness wavelengths into waviness."},
+{t:"Surface",y:"mc",q:"The part is too short for the standard measurement. You should shorten the:",o:["Cut-off length","Sampling length","Evaluation length","Lay"],c:2,e:"Use fewer than 5 sampling lengths; changing cut-off or sampling length compromises the filtering."},
+{t:"Surface",y:"tf",q:"The recommended evaluation length is 5 times the sampling length.",c:true,e:"Sampling length must exceed the roughness spacing."},
+{t:"Surface",y:"tf",q:"Roughness should be measured parallel to the lay.",c:false,e:"Measure at right angles to the lay."},
+{t:"Surface",y:"mc",q:"Which parameter is most sensitive to deep scratches?",o:["$R_p$","$R_v$","$R_a$","$R_z$"],c:1,e:"$R_v$ = deepest valley. $R_p$ = highest peak (adhesion)."},
+{t:"Surface",y:"tf",q:"Two surfaces with the same $R_a$ must have the same profile shape.",c:false,e:"$R_a$ can't distinguish peaks from valleys or spatial structure."},
+{t:"Surface",y:"mc",q:"Which reduces roughness without reducing productivity?",o:["Lower the feed","Wiper insert","Smaller nose radius","Lower cutting speed"],c:1,e:"A larger nose radius also works."},
+{t:"Surface",y:"mc",q:"Waviness is mainly caused by:",o:["Feed marks","Tool or workpiece deflection, chatter, vibration","Spindle errors and uneven wear","The lay"],c:1,e:"Roughness comes from the cutting action and feed; form from spindle errors and uneven wear."},
+{t:"Surface",y:"tf",q:"A phase transformation with a volume increase in the surface layer produces compressive residual stress.",c:true,e:"The expanding layer is restrained by the bulk."},
+{t:"Surface",y:"tf",q:"The more ductile the work material, the thinner the work-hardened layer after machining.",c:false,e:"More ductile materials give a thicker cold-worked layer."},
+{t:"Surface",y:"mc",q:"The maximum cutting temperature occurs:",o:["At the cutting edge","On the rake face some distance from the edge","In the primary shear zone","Deep in the workpiece"],c:1,e:"Chip material there passes through both the primary and secondary shear zones."},
+{t:"Surface",y:"mc",q:"For broaching and tapping (low speed), the most important role of cutting fluid is:",o:["Cooling, so use water-based emulsions","Lubrication, so use neat oils","Chip evacuation only","None"],c:1,e:"At high speed (turning, milling) cooling dominates, so use emulsions."},
+// ---------------- Phase diagrams ----------------
+{t:"Phase",y:"mc",q:"A horizontal line drawn across a two-phase region at constant temperature is called a:",o:["Solvus","Tie line (isotherm)","Liquidus","Lever"],c:1,e:"Its ends give the compositions of the two phases."},
+{t:"Phase",y:"mc",q:"Using the lever rule, the liquid fraction is:",o:["$W_L = \\dfrac{C_0 - C_L}{C_\\alpha - C_L}$","$W_L = \\dfrac{C_\\alpha - C_0}{C_\\alpha - C_L}$","$W_L = \\dfrac{C_L}{C_\\alpha}$","$W_L = \\dfrac{C_0}{C_\\alpha + C_L}$"],c:1,e:"A phase's fraction uses the opposite arm of the lever."},
+{t:"Phase",y:"tf",q:"In a single-phase region, the phase composition equals the overall alloy composition.",c:true,e:"And its fraction is 100 %."},
+{t:"Phase",y:"mc",q:"The line that separates a single solid phase from the $\\alpha+\\beta$ region is the:",o:["Liquidus","Solidus","Solvus","Eutectic isotherm"],c:2,e:"The solvus is the solid solubility limit line."},
+{t:"Phase",y:"mc",q:"A eutectic reaction is:",o:["$L \\rightarrow \\alpha + \\beta$","$\\gamma \\rightarrow \\alpha + \\beta$","$\\delta + L \\rightarrow \\gamma$","$\\alpha \\rightarrow L$"],c:0,e:"Eutectoid is solid → two solids; peritectic is solid + liquid → solid."},
+{t:"Phase",y:"tf",q:"The eutectic composition has the lowest melting point in the system, which makes it good for casting.",c:true,e:"For Pb–Sn: $61.9$ wt% Sn at $183\\,{}^\\circ$C."},
+{t:"Phase",y:"mc",q:"Slow cooling of the Pb–Sn eutectic composition gives:",o:["Single-phase α grains","Lamellar alternating α and β layers","Primary α in a β matrix","Martensite"],c:1,e:"Atoms redistribute by diffusion into alternating layers."},
+{t:"Phase",y:"tf",q:"In a hypoeutectic Pb–Sn alloy, α that forms before the eutectic isotherm is called primary α.",c:true,e:"α inside the lamellar structure is called eutectic α."},
+// ---------------- Fe–C ----------------
+{t:"Fe–C",y:"mc",q:"The eutectoid point in the Fe–Fe₃C system is:",o:["$4.30$ wt% C, $1147\\,{}^\\circ$C","$0.76$ wt% C, $727\\,{}^\\circ$C","$0.022$ wt% C, $727\\,{}^\\circ$C","$2.14$ wt% C, $1147\\,{}^\\circ$C"],c:1,e:"The eutectic is $4.30$ wt% C at $1147\\,{}^\\circ$C."},
+{t:"Fe–C",y:"mc",q:"Austenite (γ-iron) has which crystal structure?",o:["BCC","FCC","HCP","BCT"],c:1,e:"α and δ ferrite are BCC; martensite is BCT."},
+{t:"Fe–C",y:"mc",q:"Upon heating, pure iron changes from α (BCC) to γ (FCC) at:",o:["$727\\,{}^\\circ$C","$768\\,{}^\\circ$C","$912\\,{}^\\circ$C","$1394\\,{}^\\circ$C"],c:2,e:"γ → δ at $1394\\,{}^\\circ$C; melts at $1538\\,{}^\\circ$C."},
+{t:"Fe–C",y:"tf",q:"Steels contain between about 0.008 and 2.14 wt% carbon.",c:true,e:"Cast irons are above 2.14 wt% C."},
+{t:"Fe–C",y:"mc",q:"Pearlite consists of:",o:["Ferrite and martensite","Alternating layers of ferrite and cementite","Austenite and cementite","Spheres of cementite in ferrite"],c:1,e:"Spheres of cementite in ferrite is spheroidite."},
+{t:"Fe–C",y:"mc",q:"In a slowly cooled hypereutectoid steel, the proeutectoid phase at the old austenite grain boundaries is:",o:["Ferrite","Cementite","Martensite","δ-ferrite"],c:1,e:"Hypoeutectoid steels form proeutectoid ferrite."},
+{t:"Fe–C",y:"tf",q:"α-ferrite can dissolve up to about 2.14 wt% carbon.",c:false,e:"Only $0.022$ wt% at $727\\,{}^\\circ$C. Austenite dissolves up to $2.14$ wt%."},
+{t:"Fe–C",y:"tf",q:"Cementite (Fe₃C) is hard and brittle and contains about 6.7 wt% C.",c:true,e:"It is metastable and can decompose to iron and graphite."},
+{t:"Fe–C",y:"tf",q:"Martensite appears on the equilibrium Fe–Fe₃C phase diagram.",c:false,e:"It is a non-equilibrium phase, so it is not shown."},
+// ---------------- Heat treatment ----------------
+{t:"Heat",y:"mc",q:"Full annealing of a hypoeutectoid steel: heat to about 50 °C above ___ and ___ cool.",o:["$A_1$; air","$A_3$; furnace","$A_{cm}$; water","$A_3$; oil"],c:1,e:"Gives coarse pearlite; hypereutectoid steels are heated above $A_1$."},
+{t:"Heat",y:"mc",q:"Normalizing produces:",o:["Coarse pearlite","Fine pearlite","Martensite","Spheroidite"],c:1,e:"Air cooling from full austenite."},
+{t:"Heat",y:"mc",q:"Quenching austenite in water or oil produces:",o:["Pearlite","Bainite only","Martensite","Spheroidite"],c:2,e:"A diffusionless, near-instant transformation."},
+{t:"Heat",y:"tf",q:"Tempering heats martensite to a temperature above the eutectoid to increase hardness.",c:false,e:"Tempering is below the eutectoid (about 450–650 °C) and increases toughness and ductility."},
+{t:"Heat",y:"tf",q:"Normalizing is cheaper than full annealing, but the microstructure is less uniform from surface to core.",c:true,e:"Annealing's slow furnace cool keeps the whole part at the same temperature."},
+{t:"Heat",y:"tf",q:"Below about 0.4 wt% C, full annealing and normalizing give similar mechanical properties.",c:true,e:"Differences grow with carbon content."},
+{t:"Heat",y:"mc",q:"Which treatment gives maximum softness and machinability in a high-carbon steel?",o:["Normalizing","Quenching","Spheroidizing","Tempering at 200 °C"],c:2,e:"Spheroidite also slows crack growth because cracks must change direction often."},
+{t:"Heat",y:"mc",q:"The correct order of steps in precipitation hardening is:",o:["Quench → solution treat → age","Solution treat → quench → age","Age → quench → solution treat","Anneal → normalize → temper"],c:1,e:"Quenching makes a supersaturated solution; aging forms fine precipitates."},
+{t:"Heat",y:"tf",q:"Precipitation hardening works because fine precipitates hinder dislocation motion.",c:true,e:"Examples: Al–Cu, Cu–Be, Cu–Sn, Mg–Al."},
+{t:"Heat",y:"mc",q:"Normalizing temperature for a hypereutectoid steel is at least 55 °C above:",o:["$A_1$","$A_3$","$A_{cm}$","$727\\,{}^\\circ$C"],c:2,e:"Normalizing always fully austenitizes."},
+{t:"Heat",y:"mc",q:"The three stages of annealing are:",o:["Heat, quench, temper","Heat, soak, cool","Solution, quench, age","Melt, cast, cool"],c:1,e:"Heating to temperature, holding (soaking), then cooling."},
+{t:"Heat",y:"tf",q:"Higher carbon content increases the tendency to form martensite at high cooling rates.",c:true,e:"Carbon has insufficient time to diffuse out."},
+];
+
+const topics=["All",...new Set(Q.map(x=>x.t))];
+let topic="All", type="all", order=Q.map((_,i)=>i), state={}, onlyWrong=false;
+const tbox=document.getElementById('topics');
+topics.forEach(t=>{const b=document.createElement('button');b.className='chip'+(t==="All"?' on':'');b.textContent=t;b.onclick=()=>{topic=t;onlyWrong=false;[...tbox.children].forEach(c=>c.classList.toggle('on',c===b));render();};tbox.appendChild(b);});
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{type=b.dataset.type;onlyWrong=false;document.querySelectorAll('[data-type]').forEach(c=>c.classList.toggle('on',c===b));render();});
+document.getElementById('shuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}render();};
+document.getElementById('restart').onclick=()=>{state={};onlyWrong=false;render();};
+document.getElementById('retry').onclick=()=>{const w=Object.keys(state).filter(k=>!state[k].ok);w.forEach(k=>delete state[k]);onlyWrong=w.map(Number);render();};
+
+function render(){
+  const list=document.getElementById('list');list.innerHTML='';
+  let shown=0;
+  order.forEach(i=>{
+    const x=Q[i];
+    if(topic!=="All"&&x.t!==topic)return;
+    if(type!=="all"&&x.y!==type)return;
+    if(onlyWrong&&!onlyWrong.includes(i))return;
+    shown++;
+    const d=document.createElement('div');d.className='q';
+    const opts=x.y==='tf'?['True','False']:x.o;
+    d.innerHTML=`<span class="tag">${x.t}</span><span class="type">${x.y==='tf'?'True / False':'Multiple choice'}</span><div class="stem">${x.q}</div><div class="${x.y==='tf'?'tf':''}"></div><div class="exp"></div>`;
+    const box=d.children[3];
+    const correct=x.y==='tf'?(x.c?0:1):x.c;
+    opts.forEach((o,k)=>{
+      const b=document.createElement('button');b.className='opt';b.innerHTML=(x.y==='mc'?String.fromCharCode(65+k)+'. ':'')+o;
+      b.onclick=()=>{state[i]={pick:k,ok:k===correct};paint();updateScore();};
+      box.appendChild(b);
+    });
+    function paint(){
+      const s=state[i];if(!s)return;
+      d.classList.add('done');
+      [...box.children].forEach((b,k)=>{b.disabled=true;if(k===correct)b.classList.add('right');else if(k===s.pick)b.classList.add('wrong');});
+      d.querySelector('.exp').innerHTML=(s.ok?'<b>✓ Correct.</b> ':'<b>✗ Not quite.</b> ')+x.e;
+      if(window.renderMathInElement)renderMathInElement(d.querySelector('.exp'),mathOpts);
+    }
+    paint();
+    list.appendChild(d);
+  });
+  document.getElementById('shown').textContent=shown;
+  if(window.renderMathInElement)renderMathInElement(list,mathOpts);
+  updateScore();
+}
+function updateScore(){
+  const v=Object.values(state);const ok=v.filter(s=>s.ok).length;
+  document.getElementById('sc').textContent=ok;document.getElementById('ans').textContent=v.length;
+  const p=v.length?Math.round(100*ok/v.length):0;document.getElementById('pct').textContent=p;
+  document.getElementById('bar').style.width=(v.length?100*ok/v.length:0)+'%';
+}
+const mathOpts={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false};
+document.addEventListener('DOMContentLoaded',render);
+</script>
+</body>
+</html>

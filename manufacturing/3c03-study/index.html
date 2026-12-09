@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MECHENG 3C03 Study Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f7f7f5;--panel:#ffffff;--ink:#1d1f23;--muted:#5d636e;--line:#e3e4e8;
+  --accent:#2f5bd3;--accent-soft:#e8eefc;--good:#1f8a4c;--good-soft:#e5f5ec;--warn:#b25e09;--warn-soft:#fdf1e3;
+  --radius:12px;--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14161a;--panel:#1c1f25;--ink:#e7e9ee;--muted:#9aa1ad;--line:#2c3038;
+  --accent:#7b9cff;--accent-soft:#232c45;--good:#4cc283;--good-soft:#1b3127;--warn:#f0a65a;--warn-soft:#3a2a18;
+  --shadow:none;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px;border-right:1px solid var(--line);background:var(--panel)}
+nav.side h1{font-size:1.05rem;margin:0 0 4px}
+nav.side .sub{color:var(--muted);font-size:.85rem;margin-bottom:18px}
+nav.side a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.93rem}
+nav.side a:hover{background:var(--accent-soft)}
+nav.side a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.side .group{margin:16px 0 4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.progress{margin:18px 0 6px;font-size:.85rem;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+main{padding:32px clamp(16px,4vw,56px) 80px;max-width:1000px}
+header.hero{margin-bottom:28px}
+header.hero h2{font-size:1.9rem;margin:0 0 6px}
+header.hero p{color:var(--muted);margin:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.toolbar input{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:.95rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:10px}
+button:hover{border-color:var(--accent);color:var(--accent)}
+section.topic{margin:40px 0}
+section.topic>h2{font-size:1.45rem;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+section.topic>h2 .tag{font-size:.72rem;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px}
+section.topic>.src{color:var(--muted);font-size:.85rem;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:14px 0;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:1.08rem}
+.card ul{margin:6px 0;padding-left:20px}
+.card li{margin:3px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eq{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.eq .lbl{font-size:.8rem;color:var(--muted);display:block;margin-bottom:2px}
+.tip{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.95rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:6px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;box-shadow:var(--shadow)}
+.q .qhead{display:flex;gap:12px;align-items:flex-start;padding:16px 20px}
+.q .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.q.known .num{background:var(--good-soft);color:var(--good)}
+.q .qtext{flex:1}
+.q .meta{font-size:.78rem;color:var(--muted);margin-top:4px}
+.q details{border-top:1px dashed var(--line);padding:0 20px}
+.q summary{cursor:pointer;padding:12px 0;color:var(--accent);font-weight:600;list-style:none}
+.q summary::-webkit-details-marker{display:none}
+.q summary::before{content:"▸ ";}
+.q details[open] summary::before{content:"▾ ";}
+.q .ans{padding:0 0 16px}
+.q .known-btn{font-size:.8rem;padding:4px 10px;flex:none}
+.q.known .known-btn{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+.hidden{display:none!important}
+.menu-btn{display:none}
+footer{color:var(--muted);font-size:.85rem;margin-top:60px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.side{position:fixed;inset:0 30% 0 0;z-index:10;transform:translateX(-105%);transition:transform .2s}
+  nav.side.open{transform:none}
+  .menu-btn{display:inline-block;position:fixed;bottom:16px;right:16px;z-index:11;box-shadow:var(--shadow)}
+  .grid2{grid-template-columns:1fr}
+}
+@media print{nav.side,.toolbar,.menu-btn,.known-btn{display:none!important}.layout{display:block}.q details{display:block}.q details>*{display:block!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" id="side">
+  <h1>MECHENG 3C03</h1>
+  <div class="sub">Manufacturing exam study guide</div>
+  <div class="group">Machining</div>
+  <a href="#ops">Machining operations</a>
+  <a href="#geometry">Cutting tool geometry</a>
+  <a href="#mechanics">Mechanics of machining</a>
+  <a href="#forces" style="padding-left:24px;font-size:.85rem">↳ Force glossary</a>
+  <a href="#friction">Friction &amp; seizure</a>
+  <a href="#wear">Tool wear &amp; tool life</a>
+  <a href="#surface">Surface integrity</a>
+  <div class="group">Materials</div>
+  <a href="#phase">Phase diagrams</a>
+  <a href="#fec">Fe–C system &amp; steels</a>
+  <a href="#heat">Heat treatment</a>
+  <div class="group">Practice</div>
+  <a href="#practice">Practice questions</a>
+  <a href="quiz.html">Concept quiz (MC + T/F) →</a>
+  <div class="progress">Questions marked known: <b id="pcount">0</b>/<span id="ptotal">0</span></div>
+  <div class="bar"><span id="pbar"></span></div>
+</nav>
+
+<main>
+<header class="hero">
+  <h2>MECHENG 3C03 Study Guide</h2>
+  <p>Summaries, key equations, and worked practice questions built from the lecture notes, sample questions, extra questions and Assignment&nbsp;2. All units are SI (metric).</p>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Filter by keyword (e.g. shear angle, martensite, cut-off)…">
+    <a href="quiz.html" style="text-decoration:none"><button>Take the concept quiz →</button></a>
+    <button id="expand">Reveal all answers</button>
+    <button id="collapse">Hide all answers</button>
+    <button id="reset">Reset progress</button>
+  </div>
+</header>
+
+<!-- ============ OPERATIONS ============ -->
+<section class="topic" id="ops">
+  <h2>Machining operations <span class="tag">Machining Ops 1</span></h2>
+  <div class="src">Classification, motions, and what each operation produces.</div>
+  <div class="card">
+    <h3>Big picture</h3>
+    <ul>
+      <li>Manufacturing processes: <b>mass adding</b> (joining, assembly, AM), <b>mass conserving</b> (forging, casting), <b>mass reducing</b> (machining).</li>
+      <li>Machining removes material as <b>chips</b> using a wedge-shaped tool, via relative motion between tool and workpiece.</li>
+      <li><b>Primary motion</b> gives the cutting action and uses most of the energy. <b>Secondary (feed) motion</b> moves the tool past the work.</li>
+      <li><b>Single-point tools:</b> turning, boring, shaping. <b>Multi-point:</b> milling, drilling, reaming, broaching. <b>Abrasive:</b> grinding.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Operations at a glance</h3>
+    <table>
+      <tr><th>Operation</th><th>What it does</th><th>Key point</th></tr>
+      <tr><td>Turning</td><td>Workpiece rotates on a lathe; tool fed along the axis</td><td>Feed ∥ axis gives cylinders; feed ⟂ axis gives flat faces (facing, parting)</td></tr>
+      <tr><td>Boring</td><td>Enlarges an existing hole</td><td>Horizontal: heavy non-cylindrical parts, work stationary. Vertical: diameters of 1–10&nbsp;m, work rotates</td></tr>
+      <tr><td>Threading</td><td>Helical form on a lathe</td><td>Multiple passes; rotation combined with linear motion</td></tr>
+      <tr><td>Shaping</td><td>Flat surfaces on small parts, low batch</td><td>Tool reciprocates, cuts on forward stroke; feed at end of return stroke. Orthogonal operation</td></tr>
+      <tr><td>Planing</td><td>Flat surfaces on large parts</td><td>Workpiece provides the (slow) linear primary motion; tool feeds perpendicular</td></tr>
+      <tr><td>Drilling</td><td>Creates holes</td><td>Rotating tool fed into stationary work (or on a lathe with rotating work)</td></tr>
+      <tr><td>Center drilling</td><td>Shallow conical hole</td><td>Locates the lathe centre and guides the next drill</td></tr>
+      <tr><td>Reaming</td><td>Fine finish in a drilled hole</td><td>Small material removal, accurate size</td></tr>
+      <tr><td>Counterboring / spot facing</td><td>Stepped hole / flat seat ⟂ to hole axis</td><td>Seat for a bolt head, washer or nut</td></tr>
+      <tr><td>Milling</td><td>Work fed against a rotating multi-tooth cutter</td><td>Peripheral: surface ∥ to cutter axis. Face/end: surface ⟂ to axis</td></tr>
+      <tr><td>Broaching</td><td>Flat surfaces or shaped holes (fir-tree roots, gear teeth)</td><td>Single pass; <b>feed is built into the tool</b> (successive teeth get taller)</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Turning parameters</h3>
+    <div class="eq"><span class="lbl">Cutting speed (D in mm, N in rev/min)</span>$$V = \frac{\pi D N}{1000}\ \left[\mathrm{m/min}\right]$$</div>
+    <div class="eq"><span class="lbl">Material removal rate (f in mm/rev, d in mm, V in m/min)</span>$$\mathrm{MRR} = 1000\,V f d\ \left[\mathrm{mm^3/min}\right]$$</div>
+    <ul>
+      <li>Feed $f$ (mm/rev): tool travel per revolution. In turning, the uncut chip thickness $t \approx f$ (for $C_s=0$).</li>
+      <li>Depth of cut $d$ (mm) = uncut chip <b>width</b>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Up milling vs down milling</h3>
+    <div class="grid2">
+      <div><b>Up (conventional) milling</b><ul>
+        <li>Cutter and work move in <b>opposite</b> directions.</li>
+        <li>Chip thickness goes from <b>zero to max</b>, so the start is ploughing: poorer finish, shorter tool life.</li>
+        <li>Force tends to <b>lift</b> the work off the table, so rigid fixturing is needed.</li>
+        <li>Preferred when the outer surface is <b>hardened</b> (scale).</li></ul></div>
+      <div><b>Down (climb) milling</b><ul>
+        <li>Cutter and work move in the <b>same</b> direction.</li>
+        <li>Chip thickness goes from <b>max to min</b>, so ploughing is minimised: better tool life and finish.</li>
+        <li>Force pushes the work <b>down</b> onto the table.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GEOMETRY ============ -->
+<section class="topic" id="geometry">
+  <h2>Cutting tool geometry <span class="tag">Tool Geometry</span></h2>
+  <div class="src">Tool signature, rake/relief angles, cutting edge angles, nose and edge radius.</div>
+  <div class="card">
+    <h3>Surfaces and parts</h3>
+    <ul>
+      <li><b>Rake face:</b> the chip flows over it. <b>Flank face:</b> below the major cutting edge; the transient surface passes over it.</li>
+      <li><b>Major cutting edge:</b> intersection of rake and flank. It produces the <b>transient surface</b>; the <b>machined surface</b> is generated by the tool nose and minor cutting edge.</li>
+      <li>Workpiece surfaces: <b>work surface</b> (to be removed), <b>machined surface</b> (generated), <b>transient surface</b> (removed on the next revolution).</li>
+      <li><b>Tool signature:</b> back rake, side rake, end relief, side relief, end cutting edge angle, side cutting edge angle, nose radius.</li>
+    </ul>
+    <div class="tip">Notation clash: in the geometry lecture $\gamma$ = rake, $\alpha$ = relief, $\beta$ = wedge angle, with $\alpha+\beta+\gamma=90^\circ$. In the mechanics lecture $\alpha$ = <b>rake</b> and $\beta$ = <b>friction angle</b>. Read each question carefully.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Positive rake angle</h3>
+      <ul><li>Soft materials and <b>work-hardening</b> materials</li><li>Thinner chips, higher shear angle</li><li>Lower forces and power</li><li>Weaker tool tip</li></ul>
+    </div>
+    <div class="card">
+      <h3>Negative rake angle</h3>
+      <ul><li>Hard and brittle materials</li><li>Stronger tool edge</li><li>Higher power consumption</li><li>Thicker chips</li></ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Choosing rake angle from Johnson–Cook constants</h3>
+    <p>The sample exam asks you to pick a rake angle from JC constants, so know what each term means:</p>
+    <div class="eq">$$\sigma = \left(A + B\,\varepsilon^{n}\right)\left(1 + C\ln\frac{\dot\varepsilon}{\dot\varepsilon_0}\right)\left(1 - T^{*m}\right)$$</div>
+    <ul>
+      <li>$A$: yield strength. $B$, $n$: strain hardening (high $n$ means it work-hardens fast). $C$: strain-rate sensitivity (high $C$ means it gets stronger at high cutting speed).</li>
+      <li>Low $A$, $n$, $C$: easy to machine, tip protection not needed, so <b>positive rake</b>.</li>
+      <li>High $A$ and high $n$: work-hardens quickly, so <b>positive rake</b> to cut deformation, force and further hardening.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Relief (clearance) angle</h3>
+    <ul>
+      <li><b>Too small:</b> rubbing, friction, heating, tool failure.</li>
+      <li><b>Too large:</b> weakens the edge, edge displacement, dimensional errors. An optimum exists for tool life.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Side cutting edge angle (lead angle) $C_s$</h3>
+    <p>$K_r$ = approach angle (major cutting edge angle). For a positive $C_s$ the chip gets thinner and wider:</p>
+    <div class="eq">$$t = f\cos C_s \qquad\qquad b = \frac{B}{\cos C_s}$$</div>
+    <ul>
+      <li><b>Tool tip protection:</b> first contact happens away from the tip.</li>
+      <li><b>Smaller uncut chip thickness</b> for a given feed, so lower forces per unit length and longer tool life.</li>
+      <li><b>Higher allowable feed</b> for a given chip load, so higher productivity.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Back rake / inclination angle</h3>
+    <ul>
+      <li>Usually small or zero; it changes the <b>chip flow direction</b>.</li>
+      <li>Mostly <b>negative</b> values are used. With positive values chips flow toward the machined surface and can damage it.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Nose radius, round inserts and edge radius</h3>
+    <table>
+      <tr><th>Small nose radius</th><th>Large nose radius</th></tr>
+      <tr><td>Small depth of cut, less vibration, better chip breaking, weaker edge</td><td>Large depth of cut, stronger edge, better surface finish, but higher radial force and more vibration</td></tr>
+    </table>
+    <ul>
+      <li><b>Round inserts:</b> good for heavy roughing and superalloys. At low depth of cut raise the feed to keep the chip thick enough and avoid ploughing.</li>
+      <li><b>Edge radius rule:</b> uncut chip thickness must be <b>greater than the edge radius</b>. Otherwise rubbing and <b>ploughing</b> occur: material is pushed aside, causing severe wear, tool plastic deformation, poor surface and wasted energy.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MECHANICS ============ -->
+<section class="topic" id="mechanics">
+  <h2>Mechanics of machining <span class="tag">Merchant</span></h2>
+  <div class="src">Orthogonal cutting, chip ratio, force components, Merchant circle, shear-angle models.</div>
+  <div class="card">
+    <h3>Orthogonal vs oblique</h3>
+    <ul>
+      <li><b>Orthogonal (2-D):</b> edge ⟂ cutting velocity, perfectly sharp tool, single shear plane, no side flow, width $\gg$ uncut chip thickness (plane strain). Typical test: turning a thin-walled tube.</li>
+      <li><b>Oblique (3-D):</b> edge inclined to velocity. Almost all real operations.</li>
+      <li><b>Three shear zones:</b> (1) primary, along the shear plane, most plastic work; (2) secondary, chip–tool interface on the rake face; (3) tertiary, flank–machined surface contact.</li>
+      <li>A <b>higher shear angle</b> gives thinner chips and lower cutting energy. Achieve it by the right geometry, a sharper/smoother tool, and lower rake-face friction.</li>
+    </ul>
+  </div>
+  <div class="card" id="forces">
+    <h3>Force glossary: what are $F_P$, $F_Q$, $F_c$ and the rest?</h3>
+    <p>The chip is held in equilibrium by two equal and opposite forces: $R$ from the tool and $R'$ from the workpiece ($R = R'$). The Merchant circle splits $R$ into three pairs of perpendicular components, each pair useful for a different job.</p>
+    <table>
+      <tr><th>Symbol</th><th>Name</th><th>Direction</th><th>Why it matters</th></tr>
+      <tr><td>$F_P$</td><td>Cutting force (tangential force)</td><td>Along the cutting velocity $V$</td><td>Does almost all the work: $P_c = F_P V$. Measured by a dynamometer.</td></tr>
+      <tr><td>$F_Q$</td><td>Feed force (thrust force)</td><td>Along the feed, ⟂ to $V$ in orthogonal cutting</td><td>Does almost no work, but deflects the tool and part. Zero when $\beta = \alpha$.</td></tr>
+      <tr><td>$F_r$</td><td>Radial force</td><td>Radial direction of the workpiece</td><td>Only exists in oblique (3-D) cutting such as real turning.</td></tr>
+      <tr><td>$R$</td><td>Resultant force</td><td>Combination of all components</td><td>$R = \sqrt{F_P^2 + F_Q^2}$. It is the diameter of the Merchant circle.</td></tr>
+      <tr><td>$F_s$</td><td>Shear force</td><td>Along the shear plane</td><td>The force that actually shears the metal into a chip: $F_s = \tau A_s$.</td></tr>
+      <tr><td>$N_s$</td><td>Normal force on the shear plane</td><td>⟂ to the shear plane</td><td>Compresses the shear zone; gives $\sigma_s = N_s/A_s$.</td></tr>
+      <tr><td>$F_c$</td><td>Friction force</td><td>Along the tool rake face</td><td>Friction as the chip slides up the rake face.</td></tr>
+      <tr><td>$N_c$</td><td>Normal force on the rake face</td><td>⟂ to the rake face</td><td>Presses the chip onto the tool. $\mu = \tan\beta = F_c/N_c$.</td></tr>
+    </table>
+    <table>
+      <tr><th>Angle</th><th>Meaning</th></tr>
+      <tr><td>$\alpha$</td><td>Rake angle (between the rake face and the line ⟂ to $V$)</td></tr>
+      <tr><td>$\phi$</td><td>Shear angle (between the shear plane and the cutting direction)</td></tr>
+      <tr><td>$\beta$</td><td>Friction angle, angle between $R$ and $N_c$: $\tan\beta = \mu$</td></tr>
+      <tr><td>$\beta - \alpha$</td><td>Angle between $R$ and $F_P$</td></tr>
+      <tr><td>$\phi + \beta - \alpha$</td><td>Angle between $R$ and $F_s$</td></tr>
+    </table>
+    <svg viewBox="0 0 420 260" role="img" aria-label="Merchant circle force diagram" style="width:100%;max-width:520px;display:block;margin:8px auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs><circle cx="189.9" cy="45.0" r="150.0" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/><line x1="60.0" y1="120.0" x2="319.8" y2="120.0" stroke="#2f5bd3" stroke-width="2.2" marker-end="url(#ah)"/><line x1="319.8" y1="120.0" x2="319.8" y2="-30.0" stroke="#2f5bd3" stroke-width="2.2" marker-end="url(#ah)"/><text x="189.9" y="114.0" fill="#2f5bd3" font-size="14" font-style="italic" font-family="serif">F<tspan baseline-shift="sub" font-size="10">P</tspan></text><text x="325.8" y="45.0" fill="#2f5bd3" font-size="14" font-style="italic" font-family="serif">F<tspan baseline-shift="sub" font-size="10">Q</tspan></text><line x1="60.0" y1="120.0" x2="286.3" y2="159.9" stroke="#1f8a4c" stroke-width="2.2" marker-end="url(#ah)"/><line x1="286.3" y1="159.9" x2="319.8" y2="-30.0" stroke="#1f8a4c" stroke-width="2.2" marker-end="url(#ah)"/><text x="177.2" y="132.0" fill="#1f8a4c" font-size="14" font-style="italic" font-family="serif">N<tspan baseline-shift="sub" font-size="10">c</tspan></text><text x="309.1" y="77.0" fill="#1f8a4c" font-size="14" font-style="italic" font-family="serif">F<tspan baseline-shift="sub" font-size="10">c</tspan></text><line x1="60.0" y1="120.0" x2="189.9" y2="195.0" stroke="#c0392b" stroke-width="2.2" marker-end="url(#ah)"/><line x1="189.9" y1="195.0" x2="319.8" y2="-30.0" stroke="#c0392b" stroke-width="2.2" marker-end="url(#ah)"/><text x="115.0" y="149.5" fill="#c0392b" font-size="14" font-style="italic" font-family="serif">F<tspan baseline-shift="sub" font-size="10">s</tspan></text><text x="262.9" y="86.5" fill="#c0392b" font-size="14" font-style="italic" font-family="serif">N<tspan baseline-shift="sub" font-size="10">s</tspan></text><line x1="60.0" y1="120.0" x2="319.8" y2="-30.0" stroke="currentColor" stroke-width="2.8" marker-end="url(#ah)"/><text x="198.9" y="53.5" fill="currentColor" font-size="14" font-style="italic" font-family="serif">R</text><circle cx="60" cy="120" r="3" fill="currentColor"/><text x="30" y="124" font-size="12" fill="currentColor">tool tip</text></svg>
+
+    <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:0">Merchant circle (schematic, $\alpha=10^\circ$, $\beta=40^\circ$, $\phi=30^\circ$). Each colour is one pair of components; every pair meets at a right angle on the circle.</p>
+    <div class="tip">Watch the subscript $c$. On the first Mechanics slide $F_C$ means <b>cutting</b> force and $F_f$ means feed force. On the Merchant slides the cutting force is $F_P$, the feed force is $F_Q$, and $F_c$ is the <b>friction</b> force on the rake face. Use whichever notation the exam question uses, and say what you mean.</div>
+  </div>
+  <div class="card">
+    <h3>Chip thickness ratio and shear angle</h3>
+    <div class="eq"><span class="lbl">Chip ratio (usually 0.2–0.5)</span>$$r = \frac{t}{t_c} = \frac{l_c}{l} = \frac{\sin\phi}{\cos(\phi-\alpha)} \lt 1$$</div>
+    <div class="eq"><span class="lbl">Shear angle from measured chip ratio</span>$$\tan\phi = \frac{r\cos\alpha}{1 - r\sin\alpha}$$</div>
+    <div class="eq"><span class="lbl">Chip thickness from weight (W mass, ρ density, l<sub>c</sub> chip length, b width)</span>$$t_c = \frac{W}{\rho\, l_c\, b}$$</div>
+    <div class="eq"><span class="lbl">Shear strain, chip and shear velocities</span>$$\gamma_s = \cot\phi + \tan(\phi-\alpha),\qquad V_c = rV,\qquad V_s = \frac{V\cos\alpha}{\cos(\phi-\alpha)}$$</div>
+  </div>
+  <div class="card">
+    <h3>Force components (Merchant circle)</h3>
+    <p>The resultant $R$ between tool and chip equals $R'$ between work and chip. Resolve it three ways: $F_P, F_Q$ (cutting, feed), $F_s, N_s$ (shear plane), $F_c, N_c$ (rake face). See the force glossary above for what each one means.</p>
+    <div class="eq"><span class="lbl">Rake face (friction)</span>$$F_c = F_P\sin\alpha + F_Q\cos\alpha,\qquad N_c = F_P\cos\alpha - F_Q\sin\alpha$$</div>
+    <div class="eq"><span class="lbl">Coefficient of friction</span>$$\mu = \tan\beta = \frac{F_c}{N_c} = \frac{F_Q + F_P\tan\alpha}{F_P - F_Q\tan\alpha}$$</div>
+    <div class="eq"><span class="lbl">Shear plane</span>$$F_s = F_P\cos\phi - F_Q\sin\phi,\qquad N_s = F_P\sin\phi + F_Q\cos\phi$$</div>
+    <div class="eq"><span class="lbl">Shear stress and shear plane area (w = width of cut)</span>$$\tau = \frac{F_s}{A_s},\qquad A_s = \frac{t\,w}{\sin\phi}$$</div>
+    <div class="eq"><span class="lbl">In terms of the resultant</span>$$F_P = R\cos(\beta-\alpha),\quad F_Q = R\sin(\beta-\alpha),\quad F_s = R\cos(\phi+\beta-\alpha)$$</div>
+    <div class="eq"><span class="lbl">Predict cutting force from material shear strength</span>$$F_P = \frac{\tau\, t\, w\,\cos(\beta-\alpha)}{\sin\phi\,\cos(\phi+\beta-\alpha)}$$</div>
+    <div class="eq"><span class="lbl">Power and specific cutting energy</span>$$P_c = F_P V,\qquad u = \frac{F_P}{t\,w}$$</div>
+    <div class="tip">Quick Merchant-circle facts: if $\beta = \alpha$ then $F_Q = 0$. If $\alpha = 0$ then $F_c = F_Q$, $N_c = F_P$ and $\mu = F_Q/F_P$. Less friction (smaller $\beta$) means a smaller $F_Q$ and a larger $\phi$.</div>
+  </div>
+  <div class="card">
+    <h3>Shear angle models</h3>
+    <div class="eq"><span class="lbl">Ernst–Merchant (minimum cutting energy, τ and β independent of φ)</span>$$2\phi + \beta - \alpha = 90^\circ \;\;\Longrightarrow\;\; \phi = 45^\circ + \frac{\alpha}{2} - \frac{\beta}{2}$$</div>
+    <div class="eq"><span class="lbl">Lee & Shaffer (resultant at 45° to the shear plane)</span>$$\phi - \alpha + \beta = 45^\circ \;\;\Longrightarrow\;\; \phi = 45^\circ + \alpha - \beta$$</div>
+    <ul>
+      <li><b>Paradox:</b> measured $\mu$ <b>rises</b> with rake angle. Explained by seizure: $\tau_c$ stays constant while normal stress $\sigma_c$ falls, so $\mu = \tau_c/\sigma_c$ rises. Geometrically (Lee–Shaffer), raising $\alpha$ raises $\phi$, lowers $R$ and tilts it so that $\beta$ grows.</li>
+      <li><b>Restricted contact tools</b> shorten the contact length, which raises $\phi$ and thins the chip, lowering forces. Downside: a weaker tool.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FRICTION ============ -->
+<section class="topic" id="friction">
+  <h2>Friction &amp; seizure <span class="tag">Friction</span></h2>
+  <div class="src">Classical (Amontons) friction vs seizure, and sticking/sliding on the rake face.</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Classical friction</h3>
+      <div class="eq">$$F_f = \mu F_N,\qquad \sigma_y = \frac{F_N}{A_r}$$</div>
+      <ul>
+        <li>$F_f \propto F_N$ and <b>independent of apparent area</b>.</li>
+        <li>Real contact area $A_r \ll A_a$ (under 1/100). Asperity tips yield until stress is back to $\sigma_y$ of the softer material.</li>
+        <li>Double $F_N$ and $A_r$ doubles, so $F_f$ doubles.</li>
+        <li>Increase $A_a$ and pressure falls, so $A_r$ stays the same.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Seizure</h3>
+      <div class="eq">$$A_r = A_a,\qquad F_f = k\,A_a$$</div>
+      <ul>
+        <li>At very high normal load the real area reaches the apparent area.</li>
+        <li>Friction = force to shear the weaker material over the whole interface ($k$ = its shear strength).</li>
+        <li>$F_f$ is <b>independent of $F_N$</b> and <b>proportional to $A_a$</b>. Exactly opposite to classical friction.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Friction in cutting</h3>
+    <ul>
+      <li>Rake-face normal stress can reach about $4\ \mathrm{GPa}$, so seizure happens over part of the contact.</li>
+      <li><b>Sticking zone</b> (near the edge): full contact, shear stress $\tau$ constant and independent of $\sigma$.</li>
+      <li><b>Sliding zone</b> (to the end of contact): $A_r/A_a \lt 1$, $\tau$ falls with $\sigma$, $\mu$ constant.</li>
+      <li>Sketch: $\sigma$ is maximum at the cutting edge and decays to zero at the end of contact. $\tau$ is flat across the sticking zone, then decreases to zero across the sliding zone.</li>
+      <li>Lubrication: hydrodynamic is impossible at these pressures; at best <b>boundary lubrication</b>. Lubricious coatings help.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ WEAR ============ -->
+<section class="topic" id="wear">
+  <h2>Tool wear &amp; tool life <span class="tag">Machining Ops 2</span></h2>
+  <div class="card">
+    <h3>Wear regions and criteria</h3>
+    <ul>
+      <li><b>Crater wear</b> (rake face): highest temperature near the middle of the contact length. Measured by crater depth $K_T$. Reduce with lubricants, low-affinity tool materials and low-friction, chemically stable coatings.</li>
+      <li><b>Flank wear</b> (flank face): mostly abrasion; measured by wear land width $VB$. <b>Notch wear</b> $VN$ at the end of the contact length.</li>
+    </ul>
+    <div class="eq"><span class="lbl">Common tool-life criteria (f in mm/rev)</span>$$VB = 0.3\ \mathrm{mm}\ \text{(uniform)},\qquad VB_{max} = 0.6\ \mathrm{mm}\ \text{(irregular)},\qquad K_T = 0.06 + 0.3f\ \mathrm{mm}\ \text{(carbide)}$$</div>
+    <ul>
+      <li>Wear curve: <b>initial</b>, <b>steady</b> (normal operating region), <b>accelerated</b> (avoid). Permissible wear $VB_C$ is at the 2nd/3rd transition.</li>
+      <li><b>Curve of maximum wear</b> beats a <b>line of equal wear</b>: a single wear level either underuses tools at some speeds or lets others enter stage 3 and fail catastrophically.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Wear mechanisms: causes and fixes</h3>
+    <table>
+      <tr><th>Mechanism</th><th>Main causes</th><th>Control</th></tr>
+      <tr><td>Abrasion</td><td>Hard particles (carbides, oxides, nitrides, Si in Al alloys), inclusions, very high speed</td><td>Lower speed, harder tool, more positive rake + chip breaker, larger clearance, laser-assisted machining</td></tr>
+      <tr><td>Diffusion</td><td>High temperature + chemical affinity</td><td>Right tool material (no diamond on ferrous), coolants, coatings</td></tr>
+      <tr><td>Adhesion / BUE</td><td>Adhesive work material (Al, low-C steel), very low speed and feed, poor lubrication</td><td>Higher speed and feed, flood coolant, lubricious coatings, positive rake, smoother edges</td></tr>
+      <tr><td>Oxidation / notch</td><td>Work-hardening material, low feed and depth, high temperature</td><td>Tougher grade, higher feed and depth, vary depth of cut, coolant</td></tr>
+      <tr><td>Fatigue (thermal/mech.)</td><td>Temperature swings, interrupted cuts</td><td>Higher speed (easy materials), coolant (hard materials), tougher grade</td></tr>
+      <tr><td>Chipping / fracture</td><td>Vibration, bad conditions, BUE, work hardening (e.g. Inconel), oxidation</td><td>Reduce vibration, tougher grade, larger lead angle, coating</td></tr>
+      <tr><td>Plastic deformation</td><td>Severe ploughing, large edge radius on soft materials</td><td>Higher feed and depth, sharper tool</td></tr>
+    </table>
+    <div class="tip">BUE consequences: abrasion, chipping, catastrophic failure, poor surface and dimensional errors.</div>
+  </div>
+</section>
+
+<!-- ============ SURFACE ============ -->
+<section class="topic" id="surface">
+  <h2>Surface integrity <span class="tag">Surface Integrity</span></h2>
+  <div class="card">
+    <h3>What it covers</h3>
+    <ul>
+      <li><b>Geometric:</b> surface finish and texture. <b>Physico-chemical sub-layer:</b> residual stress, phase transformation, microhardness change.</li>
+      <li>Most failures (wear, fatigue, corrosion) start at the surface.</li>
+      <li><b>Ideal roughness</b> comes from tool geometry and feed. <b>Natural roughness</b> (much larger) comes from BUE, chatter, machine inaccuracy, feed irregularity, material defects, chip damage, and tearing at low speed.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Ideal roughness with a nose radius</h3>
+    <div class="eq"><span class="lbl">Peak-to-valley height (f feed, r<sub>ε</sub> nose radius)</span>$$R_t = r_\varepsilon - \sqrt{r_\varepsilon^2 - \left(\tfrac{f}{2}\right)^2} \;\approx\; \frac{f^2}{8\,r_\varepsilon},\qquad R_a \approx \frac{R_t}{4} = \frac{f^2}{32\,r_\varepsilon}$$</div>
+    <ul>
+      <li>Feed has the biggest effect, but <b>too low</b> a feed causes ploughing and worse finish. Low speed causes BUE.</li>
+      <li>Reduce roughness without losing productivity: <b>larger nose radius</b>, or <b>wiper inserts</b> (a flat behind the nose burnishes the peaks, allowing higher feed for the same $R_a$).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Measurement</h3>
+    <ul>
+      <li><b>Roughness</b> (short wavelength, from feed/cutting), <b>waviness</b> (deflection, chatter), <b>form</b> (long period, wear and spindle errors). <b>Lay</b> = dominant direction; measure ⟂ to the lay.</li>
+      <li><b>Cut-off $\lambda_c$:</b> longest wavelength counted as roughness, acting like a sieve. <b>Too high:</b> waviness counted as roughness, so roughness is overstated. <b>Too low:</b> roughness looks artificially smooth and the waviness profile looks bumpy.</li>
+      <li><b>Sampling length</b> must exceed roughness spacing. <b>Evaluation length</b> = $5\times$ sampling length. If the part is too short, reduce the <b>evaluation length</b> (fewer samples), never the cut-off.</li>
+    </ul>
+    <div class="eq"><span class="lbl">Roughness parameters</span>$$R_a = \frac{1}{L}\int_0^L |z(x)|\,dx \approx \frac{1}{n}\sum_{i=1}^n |z_i|,\qquad R_q = \sqrt{\frac{1}{L}\int_0^L z^2\,dx}$$</div>
+    <div class="eq">$$R_z = \frac{1}{5}\Big[(R_1+R_3+R_5+R_7+R_9) - (R_2+R_4+R_6+R_8+R_{10})\Big]$$</div>
+    <ul>
+      <li>$R_a$ is common but can't tell peaks from valleys (different profiles share $R_a$, $R_q$).</li>
+      <li>$R_v$: deepest valley, sensitive to scratches (abrasion, high stress). $R_p$: highest peak (adhesion). $R_t$: max peak-to-valley, very sensitive to outliers. $R_z$: smooths outliers.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Sub-surface effects</h3>
+    <ul>
+      <li><b>Residual stress</b> remains with no external load. Sources: plastic deformation, thermal gradients (surface cools faster), oxide/defect formation, thermal expansion mismatch, phase change.</li>
+      <li>Phase change with a <b>volume increase</b> produces <b>compressive</b> residual stress (generally beneficial for fatigue).</li>
+      <li><b>Work hardening:</b> plastic deformation raises surface hardness and strength, lowers ductility. More ductile materials give a thicker cold-worked layer.</li>
+      <li><b>Max temperature</b> is on the rake face some distance from the edge: chip material there passes through both primary and secondary shear zones.</li>
+      <li><b>Cutting fluids:</b> at low speed (broaching, tapping, threading) <b>lubrication</b> matters, so use neat oils. At high speed (turning, milling) <b>cooling</b> matters, so use water-based emulsions.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PHASE ============ -->
+<section class="topic" id="phase">
+  <h2>Phase diagrams <span class="tag">Heat Treatment 1–2</span></h2>
+  <div class="card">
+    <h3>Definitions</h3>
+    <ul>
+      <li><b>Phase:</b> homogeneous region with uniform physical and chemical character. <b>Component:</b> pure metal or compound (e.g. Cu, Zn, Fe₃C).</li>
+      <li><b>Solvent</b> = majority element; <b>solute</b> = minority. <b>Solubility limit:</b> maximum solute that dissolves.</li>
+      <li><b>Liquidus:</b> above it, all liquid. <b>Solidus:</b> below it, all solid. <b>Solvus:</b> solid solubility limit line.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Reading a two-phase region</h3>
+    <ol>
+      <li>Locate the point (composition, temperature).</li>
+      <li>Draw a horizontal <b>tie line</b> to both phase boundaries. The ends give $C_L$ and $C_\alpha$.</li>
+      <li>Use the <b>lever rule</b> (the fraction of a phase uses the <i>opposite</i> arm).</li>
+    </ol>
+    <div class="eq">$$W_L = \frac{S}{R+S} = \frac{C_\alpha - C_0}{C_\alpha - C_L},\qquad W_\alpha = \frac{R}{R+S} = \frac{C_0 - C_L}{C_\alpha - C_L}$$</div>
+    <p>Example (Cu–Ni, 35 wt% Ni, 1250 °C): $C_L = 32$, $C_\alpha = 43$ wt% Ni, so $W_L = \frac{43-35}{43-32} = 0.73$ and $W_\alpha = 0.27$.</p>
+  </div>
+  <div class="card">
+    <h3>Binary eutectic (Pb–Sn)</h3>
+    <ul>
+      <li>Eutectic point: $61.9$ wt% Sn at $183\,{}^\circ\mathrm{C}$; $L \rightarrow \alpha + \beta$. Lowest melting point in the system, so good for casting/solder.</li>
+      <li>0–2 wt% Sn: single-phase α, no change on cooling.</li>
+      <li>2–18.3 wt% Sn: α first, then β precipitates when the solvus is crossed.</li>
+      <li>Eutectic composition: <b>lamellar</b> α/β structure.</li>
+      <li>18.3–61.9 wt% Sn: <b>primary α</b> plus eutectic structure (eutectic α + β).</li>
+    </ul>
+    <table>
+      <tr><th>Three-phase reaction</th><th>Form</th><th>Fe–C example</th></tr>
+      <tr><td>Eutectic</td><td>$L \rightarrow \alpha + \beta$</td><td>$L \rightarrow \gamma + \mathrm{Fe_3C}$ at $1147\,{}^\circ\mathrm{C}$</td></tr>
+      <tr><td>Eutectoid</td><td>$\gamma \rightarrow \alpha + \beta$ (solid → two solids)</td><td>$\gamma \rightarrow \alpha + \mathrm{Fe_3C}$ at $727\,{}^\circ\mathrm{C}$</td></tr>
+      <tr><td>Peritectic</td><td>$\delta + L \rightarrow \gamma$</td><td>at $1493\,{}^\circ\mathrm{C}$</td></tr>
+    </table>
+    <ul><li><b>Intermetallic compounds</b> appear as vertical lines (Mg₂Pb, Fe₃C at 6.7 wt% C). Terminal vs intermediate solid solutions (Cu–Zn has 2 terminal + 4 intermediate).</li></ul>
+  </div>
+</section>
+
+<!-- ============ FE-C ============ -->
+<section class="topic" id="fec">
+  <h2>Fe–C system &amp; steels <span class="tag">Heat Treatment 2</span></h2>
+  <div class="card">
+    <h3>Key numbers to memorise</h3>
+    <table>
+      <tr><th>Item</th><th>Value</th></tr>
+      <tr><td>Pure Fe melting point</td><td>$1538\,{}^\circ\mathrm{C}$</td></tr>
+      <tr><td>Pure Fe solid phases</td><td>α-ferrite (BCC) → γ-austenite (FCC) at $912\,{}^\circ\mathrm{C}$ → δ-ferrite (BCC) at $1394\,{}^\circ\mathrm{C}$</td></tr>
+      <tr><td>Cementite Fe₃C</td><td>$6.7$ wt% C, hard and brittle, metastable; melts about $1227\,{}^\circ\mathrm{C}$</td></tr>
+      <tr><td>Eutectic</td><td>$4.30$ wt% C, $1147\,{}^\circ\mathrm{C}$</td></tr>
+      <tr><td>Eutectoid</td><td>$0.76$ wt% C, $727\,{}^\circ\mathrm{C}$ → pearlite</td></tr>
+      <tr><td>Max C in α-ferrite</td><td>$0.022$ wt% at $727\,{}^\circ\mathrm{C}$; magnetic below $768\,{}^\circ\mathrm{C}$</td></tr>
+      <tr><td>Max C in austenite</td><td>$2.14$ wt% at $1147\,{}^\circ\mathrm{C}$</td></tr>
+      <tr><td>Steels</td><td>$0.008$–$2.14$ wt% C. Hypoeutectoid &lt; 0.76; eutectoid = 0.76; hypereutectoid 0.76–2.14</td></tr>
+      <tr><td>Cast irons</td><td>$2.14$–$6.7$ wt% C (typically 3–4.5)</td></tr>
+    </table>
+    <div class="tip">Why cast irons sit near 4.3–4.5 wt% C: close to the eutectic, so they have the lowest melting temperature and best fluidity, making them easy and cheap to cast.</div>
+  </div>
+  <div class="card">
+    <h3>Slow-cooling microstructures</h3>
+    <ul>
+      <li><b>Eutectoid (0.76 % C):</b> 100 % <b>pearlite</b> (alternating ferrite + cementite lamellae).</li>
+      <li><b>Hypoeutectoid:</b> <b>proeutectoid ferrite</b> nucleates at austenite grain boundaries, then the rest becomes pearlite.</li>
+      <li><b>Hypereutectoid:</b> <b>proeutectoid cementite</b> at grain boundaries, then pearlite.</li>
+      <li>Fast cooling gives non-equilibrium products: fine/very fine pearlite, or <b>martensite</b> (not on the phase diagram).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ HEAT ============ -->
+<section class="topic" id="heat">
+  <h2>Heat treatment <span class="tag">Heat Treatment 3</span></h2>
+  <div class="card">
+    <h3>Steel heat treatments</h3>
+    <table>
+      <tr><th>Process</th><th>Heat to</th><th>Cool</th><th>Result</th></tr>
+      <tr><td>Full annealing</td><td>$\sim 50\,{}^\circ\mathrm{C}$ above $A_3$ (hypo) or $A_1$ (hyper)</td><td>Furnace (slow, uniform)</td><td>Coarse pearlite + proeutectoid phase; soft, ductile, uniform through section</td></tr>
+      <tr><td>Normalizing</td><td>$\ge 55\,{}^\circ\mathrm{C}$ above $A_3$ or $A_{cm}$ (always fully austenite)</td><td>Air</td><td>Fine pearlite, refined grains; harder/tougher than annealed, surface ≠ core, cheaper</td></tr>
+      <tr><td>Quenching</td><td>Fully austenitize</td><td>Water or oil</td><td>Martensite; very hard but brittle</td></tr>
+      <tr><td>Tempering</td><td>$450$–$650\,{}^\circ\mathrm{C}$ (below eutectoid), quenched part</td><td>—</td><td>Tempered martensite (fine cementite in ferrite); tougher and more ductile</td></tr>
+      <tr><td>Spheroidizing</td><td>Just below $A_1$ for a long time, or cycle ±50 °C around $A_1$</td><td>Very slow</td><td>Spheroidite; maximum softness and machinability; cracks deflect and slow down</td></tr>
+      <tr><td>Stress relief</td><td>Below critical temperatures</td><td>Controlled</td><td>Removes residual stresses from welding, casting, machining</td></tr>
+    </table>
+    <ul>
+      <li>Annealing stages: <b>heat → soak → cool</b>.</li>
+      <li>Below about 0.4 % C, full annealing and normalizing give similar properties. Choose annealing when a homogeneous microstructure matters.</li>
+      <li><b>Martensite:</b> diffusionless, nearly instantaneous transformation; BCT, needle/plate-like; retained austenite may appear. More carbon means martensite forms more readily.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Precipitation (age) hardening</h3>
+    <ol>
+      <li><b>Solution treat:</b> heat into the single-phase region (e.g. Al–3 % Cu) and homogenize.</li>
+      <li><b>Quench:</b> forms a supersaturated solid solution.</li>
+      <li><b>Age:</b> fine precipitates form over time (natural or artificial), pinning dislocations and raising strength.</li>
+    </ol>
+    <p>Examples: Al–Cu, Cu–Be, Cu–Sn, Mg–Al. Needs two phases at room temperature and one phase at high temperature.</p>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section class="topic" id="practice">
+  <h2>Practice questions <span class="tag">With solutions</span></h2>
+  <div class="src">From the sample questions, quizzes, extra questions and Assignment 2. Mark each one "Got it" to track progress (saved in your browser).</div>
+  <div id="qlist"></div>
+</section>
+
+<footer>
+  Built from the MECHENG 3C03 notes. Phase-diagram readings (Sn–Pb, Cu–Ag) are approximate values read from the standard Callister diagrams; check them against the diagrams supplied in your exam.
+</footer>
+</main>
+</div>
+<button class="menu-btn" id="menu">☰ Topics</button>
+
+<script>
+const Q = [
+// ---------- Geometry ----------
+{t:"Geometry", q:"Use sketches to show how a positive side cutting edge angle $C_s$ can be advantageous. Give three advantages.",
+ a:`<ul><li>First contact is away from the tool tip, so the <b>tip is protected</b>.</li>
+ <li>Uncut chip thickness drops, $t = f\\cos C_s$, so <b>forces</b> per unit length and <b>tool wear</b> are lower.</li>
+ <li>For a given chip load a <b>higher feed</b> is allowed, giving <b>higher productivity</b>.</li></ul>`},
+{t:"Geometry", q:"JC constants: Material 1: $A=460$ MPa, $B=322$ MPa, $n=0.198$, $C=0.002$. Material 2: $A=1092$ MPa, $B=900$ MPa, $n=0.91$, $C=0.01$. Positive or negative rake for each?",
+ a:`<p><b>Positive rake for both.</b></p><p>Material 1 has low yield strength, low strain hardening and low strain-rate sensitivity, so it is easy to machine and tip protection from a negative rake is unnecessary.</p><p>Material 2 is strong and work-hardens rapidly (high $n$). A positive rake limits plastic deformation, lowers forces and minimises further hardening.</p>`},
+{t:"Geometry", q:"Which of these can increase the shear angle? (a) negative side cutting edge angle, (b) positive side cutting edge angle, (c) negative side rake, (d) positive back rake.",
+ a:`<p><b>(b) Positive side cutting edge angle.</b> It reduces the uncut chip thickness ($t = f\\cos C_s$), which goes with a thinner chip and a higher shear angle.</p>`},
+{t:"Geometry", q:"What happens if the uncut chip thickness is smaller than the tool edge radius? How do you fix it?",
+ a:`<p>The tool <b>rubs and ploughs</b> instead of cutting: material is pushed aside, giving severe wear, possible plastic deformation of the tool tip, poor surface finish with smeared material on the feed marks, and wasted energy. Fix by <b>increasing feed/depth</b> or using a <b>sharper tool</b> with a smaller edge radius.</p>`},
+{t:"Operations", q:"Why is down milling usually preferred over up milling, and when is up milling preferred?",
+ a:`<p>In down milling the chip starts at maximum thickness, so ploughing is minimised (better tool life and finish), and the force pushes the work onto the table. Up milling starts at zero thickness (ploughing) and tends to lift the work. Up milling is preferred when the <b>outer surface is hardened</b> (e.g. scale), since the tooth enters from underneath.</p>`},
+{t:"Operations", q:"In broaching, where does the feed come from?",
+ a:`<p>The feed is <b>built into the tool</b>: successive teeth increase in height, so a single pass of the broach removes the full depth. The machine provides only the primary motion.</p>`},
+// ---------- Mechanics ----------
+{t:"Mechanics", q:"Using the Merchant diagram, what is the feed force when the friction angle equals the rake angle ($\\beta = \\alpha$)?",
+ a:`$$F_Q = R\\sin(\\beta - \\alpha) = R\\sin 0 = 0$$<p>The resultant lies along the cutting direction, so the <b>feed force is zero</b> and $F_P = R$.</p>`},
+{t:"Mechanics", q:"Using the Merchant diagram, find the feed force and coefficient of friction when the rake angle is zero.",
+ a:`<p>With $\\alpha = 0$ the rake face is perpendicular to the cutting velocity, so the friction force is along the feed direction and the normal force is along the cutting direction:</p>$$F_c = F_Q,\\qquad N_c = F_P,\\qquad \\mu = \\tan\\beta = \\frac{F_Q}{F_P},\\qquad F_Q = F_P\\tan\\beta$$`},
+{t:"Mechanics", q:"Using the Merchant circle, show how reducing friction (lubrication) changes the feed force.",
+ a:`<p>$F_Q = R\\sin(\\beta-\\alpha)$. Lower friction means a smaller $\\beta$, so the resultant rotates toward the cutting direction and $F_Q$ <b>drops</b>. Also by Merchant $\\phi = 45^\\circ + \\alpha/2 - \\beta/2$ rises, the shear plane area shrinks, and $R$ itself decreases, so both force components fall.</p>`},
+{t:"Mechanics", q:"Mild steel is cut at $V = 320$ m/min with rake angle $10^\\circ$, width of cut $2$ mm, uncut chip thickness $0.2$ mm, $\\mu = 0.4$, shear strength $430$ MPa. Using Lee & Shaffer ($\\phi - \\alpha + \\beta = 45^\\circ$), estimate the cutting and thrust forces.",
+ a:`$$\\beta = \\tan^{-1}0.4 = 21.80^\\circ,\\qquad \\phi = 45^\\circ + 10^\\circ - 21.80^\\circ = 33.20^\\circ$$
+ $$A_s = \\frac{t w}{\\sin\\phi} = \\frac{0.2 \\times 2}{\\sin 33.20^\\circ} = 0.731\\ \\mathrm{mm^2},\\qquad F_s = \\tau A_s = 430 \\times 0.731 = 314\\ \\mathrm{N}$$
+ $$R = \\frac{F_s}{\\cos(\\phi + \\beta - \\alpha)} = \\frac{314}{\\cos 45^\\circ} = 444\\ \\mathrm{N}$$
+ $$F_P = R\\cos(\\beta-\\alpha) = 444\\cos 11.80^\\circ \\approx 435\\ \\mathrm{N},\\qquad F_Q = R\\sin(\\beta-\\alpha) \\approx 91\\ \\mathrm{N}$$`},
+{t:"Mechanics", q:"Orthogonal cut: shear strength $345$ MPa, rake $20^\\circ$, uncut chip thickness $0.381$ mm, width $3.81$ mm, chip ratio $0.50$. Find the shear angle and shear force. (Original problem was in imperial units; converted here.)",
+ a:`$$\\tan\\phi = \\frac{0.5\\cos 20^\\circ}{1 - 0.5\\sin 20^\\circ} = 0.5667 \\;\\Rightarrow\\; \\phi = 29.5^\\circ$$
+ $$A_s = \\frac{0.381 \\times 3.81}{\\sin 29.5^\\circ} = 2.94\\ \\mathrm{mm^2},\\qquad F_s = 345 \\times 2.94 \\approx 1015\\ \\mathrm{N}$$`},
+{t:"Mechanics", q:"$F_P = 1470$ N, $F_Q = 1589$ N, rake $5^\\circ$, width $5.0$ mm, $t = 0.6$ mm, $r = 0.38$. Find (a) the shear strength and (b) the coefficient of friction.",
+ a:`$$\\phi = \\tan^{-1}\\frac{0.38\\cos5^\\circ}{1 - 0.38\\sin5^\\circ} = 21.38^\\circ$$
+ $$F_s = 1470\\cos21.38^\\circ - 1589\\sin21.38^\\circ = 789\\ \\mathrm{N},\\qquad A_s = \\frac{0.6 \\times 5.0}{\\sin21.38^\\circ} = 8.23\\ \\mathrm{mm^2}$$
+ $$\\text{(a)}\\ \\tau = \\frac{789}{8.23} = 95.9\\ \\mathrm{MPa}$$
+ $$\\text{(b)}\\ \\beta = 90^\\circ + \\alpha - 2\\phi = 52.24^\\circ,\\qquad \\mu = \\tan52.24^\\circ = 1.29$$
+ <p>Check with forces directly: $\\mu = \\dfrac{F_Q + F_P\\tan\\alpha}{F_P - F_Q\\tan\\alpha} = \\dfrac{1589 + 128.6}{1470 - 139.0} = 1.29$ ✓</p>`},
+{t:"Mechanics", q:"Rake $= -5^\\circ$, $t = 0.2$ mm, width $4.0$ mm, $r = 0.4$. Find (a) chip thickness, (b) shear angle, (c) friction angle (Merchant), (d) coefficient of friction.",
+ a:`$$\\text{(a)}\\ t_c = \\frac{t}{r} = \\frac{0.2}{0.4} = 0.5\\ \\mathrm{mm}$$
+ $$\\text{(b)}\\ \\phi = \\tan^{-1}\\frac{0.4\\cos(-5^\\circ)}{1 - 0.4\\sin(-5^\\circ)} = \\tan^{-1}0.3851 = 21.1^\\circ$$
+ $$\\text{(c)}\\ \\beta = 90^\\circ + (-5^\\circ) - 2(21.1^\\circ) = 42.9^\\circ\\qquad \\text{(d)}\\ \\mu = \\tan42.9^\\circ = 0.93$$`},
+{t:"Mechanics", q:"Rake $25^\\circ$, $\\mu = 0.2$. Find the percentage increase in chip thickness when friction is doubled (Merchant).",
+ a:`<p>Use $\\phi = 45^\\circ + \\alpha/2 - \\beta/2$ and $t_c = t\\,\\dfrac{\\cos(\\phi-\\alpha)}{\\sin\\phi}$.</p>
+ $$\\mu=0.2:\\ \\beta = 11.31^\\circ,\\ \\phi_1 = 51.85^\\circ,\\ \\frac{t_{c1}}{t} = \\frac{\\cos26.85^\\circ}{\\sin51.85^\\circ} = 1.135$$
+ $$\\mu=0.4:\\ \\beta = 21.80^\\circ,\\ \\phi_2 = 46.60^\\circ,\\ \\frac{t_{c2}}{t} = \\frac{\\cos21.60^\\circ}{\\sin46.60^\\circ} = 1.280$$
+ $$\\frac{t_{c2}}{t_{c1}} - 1 = \\frac{1.280}{1.135} - 1 \\approx 12.8\\,\\%\\ \\text{increase}$$`},
+{t:"Mechanics", q:"Rake $5^\\circ$, uncut chip thickness $1$ mm, chip thickness $3$ mm. What is the chip thickness if the rake is increased to $15^\\circ$ (Merchant holds, same friction)?",
+ a:`$$r = \\tfrac{1}{3},\\quad \\phi_1 = \\tan^{-1}\\frac{(1/3)\\cos5^\\circ}{1-(1/3)\\sin5^\\circ} = 18.88^\\circ$$
+ $$\\beta = 90^\\circ + \\alpha - 2\\phi_1 = 90 + 5 - 37.76 = 57.24^\\circ$$
+ $$\\phi_2 = 45^\\circ + \\frac{15^\\circ}{2} - \\frac{57.24^\\circ}{2} = 23.88^\\circ$$
+ $$t_c = t\\,\\frac{\\cos(\\phi_2-\\alpha)}{\\sin\\phi_2} = 1 \\times \\frac{\\cos8.88^\\circ}{\\sin23.88^\\circ} \\approx 2.44\\ \\mathrm{mm}$$`},
+{t:"Mechanics", q:"Rake $20^\\circ$, friction angle $35^\\circ$. Find the percentage change in chip thickness when the friction angle becomes $50^\\circ$ (use the experimental $\\phi$–$\\beta$ chart).",
+ a:`<p>From the course chart: $\\beta = 35^\\circ \\Rightarrow \\phi \\approx 25^\\circ$; $\\beta = 50^\\circ \\Rightarrow \\phi \\approx 15^\\circ$. With $t$ and $\\alpha$ constant:</p>
+ $$\\frac{t_{c2}}{t_{c1}} = \\frac{\\cos(15^\\circ - 20^\\circ)/\\sin15^\\circ}{\\cos(25^\\circ-20^\\circ)/\\sin25^\\circ} = \\frac{\\sin25^\\circ}{\\sin15^\\circ} \\approx 1.63$$
+ <p>So the chip gets roughly <b>60 % thicker</b>. (Merchant's equation instead of the chart gives about 26 %, so use whichever the question asks for.)</p>`},
+{t:"Mechanics", q:"Why does the measured tool–chip coefficient of friction increase with rake angle, which seems paradoxical?",
+ a:`<p>Under <b>seizure</b> the shear stress $\\tau_c$ on the rake face is constant (independent of normal stress). A larger rake angle lowers the normal stress $\\sigma_c$, so $\\mu = \\tau_c/\\sigma_c$ rises. Geometrically (Lee–Shaffer), raising $\\alpha$ increases $\\phi$, reduces $R$, and resolving $R$ on the rake face gives a larger $\\beta$.</p>`},
+// ---------- Friction ----------
+{t:"Friction", q:"Normal force is doubled and contact area halved. Under <b>classical</b> friction, the friction force is: (a) doubled, (b) quadrupled, (c) halved, (d) unchanged?",
+ a:`<p><b>(a) Doubled.</b> Classical friction: $F_f = \\mu F_N$, independent of apparent area.</p>`},
+{t:"Friction", q:"Normal force is doubled and contact area halved. Under <b>seizure</b>, the friction force is: (a) doubled, (b) quadrupled, (c) halved, (d) unchanged?",
+ a:`<p><b>(c) Halved.</b> Under seizure $F_f = k A_a$: independent of normal force, proportional to apparent area.</p>`},
+{t:"Friction", q:"After lowering the normal force to reduce friction, the friction force actually increased. Why?",
+ a:`<p>Classical friction no longer applies: the contact is in <b>seizure</b>. Friction is then controlled by the <b>apparent contact area</b>, not the normal force, so an increase in apparent area raises friction despite the lower load.</p>`},
+{t:"Friction", q:"Sketch the normal stress $\\sigma$ and shear stress $\\tau$ along the tool–chip contact length and label the friction zones.",
+ a:`<ul><li>$\\sigma$: maximum at the cutting edge, decreasing to zero at the end of contact.</li>
+ <li><b>Sticking zone</b> (near the edge): $\\tau$ is constant (= shear strength of chip material), independent of $\\sigma$; $A_r = A_a$.</li>
+ <li><b>Sliding zone</b> (rest of contact): $\\tau$ falls along with $\\sigma$, $\\mu$ constant, $A_r/A_a \lt 1$; $\\tau \\to 0$ at the end of contact.</li></ul>`},
+// ---------- Wear ----------
+{t:"Wear", q:"Why is the curve of maximum wear a better tool-failure criterion than a line of equal wear?",
+ a:`<p>A single wear level suits only one speed. At high speed it may stop the tool just before stage 3, but at lower speeds the same level lets the tool enter <b>accelerated wear</b> or fail catastrophically. A lower line prevents failure but <b>discards tools still in steady wear</b> (underuse). The curve of maximum wear stops each tool at its own stage-2/3 transition.</p>`},
+{t:"Wear", q:"An aluminium part machined at low speed and feed shows built-up edge. Give causes and three remedies.",
+ a:`<p>Causes: adhesive work material, very low speed and feed, poor lubrication. Remedies: <b>raise speed and feed</b>, <b>flood lubrication</b>, <b>lubricious coatings</b>, more positive rake with chip breaker, smoother cutting edges.</p>`},
+{t:"Wear", q:"Where is crater wear deepest, and how can it be reduced?",
+ a:`<p>Near the <b>middle of the tool–chip contact length</b> on the rake face, where temperature is highest. Reduce it with lubricants, tool materials with low chemical affinity to the workpiece, and low-friction, chemically stable coatings.</p>`},
+// ---------- Surface ----------
+{t:"Surface", q:"Measured roughness is unreasonably low and the waviness profile looks bumpy, like a roughness profile. What went wrong?",
+ a:`<p>The <b>cut-off length $\\lambda_c$ is too low</b>. Only very short wavelengths count as roughness; the rest are filtered into waviness, so roughness is understated and waviness looks bumpy.</p>`},
+{t:"Surface", q:"The part is too small for the full evaluation length. Which length do you reduce: cut-off, sampling or evaluation?",
+ a:`<p><b>Evaluation length.</b> Standard is $5\\times$ sampling length; using fewer samples is acceptable. Changing the cut-off or sampling length changes how roughness is separated from waviness and compromises accuracy.</p>`},
+{t:"Surface", q:"Give two ways to reduce roughness without sacrificing productivity.",
+ a:`<ol><li><b>Larger nose radius:</b> $R_t \\approx \\dfrac{f^2}{8r_\\varepsilon}$, so roughness falls as $r_\\varepsilon$ rises.</li>
+ <li><b>Wiper inserts:</b> a flat behind the nose burnishes peaks, allowing a higher feed at the same $R_a$.</li></ol>`},
+{t:"Surface", q:"Turning with $f = 0.2$ mm/rev and nose radius $r_\\varepsilon = 0.8$ mm. Estimate ideal $R_t$ and $R_a$.",
+ a:`$$R_t \\approx \\frac{f^2}{8r_\\varepsilon} = \\frac{0.2^2}{8 \\times 0.8} = 6.25\\times10^{-3}\\ \\mathrm{mm} = 6.25\\ \\mu\\mathrm{m}$$
+ $$R_a \\approx \\frac{R_t}{4} \\approx 1.56\\ \\mu\\mathrm{m}$$<p>Real (natural) roughness will be higher.</p>`},
+{t:"Surface", q:"Why is the maximum cutting temperature on the rake face some distance from the cutting edge?",
+ a:`<p>Chip material at that location has been heated in <b>both</b> the primary shear zone and the secondary (rake-face friction) zone. Material passing only through the primary zone, or staying in the workpiece, receives less heat.</p>`},
+// ---------- Phase / Heat ----------
+{t:"Phase", q:"40 wt% Sn–60 wt% Pb at $150\\,{}^\\circ\\mathrm{C}$: (a) which phases, (b) compositions, (c) mass fractions?",
+ a:`<p>(a) $\\alpha + \\beta$. (b) From the tie line: $C_\\alpha \\approx 11$ wt% Sn, $C_\\beta \\approx 98$ wt% Sn.</p>
+ $$\\text{(c)}\\ W_\\alpha = \\frac{C_\\beta - C_0}{C_\\beta - C_\\alpha} = \\frac{98 - 40}{98 - 11} = 0.67,\\qquad W_\\beta = \\frac{40 - 11}{98 - 11} = 0.33$$`},
+{t:"Phase", q:"Can a Cu–Ni alloy at equilibrium have a liquid of 20 wt% Ni and an α phase of 30 wt% Ni? If so, at what temperature?",
+ a:`<p><b>Yes.</b> A single tie line in the $\\alpha + L$ region at about $1200\\,{}^\\circ\\mathrm{C}$ intersects the liquidus at 20 wt% Ni and the solidus at 30 wt% Ni.</p>`},
+{t:"Phase", q:"55 wt% Ag–45 wt% Cu at $775\\,{}^\\circ\\mathrm{C}$: compositions and mass fractions of α and β?",
+ a:`<p>Just below the eutectic ($779\\,{}^\\circ\\mathrm{C}$), so $\\alpha + \\beta$. Tie line: $C_\\alpha \\approx 8$ wt% Ag, $C_\\beta \\approx 91$ wt% Ag.</p>
+ $$W_\\alpha = \\frac{91 - 55}{91 - 8} \\approx 0.43,\\qquad W_\\beta = \\frac{55 - 8}{91 - 8} \\approx 0.57$$<p>(Read the exact boundaries from the diagram you're given.)</p>`},
+{t:"Fe–C", q:"Fe–Fe₃C diagram: melting point of pure Fe; its solid phases; eutectic and eutectoid points; composition ranges of steels and cast iron.",
+ a:`<ul><li>Pure Fe melts at $1538\\,{}^\\circ\\mathrm{C}$.</li>
+ <li>Three solid phases: α-ferrite (BCC, to $912\\,{}^\\circ\\mathrm{C}$), γ-austenite (FCC, $912$–$1394\\,{}^\\circ\\mathrm{C}$), δ-ferrite (BCC, $1394$–$1538\\,{}^\\circ\\mathrm{C}$).</li>
+ <li>Cementite: $6.7$ wt% C, melts about $1227\\,{}^\\circ\\mathrm{C}$.</li>
+ <li>Eutectic: $4.30$ wt% C at $1147\\,{}^\\circ\\mathrm{C}$. Eutectoid: $0.76$ wt% C at $727\\,{}^\\circ\\mathrm{C}$.</li>
+ <li>Eutectoid steel 0.76 %; hypoeutectoid 0.008–0.76 %; hypereutectoid 0.76–2.14 %; cast iron 2.14–6.7 %.</li></ul>`},
+{t:"Fe–C", q:"Why are cast irons typically made close to 4.5 wt% carbon?",
+ a:`<p>They sit near the <b>eutectic</b> (4.3 wt% C), which has the <b>lowest melting temperature</b> in the Fe–C system. This means lower energy, good fluidity and easy casting.</p>`},
+{t:"Fe–C", q:"Describe the slow-cooled microstructure of a hypoeutectoid steel and of a hypereutectoid steel.",
+ a:`<p><b>Hypo:</b> proeutectoid <b>ferrite</b> forms at austenite grain boundaries between $A_3$ and $727\\,{}^\\circ\\mathrm{C}$; remaining austenite becomes <b>pearlite</b>.</p><p><b>Hyper:</b> proeutectoid <b>cementite</b> forms at grain boundaries above $727\\,{}^\\circ\\mathrm{C}$; remaining austenite becomes pearlite.</p>`},
+{t:"Heat", q:"Describe full annealing, normalizing, quenching and tempering, with the final microstructure of each.",
+ a:`<ul><li><b>Full annealing:</b> heat about $50\\,{}^\\circ\\mathrm{C}$ above $A_3$ (hypo) or $A_1$ (hyper), equilibrate, <b>furnace cool</b>. Coarse pearlite.</li>
+ <li><b>Normalizing:</b> heat at least $55\\,{}^\\circ\\mathrm{C}$ above $A_3$ (hypo) or $A_{cm}$ (hyper) to full austenite, <b>air cool</b>. Fine pearlite.</li>
+ <li><b>Quenching:</b> fully austenitize, quench in water or oil. Martensite.</li>
+ <li><b>Tempering:</b> reheat martensite to $450$–$650\\,{}^\\circ\\mathrm{C}$ for the time needed. Tempered martensite.</li></ul>`},
+{t:"Heat", q:"Compare full annealing and normalizing: cost, uniformity and properties.",
+ a:`<p>Normalizing cools faster (air), so it gives finer pearlite, higher hardness and strength, and is <b>cheaper</b> (no furnace time), but surface and core differ. Full annealing gives a <b>uniform</b> microstructure through the section and is preferred when homogeneity matters. Below about 0.4 % C, properties are similar.</p>`},
+{t:"Heat", q:"Why would you spheroidize a medium/high-carbon steel, and how?",
+ a:`<p>Coarse pearlite is too hard to machine or form. Spheroidite gives <b>maximum softness and ductility</b>, and cracks must keep changing direction, so growth is delayed. Methods: hold just below $A_1$ for a long time; heat just above $A_1$ then cool very slowly or hold just below; or cycle within ±50 °C of $A_1$.</p>`},
+{t:"Heat", q:"Explain the three steps of precipitation (age) hardening.",
+ a:`<ol><li><b>Solution treatment:</b> heat into the single-phase region and homogenize.</li>
+ <li><b>Quench:</b> creates a supersaturated solid solution.</li>
+ <li><b>Aging:</b> fine second-phase precipitates form over time, pinning dislocations so strength and hardness rise.</li></ol>`},
+];
+
+const list = document.getElementById('qlist');
+const KEY = '3c03-known';
+let known = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+Q.forEach((x,i)=>{
+  const el = document.createElement('div');
+  el.className='q'; el.dataset.id=i;
+  el.innerHTML = `<div class="qhead"><div class="num">${i+1}</div><div class="qtext">${x.q}<div class="meta">${x.t}</div></div><button class="known-btn">Got it</button></div>
+  <details><summary>Show answer</summary><div class="ans">${x.a}</div></details>`;
+  if(known.has(i)) el.classList.add('known');
+  el.querySelector('.known-btn').onclick=()=>{
+    known.has(i)?known.delete(i):known.add(i);
+    el.classList.toggle('known');
+    localStorage.setItem(KEY, JSON.stringify([...known])); updateProgress();
+  };
+  list.appendChild(el);
+});
+function updateProgress(){
+  document.getElementById('pcount').textContent=known.size;
+  document.getElementById('ptotal').textContent=Q.length;
+  document.getElementById('pbar').style.width=(100*known.size/Q.length)+'%';
+}
+updateProgress();
+document.getElementById('expand').onclick=()=>document.querySelectorAll('.q details').forEach(d=>d.open=true);
+document.getElementById('collapse').onclick=()=>document.querySelectorAll('.q details').forEach(d=>d.open=false);
+document.getElementById('reset').onclick=()=>{known.clear();localStorage.removeItem(KEY);document.querySelectorAll('.q').forEach(q=>q.classList.remove('known'));updateProgress();};
+document.getElementById('search').addEventListener('input',e=>{
+  const s=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.card,.q').forEach(c=>c.classList.toggle('hidden', s && !c.textContent.toLowerCase().includes(s)));
+});
+const side=document.getElementById('side');
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+side.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>side.classList.remove('open')));
+const links=[...side.querySelectorAll('a')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section.topic').forEach(s=>obs.observe(s));
+document.addEventListener('DOMContentLoaded',()=>{
+  renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+});
+</script>
+</body>
+</html>
