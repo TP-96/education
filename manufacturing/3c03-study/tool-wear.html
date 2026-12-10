@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<title>3C03 Tool Wear Question Set</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --paper:#fbfaf7;--ink:#1f1f1f;--soft:#4a4a4a;--muted:#77756f;--rule:#e4e1da;--rule-strong:#cfcbc2;
+  --accent:#1f4f99;--accent-faint:#eef2f8;--good:#2d6a3e;--bad:#a1322a;
+  --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+html[data-theme="dark"]{
+  --paper:#161616;--ink:#e6e3dc;--soft:#c2beb5;--muted:#8d897f;--rule:#2b2a27;--rule-strong:#3c3a36;
+  --accent:#9db7e6;--accent-faint:#1d2230;--good:#8cc59b;--bad:#e59a8f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.label{font:600 11px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+button,.btn{font:500 13px/1 var(--sans);color:var(--soft);background:none;border:1px solid var(--rule-strong);border-radius:3px;padding:7px 11px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle{border:none;padding:4px 0;color:var(--muted)}
+.theme-toggle:hover{color:var(--ink)}
+.katex{font-size:1.05em}
+::selection{background:var(--accent-faint)}
+.wrap{max-width:760px;margin:0 auto;padding:48px 22px 100px}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top a{font:500 13px/1 var(--sans);text-decoration:none}
+h1{font-size:2.3rem;margin:18px 0 8px}
+.intro{color:var(--soft);margin:0 0 20px}
+.actions{display:flex;gap:8px;margin:0 0 8px}
+h2{font-size:1.3rem;margin:56px 0 4px;padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
+.q{display:flex;gap:18px;padding:22px 0 10px;border-bottom:1px solid var(--rule)}
+.qn{flex:none;width:24px;font:600 13px/1.9 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.qb{flex:1;min-width:0}
+.qb p{margin:6px 0}
+.kind{font:600 11px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.qb ol{margin:6px 0;padding-left:24px}
+summary{cursor:pointer;padding:8px 0 10px;color:var(--accent);font:500 13px/1 var(--sans);list-style:none;display:inline-block}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +"}
+details[open] summary::after{content:" −"}
+.ans{border-left:2px solid var(--rule-strong);padding:2px 0 6px 16px;margin-bottom:10px;color:var(--soft)}
+.ans b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--rule);padding:7px 12px 7px 0;text-align:left;vertical-align:top}
+th{font:600 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom-color:var(--rule-strong)}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+.tip{border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin:40px 0 0;color:var(--soft);font-style:italic}
+.tip b{font-style:normal;color:var(--ink)}
+@media print{.actions,.theme-toggle{display:none}details>*{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">← Study guide</a><button class="theme-toggle">Dark mode</button></div>
+  <h1>Tool wear question set</h1>
+  <p class="intro">18 exam-style questions from Machining Operations 2 (tool wear and tool life) and the sample questions. Try each one on paper first, then reveal the answer. Taylor's tool life equation isn't in the final-section slides, so it isn't included.</p>
+  <div class="actions"><button id="expand">Reveal all</button><button id="collapse">Hide all</button></div>
+
+  <h2>Part A · Wear regions and tool life criteria</h2>
+
+  <div class="q"><div class="qn">1</div><div class="qb"><div class="kind">Short answer</div>
+  <p>Where on the tool does crater wear occur, and where does flank wear occur? Name the dominant cause of each.</p>
+  <details><summary>Answer</summary><div class="ans">
+  <p><b>Crater wear</b> is on the rake face, in the chip–tool contact area, where temperature and friction are very high. It is thermally activated (diffusion and adhesion).</p>
+  <p><b>Flank wear</b> is on the flank face, where it rubs the freshly machined surface (tertiary shear zone). It is mostly caused by abrasion.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">2</div><div class="qb"><div class="kind">Short answer</div>
+  <p>Why is the crater deepest near the middle of the chip–tool contact length rather than at the cutting edge?</p>
+  <details><summary>Answer</summary><div class="ans">
+  <p>The highest cutting temperature occurs near the mid-point of the chip–tool contact length, so the temperature-driven crater wear is greatest there.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">3</div><div class="qb"><div class="kind">Definitions</div>
+  <p>Define $K_T$, $VB$, $VB_{max}$ and $VN$, and say where each is measured.</p>
+  <details><summary>Answer</summary><div class="ans">
+  <table>
+   <tr><th>Symbol</th><th>Meaning</th><th>Where</th></tr>
+   <tr><td>$K_T$</td><td>Crater depth</td><td>Deepest point of the crater (section A–A on the rake face)</td></tr>
+   <tr><td>$VB$</td><td>Average flank wear land width</td><td>Flank face</td></tr>
+   <tr><td>$VB_{max}$</td><td>Maximum flank wear land width</td><td>Flank face</td></tr>
+   <tr><td>$VN$</td><td>Notch wear depth</td><td>End of the contact length (depth-of-cut line)</td></tr>
+  </table>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">4</div><div class="qb"><div class="kind">Recall</div>
+  <p>State the three common flank-wear tool life criteria given in the lecture, with numbers.</p>
+  <details><summary>Answer</summary><div class="ans">
+  <ol><li>Catastrophic failure.</li><li>$VB = 0.3\ \mathrm{mm}$ if the flank wears uniformly.</li><li>$VB_{max} = 0.6\ \mathrm{mm}$ if the flank is irregularly worn, chipped or grooved.</li></ol>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">5</div><div class="qb"><div class="kind">Calculation</div>
+  <p>A sintered carbide tool is turning steel at $f = 0.25\ \mathrm{mm/rev}$. After 12 minutes you measure: crater depth $K_T = 0.12\ \mathrm{mm}$, average flank wear $VB = 0.28\ \mathrm{mm}$ (uniform), and a local chipped spot with $VB_{max} = 0.65\ \mathrm{mm}$.</p>
+  <p>(a) Using $K_T = 0.06 + 0.3f$, compute the allowable crater depth. (b) For each measurement, is the tool still within its criterion? (c) Should the tool be replaced? Why?</p>
+  <details><summary>Answer</summary><div class="ans">
+  $$\text{(a)}\quad K_{T,\,allow} = 0.06 + 0.3(0.25) = 0.06 + 0.075 = 0.135\ \mathrm{mm}$$
+  <p>(b) $K_T = 0.12 < 0.135\ \mathrm{mm}$: OK. $VB = 0.28 < 0.3\ \mathrm{mm}$: OK. $VB_{max} = 0.65 > 0.6\ \mathrm{mm}$: <b>exceeded</b>.</p>
+  <p>(c) <b>Yes.</b> Exceeding any one criterion ends tool life, and a chipped edge is exactly the case the $VB_{max}$ criterion is for. $VB$ is also close to $0.3\ \mathrm{mm}$ anyway.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">6</div><div class="qb"><div class="kind">Sketch and explain</div>
+  <p>Sketch a typical flank wear vs. cutting time curve. Label the three zones, mark $VB_C$, and explain why operating in the third zone should be avoided.</p>
+  <details><summary>Answer</summary><div class="ans">
+  <svg viewBox="0 0 420 220" style="width:100%;max-width:440px;display:block;margin:6px 0 10px" aria-label="Tool wear curve">
+   <g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M40 190 H400 M40 190 V20"/></g>
+   <path d="M40 190 C60 150 80 135 110 128 L290 92 C330 80 360 55 380 25" fill="none" stroke="var(--accent)" stroke-width="2"/>
+   <g stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"><path d="M110 190 V30 M290 190 V30 M40 92 H290"/></g>
+   <circle cx="290" cy="92" r="3.5" fill="var(--accent)"/>
+   <g font-size="12" fill="currentColor" font-family="serif">
+    <text x="60" y="45">I</text><text x="190" y="45">II</text><text x="330" y="45">III</text>
+    <text x="52" y="60" font-size="10">initial</text><text x="176" y="60" font-size="10">steady state</text><text x="312" y="60" font-size="10">accelerated</text>
+    <text x="298" y="105" font-style="italic">VB</text><text x="315" y="109" font-size="9">C</text>
+    <text x="330" y="210">cutting time</text><text x="6" y="16">flank wear VB</text>
+   </g>
+  </svg>
+  <p><b>(I) Initial:</b> break-in, rapid wear of the sharp edge. <b>(II) Steady state:</b> roughly linear, the normal operating region. <b>(III) Accelerated wear.</b></p>
+  <p>$VB_C$ (permissible wear) is the transition point between II and III and is used as the criterion. Zone III must be avoided because wear rises drastically and the tool can fail catastrophically without warning.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">7</div><div class="qb"><div class="kind">Explain · from sample questions</div>
+  <p>Why is the curve of maximum wear preferable to a line of equal wear as a tool failure criterion when comparing several cutting speeds?</p>
+  <details><summary>Answer</summary><div class="ans">
+  <p>A single line of equal wear either underuses tools or allows unexpected failure. If set high, it suits the high-speed curve but lets low-speed tools enter zone III or fail. If set low, it prevents failure but discards tools still in steady wear.</p>
+  <p>The curve of maximum wear joins the II–III transition point of each speed, so every tool is used to near full capacity without entering the dangerous zone.</p>
+  </div></details></div></div>
+
+  <h2>Part B · Wear mechanisms: diagnose and fix</h2>
+
+  <div class="q"><div class="qn">8</div><div class="qb"><div class="kind">Multiple choice</div>
+  <p>Which of the following is <b>not</b> a recommended way to control abrasive wear?</p>
+  <ol type="a"><li>Reduce the cutting speed</li><li>Use a harder tool</li><li>Increase the cutting speed</li><li>Use a more positive rake, a chip breaker and a higher clearance angle</li></ol>
+  <details><summary>Answer</summary><div class="ans">
+  <p><b>(c).</b> High speed is listed as a <i>cause</i> of abrasion; the remedy is to reduce speed.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">9</div><div class="qb"><div class="kind">Diagnose</div>
+  <p>You machine a Ti metal matrix composite reinforced with TiC particles. The flank shows long parallel scratches and grooves. Name the mechanism, its cause in this case, and give two remedies (one can be a non-conventional process).</p>
+  <details><summary>Answer</summary><div class="ans">
+  <p><b>Abrasion</b>, caused by the hard TiC particles scratching the tool.</p>
+  <p>Remedies: reduce cutting speed; use a harder tool; more positive rake with chip breaker and higher clearance angle; <b>laser-assisted machining</b> (softens the matrix).</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">10</div><div class="qb"><div class="kind">Diagnose</div>
+  <p>A shop tries a diamond tool to finish a carbon steel shaft, and the tool wears out extremely fast even though diamond is the hardest tool material. Name the mechanism and explain why. Give two general ways to control it.</p>
+  <details><summary>Answer</summary><div class="ans">
+  <p><b>Diffusion wear.</b> Diamond is carbon, and iron has a high chemical affinity for carbon. At cutting temperatures, carbon atoms diffuse from the tool into the steel chip, depleting the tool.</p>
+  <p>Control: choose a tool material with low affinity for the workpiece (e.g. CBN or coated carbide for steel); use coolant to lower temperature; use proper, chemically stable coatings.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">11</div><div class="qb"><div class="kind">Multiple choice</div>
+  <p>Adhesion and built-up edge (BUE) are most promoted by:</p>
+  <ol type="a"><li>Very high cutting speeds</li><li>Very low cutting speeds and very low feed with poor lubrication</li><li>Hard carbide inclusions in the workpiece</li><li>High chemical affinity at very high temperature</li></ol>
+  <details><summary>Answer</summary><div class="ans">
+  <p><b>(b).</b> Option (d) describes diffusion and (c) describes abrasion.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">12</div><div class="qb"><div class="kind">Diagnose</div>
+  <p>Turning an aluminium alloy at low speed and low feed, dry. The edge has workpiece material welded onto it, and the surface finish is poor with dimensional errors. Name the mechanism, list three consequences, and give four remedies.</p>
+  <details><summary>Answer</summary><div class="ans">
+  <p><b>Adhesion with BUE formation.</b></p>
+  <p>Consequences: tool abrasion, chipping and catastrophic failure (when the BUE breaks off it takes tool material with it); poor surface quality; dimensional errors.</p>
+  <p>Remedies: increase cutting speed and feed; flood lubrication; lubricious coatings; more positive rake and chip breaker; tools with smoother (polished) edges.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">13</div><div class="qb"><div class="kind">Diagnose</div>
+  <p>Turning Inconel (heavily work-hardening) at a small depth of cut and low feed, a deep localized groove forms on the cutting edge right at the depth-of-cut line. Name the wear type and mechanism, give its causes, and explain why varying the depth of cut helps.</p>
+  <details><summary>Answer</summary><div class="ans">
+  <p><b>Notch wear (oxidation).</b> Causes: highly work-hardening workpiece, low feed and depth of cut, high cutting temperature.</p>
+  <p>The hardened, oxidized layer left by the previous pass always hits the same spot on the edge. Varying the depth of cut moves that contact point along the edge, spreading the wear instead of concentrating it. Other remedies: tougher grades, larger feed and depth of cut, coolant.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">14</div><div class="qb"><div class="kind">Diagnose</div>
+  <p>Face milling steel with a carbide insert, you see many small cracks running perpendicular to the cutting edge. Name the mechanism, its main causes, and the remedies for (i) an easy-to-cut and (ii) a difficult-to-cut workpiece.</p>
+  <details><summary>Answer</summary><div class="ans">
+  <p><b>Thermal (fatigue) cracking.</b> Causes: large temperature variation and interrupted cutting (milling heats and cools the edge every revolution).</p>
+  <p>(i) Easy-to-cut: increase cutting speed. (ii) Difficult-to-cut: apply coolant. Both: select tougher grades.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">15</div><div class="qb"><div class="kind">Matching</div>
+  <p>Match each mechanism to its main cause.</p>
+  <table>
+   <tr><th>Mechanism</th><th>Cause</th></tr>
+   <tr><td>1. Abrasion</td><td>A. High chemical affinity plus high temperature</td></tr>
+   <tr><td>2. Diffusion</td><td>B. Large temperature variation, interrupted cut</td></tr>
+   <tr><td>3. Adhesion</td><td>C. Hard particles (carbides, oxides, nitrides, Si)</td></tr>
+   <tr><td>4. Oxidation / notch</td><td>D. Uncut chip thickness smaller than edge radius</td></tr>
+   <tr><td>5. Thermal fatigue</td><td>E. Adhesive workpiece, very low speed and feed</td></tr>
+   <tr><td>6. Plastic deformation</td><td>F. Work-hardening workpiece, low feed and DOC, high temperature</td></tr>
+  </table>
+  <details><summary>Answer</summary><div class="ans">
+  <p><b>1–C, 2–A, 3–E, 4–F, 5–B, 6–D.</b></p>
+  </div></details></div></div>
+
+  <h2>Part C · Edge radius, ploughing, milling and chipping</h2>
+
+  <div class="q"><div class="qn">16</div><div class="qb"><div class="kind">Calculation and explain</div>
+  <p>A tool has an edge radius $r_e = 20\ \mu\mathrm{m}$. You run a finishing pass at $f = 0.015\ \mathrm{mm/rev}$. Will the tool cut or plough? Give three consequences and two fixes.</p>
+  <details><summary>Answer</summary><div class="ans">
+  $$f = 0.015\ \mathrm{mm} = 15\ \mu\mathrm{m} \;<\; r_e = 20\ \mu\mathrm{m}$$
+  <p>The uncut chip thickness is smaller than the edge radius, so the tool <b>ploughs</b> (pushes material aside) instead of cutting.</p>
+  <p>Consequences: severe tool wear, even plastic deformation of the tool tip; poor surface quality; wasted energy. Fixes: increase the feed so that $t > r_e$; use a sharper tool with a smaller edge radius.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">17</div><div class="qb"><div class="kind">Compare</div>
+  <p>Up milling vs. down milling: how does the uncut chip thickness vary in each, which one minimizes ploughing and why, and which one is preferred when the workpiece has a hardened outer surface?</p>
+  <details><summary>Answer</summary><div class="ans">
+  <p><b>Up milling:</b> chip thickness goes from zero to maximum, so at entry $t$ is below the critical value and the tool ploughs (poor finish, shorter tool life). The force tends to lift the workpiece, so rigid fixturing is needed.</p>
+  <p><b>Down milling:</b> chip thickness starts at maximum and decreases, so ploughing is minimized (better tool life and finish), and the force pushes the work onto the table.</p>
+  <p><b>Up milling</b> is preferred for a hardened outer surface: the tool starts in the soft material and exits through the hard skin instead of striking it at full chip thickness.</p>
+  </div></details></div></div>
+
+  <div class="q"><div class="qn">18</div><div class="qb"><div class="kind">Calculation and explain</div>
+  <p>Chipping is a problem in a turning operation at $f = 0.30\ \mathrm{mm/rev}$. One listed remedy is to increase the lead (side cutting edge) angle. Compute the uncut chip thickness for $C_s = 0^\circ$ and $C_s = 30^\circ$, give two reasons why the larger angle reduces chipping, and list two other causes of chipping.</p>
+  <details><summary>Answer</summary><div class="ans">
+  $$t = f\cos C_s:\qquad C_s = 0^\circ:\ t = 0.30\ \mathrm{mm},\qquad C_s = 30^\circ:\ t = 0.30\cos30^\circ = 0.260\ \mathrm{mm}$$
+  <p>Reasons: first contact occurs away from the fragile tool tip (tip protection); the thinner uncut chip spreads the load over a longer edge ($b = B/\cos C_s$), reducing force per unit length.</p>
+  <p>Other causes of chipping: high vibration; improper (too high or too low) cutting conditions; severe adhesion/BUE; work-hardening workpiece (e.g. Inconel); severe oxidation wear.</p>
+  </div></details></div></div>
+
+  <div class="tip"><b>Exam tip.</b> For any "diagnose" question, the rubric wants three things: the mechanism name, the cause in that scenario, and specific remedies from the slide. Quote the slide's own remedy wording where you can.</div>
+</div>
+
+<script>
+document.getElementById('expand').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);
+document.getElementById('collapse').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);
+document.addEventListener('DOMContentLoaded',()=>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}));
+</script>
+<script>
+(function(){var b=document.querySelectorAll('.theme-toggle');function lab(){var d=document.documentElement.dataset.theme==='dark';b.forEach(function(x){x.textContent=d?'Light mode':'Dark mode';});}
+b.forEach(function(x){x.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab();});});lab();})();
+</script>
+</body>
+</html>
