@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clutches and transmissions review</title>
-<meta name="claude:search" content="A practice exam and question bank on clutches and transmissions, with 100 true or false and 100 multiple choice questions filterable by topic, for a mechanical engineering design elements course, laid out like a printed exam booklet. The student circles true or false and multiple choice answers, clicks answers to calculation problems, and self-marks sketch questions against a marking scheme, with marks appearing in red pen handwriting. Covers plate, centrifugal and dog clutches, synchromesh, manual, planetary, automatic, CVT and dual clutch transmissions.">
+<meta name="claude:search" content="A practice exam and question bank on clutches and transmissions, with 100 true or false and 100 multiple choice questions filterable by topic plus long-answer problems, for a mechanical engineering design elements course, laid out like a printed exam booklet. The student circles true or false and multiple choice answers, clicks answers to calculation problems, and self-marks sketch questions against a marking scheme, with marks appearing in red pen handwriting. Covers plate, centrifugal and dog clutches, synchromesh, manual, planetary, automatic, CVT and dual clutch transmissions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +54,7 @@ table.gb{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
 <li>Press Try again under any question to clear it and have another go.</li>
 <li>For Part C, work the problem on paper first, then click the answer you got. The full working opens after you answer.</li>
 <li>For Part D, sketch on paper first. Then press Show answer and tick each mark you earned.</li>
+<li>Part E is long answer, in the same style as the midterms. Work each problem fully on paper, then press Show solution and tick each part you got right.</li>
 <li>Use g = 9.8 m/s², 1 rev = 2π rad and HP = T(lb·ft)·RPM / 5252. Assume no losses.</li>
 </ol>
 
@@ -138,6 +139,16 @@ details.work summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:
 @media(max-width:600px){.q{grid-template-columns:40px minmax(0,1fr)}.namebox{grid-template-columns:auto 1fr}.gb td.n{width:auto}}
 </style>
 <section class="part" id="pd"><h2>Part D · Sketch and explain <small>(self-marked)</small></h2><div id="qd"></div></section>
+<style>
+.tt{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tt th,.tt td{border:1px solid var(--ink);padding:3px 8px;text-align:center}.tt th{font-weight:600}
+.lp{margin:10px 0;padding-left:28px;text-indent:-28px;font-size:15px}
+.lsol{margin:14px 0 0;padding:10px 14px;border-left:2px solid var(--pen);background:var(--pentint);font-size:14.5px}
+.lsol p{margin:4px 0;font-variant-numeric:tabular-nums}.lsol b.pl{font-weight:600;margin-right:6px}
+.given .tt{margin-top:4px}
+@media(max-width:600px){.given{overflow-x:auto}}
+</style>
+<section class="part" id="pe"><h2>Part E · Long answer <small>(work it on paper, then self-mark)</small></h2><div id="qe"></div></section>
 
 <div class="foot"><span>End of paper. Check your work.</span><button class="btn" id="reset">Reset paper</button></div>
 <div id="confirm" style="display:none;margin-top:12px;font-size:14px">Clear every answer and mark? <button class="btn" id="yes">Clear paper</button> <button class="btn" id="no">Keep</button></div>
@@ -401,7 +412,51 @@ g.forEach(([n,x,r])=>{const R=120-r;s+=`<rect x="${x-7}" y="${121-r}" width="14"
 return `<svg viewBox="0 0 600 356" role="img" aria-label="DCT schematic with two clutches, concentric input shafts, odd and even gears, and an output shaft with dog clutches"><text x="10" y="108" font-size="13" fill="currentColor">Engine</text><rect x="10" y="117" width="50" height="8" fill="currentColor"/><rect x="60" y="48" width="48" height="146" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="66" y="56" width="12" height="22" fill="currentColor"/><rect x="66" y="164" width="12" height="22" fill="currentColor"/><rect x="78" y="70" width="4" height="102" fill="currentColor"/><rect x="86" y="86" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="86" y="138" width="12" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="98" y="104" width="4" height="34" fill="currentColor"/><text x="62" y="40" font-size="13" fill="currentColor">C1</text><text x="84" y="212" font-size="13" fill="currentColor">C2</text><rect x="82" y="117" width="20" height="8" fill="currentColor"/><rect x="102" y="110" width="160" height="22" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="102" y1="117" x2="262" y2="117" stroke="currentColor" stroke-dasharray="4 3"/><line x1="102" y1="125" x2="262" y2="125" stroke="currentColor" stroke-dasharray="4 3"/><rect x="262" y="117" width="290" height="8" fill="currentColor"/><rect x="120" y="237" width="470" height="8" fill="currentColor"/>${s}<text x="592" y="282" text-anchor="end" font-size="13" fill="currentColor">To differential</text></svg>`}
 models.cen=models.cen.replace('__CEN__',cenSVG());models.dct=models.dct.replace('__DCT__',dctSVG());
 
-const KEY='me2d03-final-clutch-quiz-v3';let S={a:{},b:{},c:{},d:{},o:{}};
+const E=[
+{t:"Manual transmission design review",stem:"A sports sedan has a 5-speed manual gearbox with the reverted layout from the lecture notes: gear A on the input shaft drives gear B on the layshaft, and each layshaft gear drives an output gear. All gears share the same diametral pitch. The final drive ratio is 3.9, the wheel radius is 0.32 m, the engine redlines at 6500 RPM and its maximum torque is 300 Nm.",
+given:"<table class=\"tt\"><tr><th>Gear</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th></tr><tr><th>Teeth</th><td>35</td><td>40</td><td>20</td><td>55</td><td>26</td><td>49</td><td>32</td><td>43</td><td>37</td><td>38</td><td>43</td><td>32</td></tr></table><p class=\"note\" style=\"margin:6px 0 0\">C–D is 1st, E–F 2nd, G–H 3rd, I–J 4th, K–L 5th (layshaft gear first).</p>",
+parts:[["Determine the gear ratios of all 5 gears.",3],["Why does every gear pair add up to the same number of teeth?",1],["Determine the top speed of the car [km/h].",3],["Determine the maximum tractive force at the wheels [N]. Which gear gives it, and why?",3]],
+sol:[["a","i<sub>AB</sub> = N<sub>B</sub>/N<sub>A</sub> = 40/35 = 1.143, then i<sub>G</sub> = i<sub>AB</sub> × (output teeth / layshaft teeth)","1st: 1.143 × 55/20 = <b>3.143</b> · 2nd: 1.143 × 49/26 = <b>2.154</b> · 3rd: 1.143 × 43/32 = <b>1.536</b>","4th: 1.143 × 38/37 = <b>1.174</b> · 5th: 1.143 × 32/43 = <b>0.850</b> (overdrive)"],
+["b","Reverted layout: the input and output shafts are in line, so every pair has the same centre distance, r<sub>A</sub> + r<sub>B</sub> = r<sub>C</sub> + r<sub>D</sub>.","With the same pitch, D ∝ N, so N<sub>A</sub> + N<sub>B</sub> = N<sub>C</sub> + N<sub>D</sub> = <b>75</b>."],
+["c","Top speed is in 5th at redline: i<sub>t</sub> = 0.850 × 3.9 = 3.317","n<sub>wheel</sub> = 6500 / 3.317 = 1960 RPM → ω = 1960 × 2π/60 = 205.2 rad/s","v = ωr = 205.2 × 0.32 = 65.7 m/s × 3.6 = <b>236 km/h</b>"],
+["d","1st gear has the highest ratio, so the most torque reaches the wheels: i<sub>t</sub> = 3.143 × 3.9 = 12.26","T<sub>wheel</sub> = 300 × 12.26 = 3677 Nm → F = T/r = 3677 / 0.32 = <b>11,490 N</b>"]],
+rub:[["a) All five ratios",3],["b) Same centre distance, same pitch",1],["c) Top speed in 5th",3],["d) Tractive force in 1st, with reason",3]]},
+{t:"Planetary gearbox",stem:"A planetary gear set is used as a 3-speed gearbox for a conveyor. The sun gear has 36 teeth and the ring gear has 84 teeth. The input is driven by a motor at 1800 RPM.",given:"",
+parts:[["How many teeth are on each planet gear?",1],["For each case, determine the gear ratio and the output speed and direction: (i) ring locked, sun in, carrier out; (ii) sun locked, carrier in, ring out; (iii) carrier locked, sun in, ring out.",4],["Which case is an overdrive, and which is reverse?",2],["What is the ratio if any two shafts are locked together? Why?",1]],
+sol:[["a","N<sub>a</sub> = N<sub>s</sub> + 2N<sub>p</sub> → N<sub>p</sub> = (84 − 36)/2 = <b>24</b>"],
+["b","(i) i = (N<sub>s</sub> + N<sub>a</sub>)/N<sub>s</sub> = 120/36 = <b>3.33</b> → 1800 / 3.33 = <b>540 RPM</b>, same direction","(ii) i = N<sub>a</sub>/(N<sub>s</sub> + N<sub>a</sub>) = 84/120 = <b>0.70</b> → 1800 / 0.70 = <b>2571 RPM</b>, same direction","(iii) i = N<sub>a</sub>/N<sub>s</sub> = 84/36 = <b>2.33</b> → 1800 / 2.33 = <b>771 RPM</b>, opposite direction"],
+["c","Overdrive: case (ii), since i &lt; 1. Reverse: case (iii)."],
+["d","i = <b>1</b> (direct drive): with two shafts locked the whole set turns as one unit."]],
+rub:[["a) Planet teeth",1],["b) Case (i) ratio and speed",1.5],["b) Case (ii) ratio and speed",1.5],["b) Case (iii) ratio, speed and direction",1],["c) Overdrive identified",1],["c) Reverse identified",1],["d) Direct drive, i = 1",1]]},
+{t:"Ravigneux gearset: broken speedometer",stem:"A car with a 4-speed automatic uses the ravigneux gearset from the notes. The small sun gear has 40 teeth and the ring gear has 112 teeth. The speedometer has failed but the tachometer still works. The final drive ratio is 3.9 and the wheel radius is 0.31 m.",given:"",
+parts:[["In 1st gear the small sun gear is the input, the ring is the output and the carrier is locked. The tachometer reads 2500 RPM. How fast is the car going [km/h]?",4],["If all 6 planet gears have the same number of teeth, how many teeth does each have?",2]],
+sol:[["a","Carrier locked: i<sub>g</sub> = N<sub>a</sub>/N<sub>s</sub> = 112/40 = 2.8 (same direction, since there are two planet meshes)","i<sub>t</sub> = 2.8 × 3.9 = 10.92 → n<sub>wheel</sub> = 2500 / 10.92 = 228.9 RPM","v = 228.9 × 2π/60 × 0.31 = 7.43 m/s = <b>26.8 km/h</b>"],
+["b","Across the ring: small sun, short planet, long planet on each side, so D<sub>a</sub> = D<sub>s</sub> + 4D<sub>p</sub>","Same pitch: N<sub>a</sub> = N<sub>s</sub> + 4N<sub>p</sub> → N<sub>p</sub> = (112 − 40)/4 = <b>18</b>"]],
+rub:[["a) Gearbox ratio and total ratio",2],["a) Car speed in km/h",2],["b) D<sub>a</sub> = D<sub>s</sub> + 4D<sub>p</sub> and planet teeth",2]]},
+{t:"Dual clutch transmission upshift",stem:"A hatchback has a 6-speed DCT. Each gear is a single mesh from an input shaft to the output shaft, with ratios of 3.60, 2.20, 1.50, 1.15, 0.92 and 0.76 for 1st to 6th. The final drive ratio is 4.1 and the wheel radius is 0.33 m. The odd gears are on the inner shaft (clutch C1) and the even gears on the outer shaft (clutch C2).",given:"",
+parts:[["The car is cruising at 60 km/h in 3rd. What is the engine speed [RPM]?",3],["The car upshifts to 4th at the same road speed. What is the new engine speed, and how much does it drop?",2],["Before the shift, which gear was pre-selected and on which shaft? During the shift, which clutch opens and which closes?",2],["Why is there no interruption in power delivery?",1]],
+sol:[["a","v = 60/3.6 = 16.67 m/s → ω<sub>wheel</sub> = v/r = 50.5 rad/s = 482.3 RPM","n<sub>engine</sub> = 482.3 × 1.50 × 4.1 = <b>2966 RPM</b>"],
+["b","n<sub>engine</sub> = 482.3 × 1.15 × 4.1 = <b>2274 RPM</b>, a drop of <b>692 RPM</b>"],
+["c","4th was already pre-selected by its dog clutch on the <b>outer (even) shaft</b>.","During the shift <b>C1 opens while C2 closes</b>."],
+["d","The next gear is already engaged, so the shift is just a clutch swap (about 0.1 s). One clutch is always transmitting torque."]],
+rub:[["a) Engine speed in 3rd",3],["b) New speed and drop",2],["c) Pre-selected gear and shaft",1],["c) Clutch swap direction",1],["d) Explanation",1]]},
+{t:"Hydraulic brakes",stem:"A car’s brake pedal is a lever. The driver’s foot pushes 30 cm from the pivot, and the master cylinder pushrod is attached 7.5 cm from the pivot. The master cylinder has a diameter of 2.0 cm. Each front caliper has two pistons of 4.5 cm diameter, one on each side of the rotor.",given:"",
+parts:[["The driver presses the pedal with 300 N. What is the force on the pushrod?",1],["What is the fluid pressure [MPa]?",2],["What clamping force does each caliper piston apply, and what is the total force on one rotor [N]?",2],["Each pad must move 1.5 mm to touch the rotor. How far must the pedal move [mm]?",2],["What is the total mechanical advantage for one caliper? Give one way to increase it.",1]],
+sol:[["a","Lever MA = 30/7.5 = 4 → F = 4 × 300 = <b>1200 N</b>"],
+["b","A<sub>m</sub> = π(0.020)²/4 = 3.14 × 10⁻⁴ m² → P = 1200 / 3.14 × 10⁻⁴ = <b>3.82 MPa</b>"],
+["c","A<sub>p</sub> = π(0.045)²/4 = 1.59 × 10⁻³ m² → F<sub>p</sub> = P·A<sub>p</sub> = <b>6075 N</b> per piston","Total on the rotor = 2 × 6075 = <b>12,150 N</b>"],
+["d","Conservation of volume: A<sub>m</sub>d<sub>m</sub> = 2A<sub>p</sub>(1.5 mm) → d<sub>m</sub> = 2 × (4.5/2.0)² × 1.5 = 15.2 mm","The pedal moves 4× further than the pushrod: <b>60.8 mm</b>"],
+["e","MA = 12,150 / 300 = <b>40.5</b>","Increase it with a longer pedal arm, a smaller master cylinder or larger caliper pistons (the trade-off is more pedal travel)."]],
+rub:[["a) Pushrod force",1],["b) Pressure",2],["c) Piston force and total",2],["d) Pedal travel from volume",2],["e) MA and one improvement",1]]},
+{t:"Scooter CVT and centrifugal clutch",stem:"A scooter uses a CVT and a centrifugal clutch. The driving pulley’s effective diameter varies from 40 mm to 110 mm and the driven pulley’s from 60 mm to 130 mm. After the CVT, a fixed 10:1 reduction drives the rear wheel, which has a radius of 0.15 m. The engine runs at 7000 RPM.",given:"",
+parts:[["What are the lowest-gear and highest-gear CVT ratios?",2],["What is the road speed [km/h] at each extreme with the engine at 7000 RPM?",2],["The centrifugal clutch engages at 2500 RPM. Explain what happens below and above that speed, and give one disadvantage.",2]],
+sol:[["a","Lowest gear (starting): small driving, large driven → i = 130/40 = <b>3.25</b>","Highest gear: large driving, small driven → i = 60/110 = <b>0.545</b>"],
+["b","i<sub>t</sub> = 3.25 × 10 = 32.5 → 7000 / 32.5 = 215.4 RPM → v = 215.4 × 2π/60 × 0.15 = 3.38 m/s = <b>12.2 km/h</b>","i<sub>t</sub> = 0.545 × 10 = 5.45 → 1283 RPM → v = 20.2 m/s = <b>72.6 km/h</b>"],
+["c","Below 2500 RPM the springs hold the shoes in, so the engine idles without driving the wheel. Above it, centrifugal force overcomes the springs and the shoes grip the drum. It’s self-actuating.","Disadvantages: power lost to slipping, and it overheats at low speeds."]],
+rub:[["a) Both ratios",2],["b) Both speeds",2],["c) Explanation and a disadvantage",2]]}
+];
+
+const KEY='me2d03-final-clutch-quiz-v3';let S={a:{},b:{},c:{},d:{},e:{},o:{}};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.a)S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const L='abcde';const fmt=n=>(Math.round(n*10)/10).toString();
@@ -429,11 +484,14 @@ return `<div class="q"><div class="num">${i+1}.${open?`<span class="mk hand" sty
 function score(){const a=A.reduce((s,x,i)=>s+(S.a[i]===x[1]?.5:0),0),b=B.reduce((s,x,i)=>s+(S.b[i]===x[2]?1:0),0);
 const c=C.reduce((s,p,i)=>s+p.parts.reduce((t,x,j)=>t+(S.c[i+'.'+j]===x[3]?x[1]:0),0),0);
 const d=D.reduce((s,q,i)=>s+q.r.reduce((t,x,j)=>t+(S.d[i+'.'+j]?x[1]:0),0),0);
+const e=E.reduce((s,q,i)=>s+q.rub.reduce((t,x,j)=>t+(S.e[i+'.'+j]?x[1]:0),0),0),te=E.reduce((s,q)=>s+q.rub.reduce((t,x)=>t+x[1],0),0);
 const ta=A.length/2,tb=B.length,tc=C.reduce((s,p)=>s+p.parts.reduce((t,x)=>t+x[1],0),0),td=D.reduce((s,q)=>s+q.r.reduce((t,x)=>t+x[1],0),0);
-const any=Object.keys(S.a).length+Object.keys(S.b).length+Object.keys(S.c).length+Object.keys(S.d).length;
+const any=Object.keys(S.a).length+Object.keys(S.b).length+Object.keys(S.c).length+Object.keys(S.d).length+Object.keys(S.e).length;
 const cell=(g,t)=>`<span class="hand">${any?fmt(g):''}</span> / ${fmt(t)}`;
-document.querySelector('#gb tbody').innerHTML=[["Part A","True or false","1 to "+A.length,a,ta],["Part B","Multiple choice","1 to "+B.length,b,tb],["Part C","Calculations","1 to "+C.length,c,tc],["Part D","Sketch and explain","1 to "+D.length,d,td]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${cell(r[3],r[4])}</td></tr>`).join('')+`<tr class="tot"><td colspan="3">Total</td><td class="n">${cell(a+b+c+d,ta+tb+tc+td)}</td></tr>`}
-function all(){renderTopics();renderA();renderB();renderC();renderD();score()}
+document.querySelector('#gb tbody').innerHTML=[["Part A","True or false","1 to "+A.length,a,ta],["Part B","Multiple choice","1 to "+B.length,b,tb],["Part C","Calculations","1 to "+C.length,c,tc],["Part D","Sketch and explain","1 to "+D.length,d,td],["Part E","Long answer","1 to "+E.length,e,te]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${cell(r[3],r[4])}</td></tr>`).join('')+`<tr class="tot"><td colspan="3">Total</td><td class="n">${cell(a+b+c+d+e,ta+tb+tc+td+te)}</td></tr>`}
+function renderE(){document.getElementById('qe').innerHTML=E.map((q,i)=>{const tp=q.rub.reduce((s,x)=>s+x[1],0),open=S.o['e'+i];const got=q.rub.reduce((s,x,j)=>s+(S.e[i+'.'+j]?x[1]:0),0);
+return `<div class="q prob"><div class="num">${i+1}.${open?`<span class="mk hand" style="font-size:22px">${fmt(got)}/${fmt(tp)}</span>`:''}</div><div><p class="stem"><b>${q.t}</b> <span class="pts">(${fmt(tp)} points)</span><br>${q.stem}</p>${q.given?`<div class="given">${q.given}</div>`:''}${q.parts.map((x,j)=>`<p class="lp">${L[j]})&nbsp;&nbsp; ${x[0]} <span class="pts">(${fmt(x[1])})</span></p>`).join('')}${open?`<div class="lsol">${q.sol.map(s=>s.slice(1).map((l,k)=>`<p>${k?'':`<b class="pl">${s[0]})</b>`}${l}</p>`).join('')).join('')}</div><p class="pts" style="margin:12px 0 0">Tick each part you got right:</p><ul class="rub">${q.rub.map((x,j)=>`<li><input type="checkbox" id="e${i}_${j}" data-e="${i}.${j}" ${S.e[i+'.'+j]?'checked':''}><label for="e${i}_${j}">${x[0]}</label><span class="p">${fmt(x[1])}</span></li>`).join('')}</ul>`:`<button class="btn" data-opene="${i}">Show solution</button>`}</div></div>`}).join('')}
+function all(){renderTopics();renderA();renderB();renderC();renderD();renderE();score()}
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
 if(t.dataset.a!==undefined){const i=+t.dataset.a;S.a[i]=t.dataset.v==='true';save();document.getElementById('qa'+i).outerHTML=qA(i);score()}
 else if(t.dataset.b!==undefined){const i=+t.dataset.b;S.b[i]=+t.dataset.v;save();document.getElementById('qb'+i).outerHTML=qB(i);score()}
@@ -441,10 +499,11 @@ else if(t.dataset.t!==undefined){topic=t.dataset.t;S.o.t=topic;save();renderTopi
 else if(t.dataset.c!==undefined){S.c[t.dataset.c]=+t.dataset.v;save();renderC();score()}
 else if(t.dataset.retry!==undefined){const [part,k]=t.dataset.retry.split(':');delete S[part][k];save();if(part==='a')document.getElementById('qa'+k).outerHTML=qA(+k);else if(part==='b')document.getElementById('qb'+k).outerHTML=qB(+k);else renderC();score()}
 else if(t.dataset.open!==undefined){S.o['d'+t.dataset.open]=1;save();renderD();score()}
+else if(t.dataset.opene!==undefined){S.o['e'+t.dataset.opene]=1;save();renderE();score()}
 else if(t.id==='reset'){document.getElementById('confirm').style.display='block'}
 else if(t.id==='no'){document.getElementById('confirm').style.display='none'}
-else if(t.id==='yes'){S={a:{},b:{},c:{},d:{},o:{}};save();document.getElementById('confirm').style.display='none';all();window.scrollTo({top:0})}});
-document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.d){S.d[t.dataset.d]=t.checked;save();renderD();score()}});
+else if(t.id==='yes'){S={a:{},b:{},c:{},d:{},e:{},o:{}};save();document.getElementById('confirm').style.display='none';all();window.scrollTo({top:0})}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.d){S.d[t.dataset.d]=t.checked;save();renderD();score()}if(t.dataset.e){S.e[t.dataset.e]=t.checked;save();renderE();score()}});
 document.addEventListener('toggle',ev=>{const t=ev.target;if(t.dataset&&t.dataset.w!==undefined){S.o['w'+t.dataset.w]=t.open;save()}},true);
 all();
 }
