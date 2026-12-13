@@ -81,7 +81,7 @@ h2{font-size:17px;font-weight:600;margin:34px 0 8px;padding-top:12px;border-top:
 @media print{body{background:#fff}.sheet{border:0;margin:0;max-width:none}.filter{display:none}.card{page-break-inside:avoid}}
 </style>
 <div id="cards"></div>
-<p class="foot">Drawn from the course notes (Units 1 to 9), Midterm 1 and both practice midterms. Slide numbers refer to the lecture PDFs.</p>
+<p class="foot">Drawn from the course notes (Units 1 to 10), Midterms 1 and 2 and both practice midterms. Slide numbers refer to the lecture PDFs.</p>
 </main>
 <script>
 const SK=[];
@@ -357,9 +357,9 @@ add({u:5,t:'Bicycle derailleur',ref:'Unit 5, slides 15 to 20',past:'',h:265,
 b:gear(130,130,80,36,4)+C(130,130,10,'f')+[20,26,32,38,44].map(r=>C(430,110,r,'t')).join('')+C(430,110,4,'f')+L(130,46,430,78,'t2')+L(130,214,415,234,'t2')+C(445,178,10,'w')+C(420,224,10,'w')+L(430,142,437,170,'t2')+L(452,186,428,216,'t2')+L(445,178,420,224,'th')+lab(62,180,30,250,'Chainring')+lab(474,110,500,70,'Cassette (cogs)')+lab(455,178,500,170,'Guide pulley')+lab(430,224,500,220,'Idler pulley')+lab(280,62,280,30,'Chain','middle'),
 lab:['Chainring (front), cassette (rear cogs)','Guide pulley: moves sideways to guide the chain onto the next cog','Idler pulley: keeps chain tension'],
 say:['The derailleur shifts the chain across the cassette to change the ratio.','The spring-loaded idler pulley takes up chain slack. A wider gear range means it must travel further.']});
-add({u:5,t:'Disc brake',ref:'Unit 5, slides 24 to 26',past:'',h:240,
+add({u:5,t:'Disc brake',ref:'Unit 5, slides 24 to 26',past:'Midterm 2 · 6 points (hydraulic: pedal, master cylinder, piston, pads, caliper, rotor)',h:240,
 b:C(150,125,92)+C(150,125,34,'h')+[0,72,144,216,288].map(a=>C(150+20*Math.cos(a*Math.PI/180),125+20*Math.sin(a*Math.PI/180),3,'f')).join('')+R(122,18,56,42,'h2',6)+T(150,232,'Front view','middle','sm')+R(372,30,112,92,'w',8)+R(420,40,16,170,'w')+R(404,52,16,50,'h')+R(436,52,16,50,'h')+R(380,62,24,30,'f')+L(330,77,372,77,'th2')+arr(398,48,412,48)+arr(458,48,444,48)+T(428,232,'Section through caliper','middle','sm')+lab(178,30,250,30,'Caliper')+lab(225,160,250,190,'Rotor (disc)')+lab(150,125,60,30,'Hub','end')+lab(392,78,340,110,'Piston','end')+lab(446,90,500,110,'Brake pads')+lab(340,77,330,50,'Hydraulic line','end'),
-lab:['Rotor (disc) turning with the wheel','Caliper straddling the rotor','Brake pads (friction material) and piston'],
+lab:['Rotor (disc) turning with the wheel','Caliper straddling the rotor','Brake pads (friction material) and piston','Full hydraulic system: brake pedal (lever) → master cylinder → brake line → caliper pistons'],
 say:['The caliper squeezes the pads against the rotor. Kinetic energy becomes heat.','Hydraulic systems multiply the input force. Best stopping power, but the most expensive.']});
 {
 const c=[200,140],p=(r,a)=>[c[0]+r*Math.cos(a*Math.PI/180),c[1]+r*Math.sin(a*Math.PI/180)],f=q=>q.map(v=>v.toFixed(1)).join(' ');
@@ -400,7 +400,7 @@ lab:['Small piston (A₁) with input F₁','Large piston (A₂) with output F₂
 say:['Pascal’s law: pressure is the same everywhere in a confined fluid, so F<sub>2</sub> = F<sub>1</sub>(A<sub>2</sub>/A<sub>1</sub>).','The trade-off is displacement: the volume moved is equal, so the large piston moves less.']});
 
 /* ---------- Unit 6 ---------- */
-add({u:6,t:'Cams and followers',ref:'Unit 6, slides 3 to 6',past:'',h:300,
+add({u:6,t:'Cams and followers',ref:'Unit 6, slides 3 to 6',past:'Midterm 2 · 3 points (pear-shaped disk cam, with motion arrows)',h:300,
 b:C(150,170,50,'d t')+P('M100 170 A50 50 0 0 0 200 170 L168 98 Q150 80 132 98 Z','h')+C(150,170,6,'f')+rot(150,170,70,150,100)+L(150,68,150,16,'th')+R(136,30,28,16,'h2')+C(150,78,10,'w')+arr(186,62,186,28)+arr(186,40,186,74)+lab(164,38,215,22,'Follower')+lab(162,90,215,100,'Lobe (rise)')+lab(150,170,215,190,'Camshaft')+lab(118,206,40,258,'Base circle')+T(150,290,'Disk (radial) cam','middle','b')+G('330,230 330,200 400,200 440,160 480,160 520,200 580,200 580,230','h')+L(460,158,460,70,'th')+R(446,80,28,16,'h2')+G('452,150 468,150 460,160','f')+arr(420,246,500,246)+arr(496,110,496,80)+arr(496,90,496,120)+lab(468,100,520,70,'Follower')+lab(360,215,340,170,'Cam plate','end')+T(455,290,'Linear (translational) cam','middle','b'),
 lab:['Disk cam with lobe and base circle on a camshaft','Follower riding on the cam surface, with a guide','Linear cam: flat profiled plate moving side to side'],
 say:['A cam turns continuous input motion into intermittent output motion: dwell, rise and return.','Disk cam: the follower moves perpendicular to the cam’s axis (camshaft lobes). Linear cam: the follower moves perpendicular to the plate’s travel (key tumbler lock).']});
@@ -460,6 +460,16 @@ add({u:6,t:'Oil pumpjack kinematic diagram',ref:'Unit 6, slide 26',past:'Practic
 lab:['Crank (input) on a ground pivot','Pitman arm (coupler)','Walking beam (output) pivoting on the stand','Ground: base and stand'],
 say:['It’s a four-bar crank-rocker. The motor turns the crank, the beam rocks, and the horsehead moves the well rod up and down.','For “to scale” questions: draw the links at the given lengths and show the arcs you swung with your compass.']});
 }
+{
+let b=L(150,110,470,90,'d t')+fpin(150,110)+fpin(470,90)+R(462,52,16,30,'w')+L(470,52,470,30,'t')+L(462,30,478,30,'th');
+b+=G('60,132 150,110 222,166','w')+fpin(150,110)+L(222,166,560,201,'th')+L(420,187,470,90,'th')+pin(222,166)+pin(420,187)+pin(470,90);
+b+=arr(545,250,545,208)+rot(150,110,46,150,118);
+b+=lab(330,100,330,136,'Frame + top jaw (ground, link 1)','middle')+lab(96,129,70,175,'Bottom jaw (link 2)','middle')+lab(500,198,520,165,'Handle (link 3)')+lab(445,138,500,128,'Connecting link (4)')+lab(462,40,420,40,'Adjustment screw','end');
+b+=T(20,262,'n = 4,  g = 4 pin joints,  each f = 1','start','sm')+T(20,282,'m = 3(4 − 4 − 1) + 4 = 1  →  linkage','start','b')+T(545,270,'Squeeze','middle','rt');
+add({u:6,t:'Vise grips (locking pliers) kinematic diagram',ref:'Unit 6, mobility and position analysis',past:'Midterm 2 · 10 points (kinematic diagram, mobility, position analysis to scale)',h:300,b,
+lab:['Frame and top jaw as one ground link with hatched pins','Bottom jaw (a three-pin link), handle, connecting link','Adjustment screw sets where the connecting link meets the frame'],
+say:['It’s a four-bar linkage: m = 3(4 − 4 − 1) + 4 = 1, so it can move (a linkage).','It locks because the handle and connecting link pass just over centre (toggle). For the to-scale part: draw the closed position, pivot the connecting link to the given angle about its ground pin, then swing compass arcs of each link length to find the new pin positions.']});
+}
 
 /* ---------- Unit 7 ---------- */
 {
@@ -469,6 +479,19 @@ b+=lab(230,20,170,20,'Electrode holder','end')+lab(266,95,150,100,'Flux coating'
 add({u:7,t:'Arc (stick) welding',ref:'Unit 7, slides 5 to 8',past:'',h:262,b,
 lab:['Electrode: wire core (filler metal) with flux coating','Arc, weld pool, shielding gas','Workpiece and power source'],
 say:['Current arcs between the electrode and workpiece. The heat melts the core into a weld pool, and the flux melts into a gas shield.','MIG: machine-fed wire and bottled inert gas, no slag. TIG: fixed tungsten electrode, hand-fed rod, best quality but most skill.']});
+}
+{
+const base=()=>R(60,220,236,30,'h')+R(304,220,236,30,'h')+P('M290 220 Q300 234 310 220','f')+G('284,100 316,100 310,150 290,150','h2')+R(286,40,28,60,'w',4)+P('M290 150 Q262 190 272 218','d t')+P('M310 150 Q338 190 328 218','d t')+PL('300,194 305,200 296,206 304,212 300,218','r')+R(30,40,60,110,'w',10)+R(534,206,14,10,'f');
+let b=base()+L(300,150,300,192,'th')+L(150,152,292,214,'th')+arr(170,132,226,157)+R(440,30,120,50,'w',4)+T(500,60,'Power source','middle','sm')+P('M440 55 H314','t')+P('M520 80 V206 H541','t')+P('M60 40 V20 H300 V40','d t')+T(60,90,'Inert gas','middle','sm')+T(60,106,'Ar / He','middle','sm');
+b+=lab(306,170,380,150,'Tungsten electrode')+lab(312,120,380,115,'Gas cup (nozzle)')+lab(330,200,380,182,'Shielding gas')+lab(302,206,380,210,'Arc')+lab(300,70,240,72,'Torch','end')+lab(200,177,150,206,'Filler rod (fed by hand)','end')+lab(300,228,300,275,'Weld pool','middle')+lab(120,235,120,275,'Workpiece','middle')+T(380,48,'Power cable','middle','sm')+T(528,140,'Work cable','start','sm')+T(180,14,'Gas hose','middle','sm');
+add({u:7,t:'TIG welding',ref:'Unit 7, TIG welding slides',past:'Midterm 2 · 8 points',h:290,b,
+lab:['Power source and cables (to torch and to workpiece)','Fixed tungsten electrode in the torch, hand-held filler rod','Inert gas bottle (argon or helium) and the shielding gas around the arc'],
+say:['The power source sends current through the torch; the arc between the tungsten and the workpiece melts the metal. The tungsten is not consumed.','The torch’s outer cup is fed by a pressurized bottle of inert gas that shields the weld pool. The welder feeds the filler rod into the pool by hand.','Advantages: high quality and precision, good heat control and low distortion, thin materials, clean welds with no slag. Disadvantages: high skill, expensive, slow.']});
+b=base()+L(300,150,300,192,'t2')+arr(262,140,262,178)+R(400,24,170,62,'w',4)+C(440,55,18,'t')+C(440,55,4,'f')+T(520,50,'Power source','middle','sm')+T(520,66,'+ wire feeder','middle','sm')+P('M400 55 H314','t2')+P('M545 86 V206','t')+P('M60 40 V12 H420 V24','d t')+T(60,90,'Gas','middle','sm')+T(60,106,'Ar / CO₂','middle','sm');
+b+=lab(300,172,380,150,'Wire electrode (consumed)')+lab(312,120,380,115,'Nozzle')+lab(330,200,380,182,'Shielding gas')+lab(302,206,380,210,'Arc')+lab(300,70,240,72,'Welding gun','end')+T(440,102,'Wire spool','middle','sm')+lab(300,228,300,275,'Weld pool','middle')+lab(120,235,120,275,'Workpiece','middle')+T(262,130,'Wire feed','middle','rt')+T(357,46,'Conduit','middle','sm')+T(538,112,'Work cable','end','sm');
+add({u:7,t:'MIG welding',ref:'Unit 7, MIG welding slides',past:'',h:290,b,
+lab:['Power source with wire feeder and spool','Gun with nozzle; wire electrode fed continuously by the machine','Gas bottle and the shielding gas; work cable to the workpiece'],
+say:['The machine feeds a consumable wire electrode through the gun. The arc melts the wire into the weld pool, so the wire is also the filler metal.','A pressurized gas bottle supplies the shield, so there’s no flux and no slag. Fast and easy to learn, good for production; less precise than TIG.']});
 }
 {
 let tp='40,110',bt='40,170';for(let k=0;k<6;k++){const x=40+58*k;tp+=` ${x+29},60 ${x+58},110`;bt+=` ${x+29},220 ${x+58},170`}
@@ -494,6 +517,18 @@ b+=R(542,40,16,135,'w')+th(550,40,80,8)+th(550,135,175,8);
 add({u:7,t:'Threaded fasteners',ref:'Unit 7, slides 31 to 34',past:'',h:232,b,
 lab:['Head shape and drive','Threaded and plain portions'],
 say:['Bolts take a nut; screws thread directly into the part.','A shoulder bolt’s smooth shoulder locates precisely in a hole or bushing. A set screw has no head and locks shaft rotation.']});
+}
+{
+let b=R(60,85,60,90,'w')+R(60,112,26,36,'d t')+R(120,100,140,60,'w')+G('260,100 494,100 500,106 500,154 494,160 260,160','w')+L(260,108,494,108,'t')+L(260,152,494,152,'t');
+for(let x=268;x<490;x+=12)b+=L(x,100,x+6,160,'t');
+b+=L(60,82,60,54,'t')+L(120,82,120,54,'t')+dim(60,60,120,60,'Head height',0,-8);
+b+=L(260,96,260,64,'t')+L(500,102,500,64,'t')+dim(260,70,500,70,'Thread length',0,-8);
+b+=L(120,180,120,216,'t')+L(500,158,500,216,'t')+dim(120,210,500,210,'Length L (under the head to the tip)',0,-8);
+b+=L(504,100,540,100,'t')+L(504,160,540,160,'t')+dim(532,100,532,160,'')+T(544,135,'D','start','it');
+b+=lab(73,140,40,240,'Hex socket (Allen key)')+lab(190,130,190,250,'Plain shank','middle')+T(544,152,'major dia.','start','sm');
+add({u:7,t:'Socket head cap screw (SHCS)',ref:'Unit 7, slides 31 to 34',past:'Midterm 2 · 3 points (label length, thread length, head height, diameter)',h:270,b,
+lab:['Length L, measured from under the head to the tip (head not included)','Thread length','Head height','Diameter D (major diameter)'],
+say:['A cylindrical head with a hex socket, turned with an Allen key. Fits in counterbored holes so the head sits flush.','Metric callout: M14 × 2 means D = 14 mm major diameter and 2 mm pitch.']});
 }
 {
 const th=(x,y1,y2,w)=>{let s='';for(let y=y1;y<y2;y+=8)s+=L(x-w,y+4,x+w,y,'t');return s};
@@ -570,20 +605,31 @@ lab:['Fan and bypass duct','Core: compressor → combustor → turbine','Exhaust
 say:['The fan draws air in; bypass air goes around the core. The compressor’s stages (rotor blades + stationary vanes) raise pressure.','The combustor mixes fuel and burns it continuously. The turbine extracts energy to drive the fan and compressor, and exhaust leaves through the nozzle to make thrust.']});
 }
 
+/* ---------- Unit 10 ---------- */
+{
+let b=ground(110,30,160)+L(190,30,190,252,'t2')+R(140,100,100,24,'h')+R(180,124,20,8,'f')+R(140,220,100,24,'h')+R(180,244,20,8,'f')+arr(258,104,258,144)+T(266,130,'F<tspan class="sub">1</tspan>','start','rt')+arr(258,224,258,264)+T(266,250,'F<tspan class="sub">2</tspan>','start','rt');
+b+=lab(140,112,96,90,'4th floor beam','end')+lab(140,232,96,210,'2nd floor beam','end')+lab(190,180,96,170,'One rod','end')+T(190,290,'Original: one continuous rod','middle','b');
+b+=ground(350,30,160)+L(410,30,410,132,'t2')+R(380,100,100,24,'w')+L(380,118,480,118,'t')+R(400,124,20,8,'f')+L(450,110,450,252,'t2')+R(440,110,20,8,'f')+R(380,220,100,24,'h')+R(440,244,20,8,'f')+arr(498,104,498,144)+T(506,130,'F<tspan class="sub">1</tspan>','start','rt')+arr(498,224,498,264)+T(506,250,'F<tspan class="sub">2</tspan>','start','rt');
+b+=lab(410,132,370,170,'This nut carries F<tspan class="sub">1</tspan> + F<tspan class="sub">2</tspan>','end')+lab(450,180,500,190,'Second rod')+T(440,290,'As built: two rods','middle','b');
+add({u:10,t:'Hyatt walkway hanger connection',ref:'Unit 10, slides 7 to 11',past:'',h:300,b,
+lab:['Ceiling, rods, 4th and 2nd floor box beams, nuts','Walkway loads F₁ (4th floor) and F₂ (2nd floor)','Original continuous rod vs as-built two offset rods'],
+say:['Original: one rod; the nut under each beam carries only that walkway’s load. As built: the 2nd floor rod hangs from the 4th floor beam, so the 4th floor nut and beam carry F₁ + F₂, double the design load. The rod pulled through the box beam.','Lesson: the change was never properly checked. The engineer of record is responsible for the design; public safety is paramount.']});
+}
+
 
 {
-const UN={1:'Unit 1 · Design and simple machines',2:'Unit 2 · Shafts and couplings',3:'Unit 3 · Gears',4:'Unit 4 · Transmissions',5:'Unit 5 · Drives, brakes, clutches and hydraulics',6:'Unit 6 · Mechanisms',7:'Unit 7 · Connections',8:'Unit 8 · Bearings',9:'Unit 9 · Machine design'};
-let only=false;
+const UN={1:'Unit 1 · Design and simple machines',2:'Unit 2 · Shafts and couplings',3:'Unit 3 · Gears',4:'Unit 4 · Transmissions',5:'Unit 5 · Drives, brakes, clutches and hydraulics',6:'Unit 6 · Mechanisms',7:'Unit 7 · Connections',8:'Unit 8 · Bearings',9:'Unit 9 · Machine design',10:'Unit 10 · Case studies'};
+let only=0;
 function render(){
-const list=SK.map((s,i)=>({...s,i})).filter(s=>!only||s.past);
+const list=SK.map((s,i)=>({...s,i})).filter(s=>only===0||(only===1?s.past:!s.past));
 let toc='',cards='',u=0;
 list.forEach(s=>{if(s.u!==u){u=s.u;toc+=`<li class="u">${UN[u]}</li>`;cards+=`<h2 class="unit">${UN[u]}</h2>`}
 toc+=`<li><span class="n">${s.i+1}</span><a href="#d${s.i+1}">${s.t}</a>${s.past?' <span class="past-mark">✓</span>':''}</li>`;
 cards+=`<article class="card" id="d${s.i+1}"><header><span class="no">${s.i+1}.</span><h3>${s.t}</h3><p class="meta">${s.ref}</p>${s.past?`<p class="past">Asked before: ${s.past}</p>`:''}</header><div class="fig">${S(s.h,s.b,s.t)}</div><div class="notes"><div><h4>Label</h4><ul>${s.lab.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Write</h4><ul>${s.say.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></article>`});
 document.getElementById('toc').innerHTML=toc;document.getElementById('cards').innerHTML=cards;
 const np=SK.filter(s=>s.past).length;
-document.getElementById('filter').innerHTML=`<button class="chip ${only?'':'on'}" data-f="0">All ${SK.length} diagrams</button><button class="chip ${only?'on':''}" data-f="1">Only the ${np} asked before</button>`}
-document.getElementById('filter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;only=b.dataset.f==='1';render()});
+document.getElementById('filter').innerHTML=`<button class="chip ${only===0?'on':''}" data-f="0">All ${SK.length} diagrams</button><button class="chip ${only===1?'on':''}" data-f="1">Only the ${np} asked before</button><button class="chip ${only===2?'on':''}" data-f="2">Still to practise: ${SK.length-np} never asked</button>`}
+document.getElementById('filter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;only=+b.dataset.f;render()});
 render();
 }
 </script>
