@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D03 first half: hard practice set</title>
+<meta name="description" content="Hard, niche practice questions on MECHENG 2D03 Units 1 to 4 (design and simple machines, shafts and couplings, gears, transmissions) with full worked solutions at the end.">
+<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+:root{--bg:#f4f3f0;--paper:#fff;--ink:#1a1a1a;--mute:#5d5b57;--rule:#d8d5cf;--pen:#c4161c;--pentint:#fbeceb;--ok:#1e7a3c;--oktint:#e9f5ec;--note:#f6f1e3}
+html[data-theme=dark]{--bg:#121314;--paper:#1b1c1e;--ink:#e9e7e2;--mute:#a3a09a;--rule:#34363a;--pen:#ff6a5f;--pentint:#3a1f1e;--ok:#6fd08c;--oktint:#1b3324;--note:#2a2618}
+html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",Arial,sans-serif}
+.sheet{max-width:860px;margin:clamp(0px,3vw,40px) auto;background:var(--paper);padding:clamp(22px,5vw,60px) clamp(16px,6vw,68px);border:1px solid var(--rule)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:10px}
+.top a{color:var(--mute)}
+.theme-toggle{background:none;border:none;color:var(--mute);cursor:pointer;font:inherit;padding:0}
+h1{font-size:clamp(26px,4.4vw,36px);line-height:1.1;font-weight:600;margin:26px 0 6px}
+h2{font-size:22px;margin:44px 0 6px;padding-top:12px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:30px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.box{background:var(--note);border-left:3px solid var(--pen);padding:12px 16px;margin:16px 0;font-size:15px}
+.box p{margin:4px 0}
+ol.q{padding-left:0;list-style:none;counter-reset:none}
+.q>li{margin:0 0 22px;padding-left:46px;position:relative}
+.q>li>.n{position:absolute;left:0;top:0;font-weight:600;width:40px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.tag.s{color:var(--pen);border-color:var(--pen)}
+.opts{list-style:none;padding-left:0;margin:6px 0 0}
+.opts li{margin:2px 0}
+.sol{font-size:14px;white-space:nowrap}
+.sol a,.back a{color:var(--pen)}
+.parts{margin:6px 0 0;padding-left:22px}
+.parts li{margin:4px 0}
+table{border-collapse:collapse;margin:10px 0;font-size:15px}
+td,th{border:1px solid var(--rule);padding:4px 10px;text-align:center}
+.ans{background:var(--oktint);border-left:3px solid var(--ok);padding:10px 14px;margin:6px 0 0}
+.trap{color:var(--pen);font-weight:600}
+.solutions .q>li{border-bottom:1px dashed var(--rule);padding-bottom:16px}
+.back{font-size:13px}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+nav.toc a{color:var(--ink)}
+@media print{.top,.theme-toggle{display:none}.sheet{border:none;margin:0}}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="top"><span><a href="../index.html">Study notes</a> / MECHENG 2D03</span><button class="theme-toggle">Dark mode</button></div>
+<h1>First half hard practice set</h1>
+<p class="sub">Units 1 to 4: design and simple machines, shafts and couplings, gears, transmissions. This is the Midterm 1 material.</p>
+
+<div class="box">
+<p><b>How to use this.</b> These are deliberately harder than the midterm. Most questions hide a trap (a unit slip, a convention, a member that looks like it matters and doesn't). Try every question on paper first, then check the worked solutions at the end. Each question links to its solution.</p>
+<p><b>Conventions (same as the course formula sheet).</b> Gear ratio $i = \dfrac{N_2}{N_1} = \dfrac{\omega_1}{\omega_2}$ (driven over driver, so $i&gt;1$ is a reduction). Planetary carrier "teeth" $N_c = N_s + N_a$. Lewis tooth load $W = \dfrac{S\,F\,Y}{P}\left(\dfrac{600}{600+V}\right)$ with $V = 0.262\,D\,\text{RPM}$ in ft/min. The Lewis equation and diametral pitch are imperial in the course, so those questions show imperial values in brackets. Everything else is metric. Take $g = 9.81\ \text{m/s}^2$.</p>
+<p><b>Tags.</b> <span class="tag s">stretch</span> marks a question that goes past the formula sheet using basic mechanics you already know.</p>
+</div>
+
+<nav class="toc"><b>Contents:</b> <a href="#partA">A. True or false, with justification (20)</a> · <a href="#partB">B. Multiple choice traps (12)</a> · <a href="#partC">C. Multi-step problems (17)</a> · <a href="#sols">Worked solutions</a></nav>
+
+<!-- ===================== PART A ===================== -->
+<h2 id="partA">Part A: True or false, and justify it</h2>
+<p class="sub">A bare T or F gets no credit here. Each one needs a number or a one-line reason.</p>
+<ol class="q">
+<li id="qA1"><span class="n">A1</span>A hollow shaft with $d_i/d_o = 0.5$ and the same outer diameter as a solid shaft loses only about 6% of its torque capacity (at the same allowable shear stress) while saving 25% of the mass. <span class="sol"><a href="#sA1">Solution</a></span></li>
+<li id="qA2"><span class="n">A2</span>Doubling the diameter of a shaft carrying a central disk (shaft mass ignored) raises its critical speed by a factor of 4. <span class="sol"><a href="#sA2">Solution</a></span></li>
+<li id="qA3"><span class="n">A3</span>Doubling the bearing span of a shaft with a central disk halves its critical speed. <span class="sol"><a href="#sA3">Solution</a></span></li>
+<li id="qA4"><span class="n">A4</span>Swapping a screw jack's single-start thread for a double-start thread of the same pitch, keeping the same handle, halves the ideal mechanical advantage. <span class="sol"><a href="#sA4">Solution</a></span></li>
+<li id="qA5"><span class="n">A5</span>A simple planetary set can be built with a 21-tooth sun and a 70-tooth ring, all gears having the same module. <span class="sol"><a href="#sA5">Solution</a></span></li>
+<li id="qA6"><span class="n">A6</span>Using the formula sheet's $V = 0.262\,D\,\text{RPM}$ with $D$ in millimetres gives the pitch line velocity in metres per minute. <span class="sol"><a href="#sA6">Solution</a></span></li>
+<li id="qA7"><span class="n">A7</span>In a constant-mesh manual gearbox sitting in direct drive (1:1), the countershaft (layshaft) still spins, but its gears ideally carry no torque. <span class="sol"><a href="#sA7">Solution</a></span></li>
+<li id="qA8"><span class="n">A8</span>With one drive wheel on ice and the other on dry pavement, an open differential sends the same torque to both wheels. <span class="sol"><a href="#sA8">Solution</a></span></li>
+<li id="qA9"><span class="n">A9</span>A car in a 0.84 overdrive fifth gear with a 3.91 final drive turns its wheels faster than its engine. <span class="sol"><a href="#sA9">Solution</a></span></li>
+<li id="qA10"><span class="n">A10</span>Two spur gears with the same diametral pitch but different pressure angles (14.5° and 20°) will mesh and run smoothly. <span class="sol"><a href="#sA10">Solution</a></span></li>
+<li id="qA11"><span class="n">A11</span>The energy a material can absorb per unit volume without permanent deformation (modulus of resilience) depends only on its yield strength and its elastic modulus. <span class="sol"><a href="#sA11">Solution</a></span></li>
+<li id="qA12"><span class="n">A12</span>A class 3 lever can have a mechanical advantage above 1 if the effort is placed far enough from the fulcrum. <span class="sol"><a href="#sA12">Solution</a></span></li>
+<li id="qA13"><span class="n">A13</span>On a dyno chart plotted in lb·ft and hp on the same numerical scale, the torque and power curves always cross at 5252 rpm. <span class="sol"><a href="#sA13">Solution</a></span></li>
+<li id="qA14"><span class="n">A14</span>A single universal joint running at a 30° angle with constant input speed gives an output speed that swings by roughly ±15%. <span class="tag s">stretch</span> <span class="sol"><a href="#sA14">Solution</a></span></li>
+<li id="qA15"><span class="n">A15</span>A torque converter's stator freewheels at stall. <span class="sol"><a href="#sA15">Solution</a></span></li>
+<li id="qA16"><span class="n">A16</span>A gear cut with a diametral pitch of 6 teeth/in has bigger teeth than a gear with a 4 mm module. <span class="sol"><a href="#sA16">Solution</a></span></li>
+<li id="qA17"><span class="n">A17</span>A double-start worm driving a 50-tooth wheel at 1450 rpm turns the wheel at 58 rpm. <span class="sol"><a href="#sA17">Solution</a></span></li>
+<li id="qA18"><span class="n">A18</span>For a pinion with a fixed tooth count and fixed speed, doubling the face width and halving the diametral pitch increases the Lewis tooth load capacity by exactly a factor of 4. <span class="sol"><a href="#sA18">Solution</a></span></li>
+<li id="qA19"><span class="n">A19</span>An idler gear's shaft carries no torque, so it can be sized for zero load. <span class="sol"><a href="#sA19">Solution</a></span></li>
+<li id="qA20"><span class="n">A20</span>A rigid flange coupling is a good choice when the two shafts have a small angular misalignment, because the bolts will take up the difference. <span class="sol"><a href="#sA20">Solution</a></span></li>
+</ol>
+
+<!-- ===================== PART B ===================== -->
+<h2 id="partB">Part B: Multiple choice traps</h2>
+<ol class="q">
+<li id="qB1"><span class="n">B1</span>Gear 1 (24 teeth, driver) meshes with gear 2 (40 teeth), which meshes with gear 3 (36 teeth). Gear 4 (20 teeth) is keyed to the same shaft as gear 3 and meshes with gear 5 (50 teeth). What is the overall gear ratio $\omega_1/\omega_5$, and how does gear 5 turn relative to gear 1? <span class="sol"><a href="#sB1">Solution</a></span>
+<ul class="opts"><li>a) 6.25, same direction</li><li>b) 3.75, opposite direction</li><li>c) 3.75, same direction</li><li>d) 2.25, opposite direction</li><li>e) 0.267, same direction</li></ul></li>
+<li id="qB2"><span class="n">B2</span>A triple-start worm turning at 1800 rpm drives a 60-tooth worm wheel. The wheel speed is <span class="sol"><a href="#sB2">Solution</a></span>
+<ul class="opts"><li>a) 30 rpm</li><li>b) 90 rpm</li><li>c) 180 rpm</li><li>d) 600 rpm</li><li>e) 5400 rpm</li></ul></li>
+<li id="qB3"><span class="n">B3</span>A planetary set has a 24-tooth sun and a 72-tooth ring. Which of 3, 4 or 5 planets can be spaced equally around the sun? <span class="sol"><a href="#sB3">Solution</a></span>
+<ul class="opts"><li>a) 3 only</li><li>b) 3 and 4</li><li>c) 3, 4 and 5</li><li>d) 4 only</li><li>e) Any number, since the planets are idlers</li></ul></li>
+<li id="qB4"><span class="n">B4</span>Which change does <b>not</b> increase the Lewis tooth load capacity of a spur pinion? <span class="sol"><a href="#sB4">Solution</a></span>
+<ul class="opts"><li>a) Wider face width</li><li>b) Larger diametral pitch at the same tooth count</li><li>c) 20° instead of 14.5° pressure angle</li><li>d) Heat-treated 0.4% C steel instead of 0.2% C steel</li><li>e) Running at a lower speed</li></ul></li>
+<li id="qB5"><span class="n">B5</span>A hollow shaft has $d_i = 0.6\,d_o$. At the same $d_o$ and allowable shear stress, its torque capacity as a fraction of the solid shaft's is <span class="sol"><a href="#sB5">Solution</a></span>
+<ul class="opts"><li>a) 0.40</li><li>b) 0.64</li><li>c) 0.78</li><li>d) 0.87</li><li>e) 1.00, the outer fibres carry all the stress</li></ul></li>
+<li id="qB6"><span class="n">B6</span>A motor is changed so that it delivers the same power at twice the speed. To keep the same maximum shear stress, the solid output shaft diameter can be multiplied by <span class="sol"><a href="#sB6">Solution</a></span>
+<ul class="opts"><li>a) 0.50</li><li>b) 0.71</li><li>c) 0.79</li><li>d) 0.84</li><li>e) 1.26</li></ul></li>
+<li id="qB7"><span class="n">B7</span>Switching a spur mesh from 14.5° to 20° pressure angle at the same transmitted torque changes the radial (separating) force on the bearings by about <span class="sol"><a href="#sB7">Solution</a></span>
+<ul class="opts"><li>a) −29%</li><li>b) 0%, only the tangential force carries torque</li><li>c) +6%</li><li>d) +38%</li><li>e) +41%</li></ul></li>
+<li id="qB8"><span class="n">B8</span>A torque converter is cruising at its coupling point. The stator is <span class="sol"><a href="#sB8">Solution</a></span>
+<ul class="opts"><li>a) Held by its one-way clutch and multiplying torque</li><li>b) Freewheeling with the fluid, so no torque multiplication</li><li>c) Bolted to the turbine</li><li>d) Turning backwards</li><li>e) Locked to the impeller by the lockup clutch</li></ul></li>
+<li id="qB9"><span class="n">B9</span>A dual clutch transmission is in 3rd with 4th preselected. The driver kicks down hard and the controller wants 5th instead (a skip shift). Why is 3 to 5 slower than 3 to 4? <span class="sol"><a href="#sB9">Solution</a></span>
+<ul class="opts"><li>a) 5th has a lower ratio, so synchronising takes longer</li><li>b) 3rd and 5th sit on the same input shaft and clutch, so the shift can't be done by just swapping clutches</li><li>c) 5th is on the reverse idler shaft</li><li>d) The final drive must change</li><li>e) It isn't slower</li></ul></li>
+<li id="qB10"><span class="n">B10</span>Two universal joints connect a gearbox to a rear axle through an intermediate shaft. Which arrangement gives a constant output speed? <span class="sol"><a href="#sB10">Solution</a></span>
+<ul class="opts"><li>a) Any two joints, the errors always cancel</li><li>b) Equal joint angles, yokes on the intermediate shaft in the same plane (in phase)</li><li>c) Equal joint angles, yokes on the intermediate shaft at 90° to each other</li><li>d) Unequal angles, yokes in phase</li><li>e) Impossible with Cardan joints, a CV joint is needed</li></ul></li>
+<li id="qB11"><span class="n">B11</span>You must build a lever with MA = 3. Which lever classes can do it? <span class="sol"><a href="#sB11">Solution</a></span>
+<ul class="opts"><li>a) Class 1 only</li><li>b) Class 2 only</li><li>c) Class 1 or class 2</li><li>d) Class 2 or class 3</li><li>e) Any class</li></ul></li>
+<li id="qB12"><span class="n">B12</span>A gear with 36 teeth and $P = 8$ teeth/in must mesh with a stock metric gear. Which module works? <span class="sol"><a href="#sB12">Solution</a></span>
+<ul class="opts"><li>a) 3 mm, close enough</li><li>b) 3.175 mm, which is not a standard metric module, so no stock metric gear meshes properly</li><li>c) 4.5 mm</li><li>d) 8 mm</li><li>e) Any module, if the pressure angles match</li></ul></li>
+</ol>
+
+<!-- ===================== PART C ===================== -->
+<h2 id="partC">Part C: Multi-step problems</h2>
+
+<h3>Unit 1: Design and simple machines</h3>
+<ol class="q">
+<li id="qC1"><span class="n">C1</span><b>Screw jack.</b> A screw jack has a double-start square thread with a pitch of 6 mm, and a handle with an effective radius of 350 mm. It must lift one corner of a car, 20 kN.
+<ol class="parts" type="a"><li>Find the ideal mechanical advantage and the ideal handle force.</li><li>Friction gives the jack an efficiency of 30%. Find the actual handle force.</li><li>How many handle turns raise the car 150 mm, and how much work does the person do?</li><li>Will the jack hold the car up if the person lets go? Explain using the efficiency.</li></ol>
+<span class="sol"><a href="#sC1">Solution</a></span></li>
+
+<li id="qC2"><span class="n">C2</span><b>Windlass and tackle.</b> A hand windlass (crank radius 400 mm, drum radius 80 mm) winds in the free end of a block and tackle. The rope comes down off the fixed upper block to the windlass on the floor. Four rope segments support the moving lower block. The lower block has a mass of 10 kg and carries a 240 kg load. Assume no friction.
+<ol class="parts" type="a"><li>Find the force on the crank handle.</li><li>How many crank turns lift the load 0.5 m?</li><li>Find the force on the ceiling anchor holding the upper block (ignore the upper block's own mass).</li></ol>
+<span class="sol"><a href="#sC2">Solution</a></span></li>
+
+<li id="qC3"><span class="n">C3</span><b>Two MA traps.</b>
+<ol class="parts" type="a"><li>A 300 kg crate is pushed up a frictionless ramp that rises 1.2 m over a horizontal run of 4.0 m. Find the MA and the push force parallel to the ramp. What answer do you get if you use the run instead of the slope length, and how far off is it?</li><li>Your forearm is a lever: the biceps attaches 40 mm from the elbow and the hand holds a 5 kg mass 350 mm from the elbow, with the forearm horizontal. Identify the lever class, find the MA, and find the biceps force (ignore the forearm's weight). Why would the body be built this way?</li></ol>
+<span class="sol"><a href="#sC3">Solution</a></span></li>
+</ol>
+
+<h3>Unit 2: Shafts and couplings</h3>
+<ol class="q">
+<li id="qC4"><span class="n">C4</span><b>Strength or stiffness, which governs?</b> A solid steel shaft 1.2 m long transmits 15 kW at 600 rpm. $G = 80\ \text{GPa}$. The allowable shear stress is 40 MPa and the twist must not exceed 1° per metre of length.
+<ol class="parts" type="a"><li>Find the minimum diameter for strength and for stiffness. Which governs?</li><li>A hollow shaft with $d_i = 0.75\,d_o$ is proposed instead. Find the minimum $d_o$ that satisfies both limits.</li><li>By what percentage does the hollow shaft cut the mass compared with the solid shaft from part a)?</li></ol>
+<span class="sol"><a href="#sC4">Solution</a></span></li>
+
+<li id="qC5"><span class="n">C5</span><b>Stepped shaft.</b> A steel shaft ($G = 80\ \text{GPa}$) is made of a 60 mm diameter section 0.5 m long followed by a 40 mm diameter section 0.4 m long. It carries a torque of 1200 N·m through both sections.
+<ol class="parts" type="a"><li>Find the total angle of twist in degrees.</li><li>Find the maximum shear stress and where it occurs.</li><li>The 40 mm section is less than half the length. What fraction of the total twist does it produce, and why?</li></ol>
+<span class="sol"><a href="#sC5">Solution</a></span></li>
+
+<li id="qC6"><span class="n">C6</span><b>Critical speed redesign.</b> A 30 mm solid steel shaft ($E = 200\ \text{GPa}$) is simply supported on bearings 0.8 m apart. A 20 kg rotor is mounted at mid-span. Ignore the shaft's own mass.
+<ol class="parts" type="a"><li>Find the critical speed in rpm.</li><li>The rotor is moved to 0.2 m from the left bearing. Find the new critical speed.</li><li>The machine must run at 2400 rpm with the critical speed at least 25% above the running speed. Find the minimum shaft diameter with the rotor at mid-span, and with the rotor at 0.2 m.</li></ol>
+<span class="sol"><a href="#sC6">Solution</a></span></li>
+
+<li id="qC7"><span class="n">C7</span><b>Key or spline?</b> <span class="tag s">stretch</span> A 50 mm shaft transmits 900 N·m to a gear hub through a square-ish key 14 mm wide, 9 mm tall and 50 mm long (half the key height sits in the shaft, half in the hub).
+<ol class="parts" type="a"><li>Find the force on the key at the shaft surface.</li><li>Find the shear stress in the key and the bearing (crushing) stress on the key's side faces.</li><li>The allowable crushing stress is 100 MPa. What key length is needed? The hub is only 60 mm long. Suggest two fixes and say why a spline is the better one if the gear must also slide along the shaft.</li></ol>
+<span class="sol"><a href="#sC7">Solution</a></span></li>
+</ol>
+
+<h3>Unit 3: Gears</h3>
+<ol class="q">
+<li id="qC8"><span class="n">C8</span><b>Clock motion works (reverted train).</b> A clock needs the hour hand to turn 12 times slower than the minute hand, on concentric shafts, using a two-stage reverted compound train. All four gears have the same module of 1 mm and every gear needs at least 15 teeth.
+<ol class="parts" type="a"><li>Write the two conditions the tooth counts must satisfy.</li><li>Find a set of tooth counts that gives the smallest possible centre distance. What is that centre distance?</li><li>Why can't you just use two equal stages of $\sqrt{12}$ each?</li></ol>
+<span class="sol"><a href="#sC8">Solution</a></span></li>
+
+<li id="qC9"><span class="n">C9</span><b>Reverted train with two modules.</b> Stage 1 of a reverted train has $N_1 = 18$ and $N_2 = 54$ at a module of 2.5 mm. Stage 2 must use a module of 4 mm for strength. Find $N_3$ and $N_4$ for an overall ratio of 6, and the shaft centre distance.
+<span class="sol"><a href="#sC9">Solution</a></span></li>
+
+<li id="qC10"><span class="n">C10</span><b>Pitch conversions.</b> A gear has 36 teeth and a diametral pitch of 8 teeth/in.
+<ol class="parts" type="a"><li>Find its pitch diameter, circular pitch and module in mm.</li><li>It meshes with a 20-tooth gear of the same pitch. Find the centre distance.</li><li>That 20-tooth gear is then used as a steering pinion on a rack. How far does the rack move for 1.5 turns of the pinion?</li></ol>
+<span class="sol"><a href="#sC10">Solution</a></span></li>
+
+<li id="qC11"><span class="n">C11</span><b>Idler train and the idler's shaft.</b> Gear A (20 teeth, module 3 mm) is driven clockwise at 1800 rpm by a 5 kW motor. A meshes with idler B (45 teeth), which meshes with C (30 teeth). D (15 teeth) shares C's shaft and meshes with E (60 teeth). The centres of A, B and C lie on one straight line. No losses.
+<ol class="parts" type="a"><li>Find the speed and direction of E.</li><li>Find the torque on E's shaft.</li><li>Find the torque on B's shaft and the transverse (bending) load on B's shaft from the tangential tooth forces.</li></ol>
+<span class="sol"><a href="#sC11">Solution</a></span></li>
+
+<li id="qC12"><span class="n">C12</span><b>Lewis: which gear fails first?</b> An 18-tooth, 20° full-depth pinion with $P = 8$ teeth/in (module 3.175 mm) and face width 31.75 mm (1.25 in) runs at 1200 rpm. It drives a 54-tooth gear. Use $Y_{18} = 0.308$, $Y_{54} = 0.415$.
+<ol class="parts" type="a"><li>The pinion is heat-treated 0.4% C steel, $S = 207\ \text{MPa}$ (30 000 psi). Considering the pinion only, find the allowable tooth load and the power it can transmit.</li><li>The 54-tooth gear is cast iron, $S = 55\ \text{MPa}$ (8000 psi). Which gear limits the pair, and what is the real power limit?</li><li>Give the single cheapest change that would let the pair carry the power found in a) without touching the pinion.</li></ol>
+<span class="sol"><a href="#sC12">Solution</a></span></li>
+
+<li id="qC13"><span class="n">C13</span><b>Worm drive.</b> A 2.2 kW motor at 1500 rpm drives a triple-start worm meshing with a 45-tooth wheel. The efficiency is 70%.
+<ol class="parts" type="a"><li>Find the wheel speed and the output torque.</li><li>Someone "corrects" the drawing to a single-start worm. What would the output speed and torque become (same efficiency)?</li><li>The drive holds a hoist drum. Which worm (single or triple start) is more likely to hold the load when the motor is off, and why?</li></ol>
+<span class="sol"><a href="#sC13">Solution</a></span></li>
+</ol>
+
+<h3>Unit 4: Transmissions</h3>
+<ol class="q">
+<li id="qC14"><span class="n">C14</span><b>Car drivetrain.</b> A 1500 kg car has gear ratios 1st 3.59, 2nd 2.06, 3rd 1.38, 4th 1.00, 5th 0.84, a final drive of 3.91 and tyres with a 0.66 m rolling diameter. Peak engine torque is 250 N·m. Drivetrain efficiency is 90%.
+<ol class="parts" type="a"><li>Find the road speed at 4200 rpm in 1st and in 5th, in km/h.</li><li>Find the total wheel torque and tractive force in 1st at peak torque.</li><li>Ignoring rolling resistance and assuming the tyres don't slip, what is the steepest hill the car could climb in 1st? What does this assume about traction?</li><li>The driver upshifts from 2nd to 3rd at 6000 rpm. What is the engine speed straight after the shift?</li></ol>
+<span class="sol"><a href="#sC14">Solution</a></span></li>
+
+<li id="qC15"><span class="n">C15</span><b>Differential.</b> A rear-wheel-drive car has a 3.73 final drive and a track width (distance between the rear wheels) of 1.55 m.
+<ol class="parts" type="a"><li>In a turn, the outer rear wheel turns at 620 rpm and the inner at 540 rpm. Find the driveshaft speed.</li><li>Find the radius of the turn measured to the centre of the axle.</li><li>The car is parked with one rear wheel on ice. A different car with a 4.0 final drive spins its driveshaft at 1000 rpm in the same situation. How fast does the wheel on ice spin, and how much torque reaches the wheel on dry pavement if the ice can only take 40 N·m?</li></ol>
+<span class="sol"><a href="#sC15">Solution</a></span></li>
+
+<li id="qC16"><span class="n">C16</span><b>Planetary gear set, all of it.</b> A simple planetary set has a 30-tooth sun and a 78-tooth ring, all with a 2 mm module. The input is 2000 rpm.
+<ol class="parts" type="a"><li>Find the number of planet teeth and the pitch diameters of the sun, planet and ring.</li><li>For each of the six ways of holding one member and driving another, find the ratio and the output speed. Mark the largest reduction, the overdrive and the reverses.</li><li>Which of 3, 4, 5 and 6 planets can be spaced equally? For 6 planets, check the planets don't hit each other (planet outside diameter is $m(N_p + 2)$). <span class="tag s">stretch</span></li><li>Nothing is held. The sun is driven at 3000 rpm and the ring is driven backwards at 500 rpm. Find the carrier speed. <span class="tag s">stretch</span></li></ol>
+<span class="sol"><a href="#sC16">Solution</a></span></li>
+
+<li id="qC17"><span class="n">C17</span><b>CVT.</b> A belt CVT has a fixed centre distance. The drive pulley's effective radius can range from 30 mm to 75 mm. Assume the two radii always add up to 105 mm. The engine holds 3000 rpm, the final drive is 4.0 and the tyres are 0.60 m in diameter.
+<ol class="parts" type="a"><li>Find the CVT's lowest and highest ratio and its ratio span.</li><li>Find the road speed range in km/h at 3000 rpm.</li><li>At what drive pulley radius is the CVT at 1:1?</li><li>Why can a CVT keep the engine at 3000 rpm while the car accelerates, and what is the main limit on the torque it can carry?</li></ol>
+<span class="sol"><a href="#sC17">Solution</a></span></li>
+</ol>
+
+<!-- ===================== SOLUTIONS ===================== -->
+<h2 id="sols">Worked solutions</h2>
+<div class="solutions">
+
+<h3>Part A</h3>
+<ol class="q">
+<li id="sA1"><span class="n">A1</span><b>True.</b> Torque capacity at a fixed allowable stress scales with $J/r_o$, so with the same $d_o$ it scales with $1-k^4$. Mass scales with area, so with $1-k^2$.
+$$\frac{T_\text{hollow}}{T_\text{solid}} = 1 - 0.5^4 = 0.9375 \qquad \frac{m_\text{hollow}}{m_\text{solid}} = 1-0.5^2 = 0.75$$
+You lose 6.25% of the capacity and save 25% of the mass. The material near the centre barely carries shear stress. <span class="back"><a href="#qA1">Back</a></span></li>
+
+<li id="sA2"><span class="n">A2</span><b>True.</b> $\omega_c = \sqrt{48EI/(mL^3)}$ and $I \propto d^4$, so $\omega_c \propto \sqrt{d^4} = d^2$. Doubling $d$ gives $2^2 = 4$. <span class="back"><a href="#qA2">Back</a></span></li>
+
+<li id="sA3"><span class="n">A3</span><b>False.</b> $\omega_c \propto L^{-3/2}$, so doubling the span gives $2^{-1.5} = 0.354$. The critical speed drops to about 35%, not 50%. <span class="back"><a href="#qA3">Back</a></span></li>
+
+<li id="sA4"><span class="n">A4</span><b>True.</b> The screw's MA is $2\pi r$ divided by how far the screw advances in one turn. That is the <span class="trap">lead</span>, and lead = starts × pitch. A double start advances 12 mm per turn instead of 6 mm, so the MA halves. The formula sheet's $p$ only equals the lead for a single start thread. <span class="back"><a href="#qA4">Back</a></span></li>
+
+<li id="sA5"><span class="n">A5</span><b>False.</b> From $D_a = D_s + 2D_p$ with one module, $N_a = N_s + 2N_p$, so $N_p = (70-21)/2 = 24.5$. A gear can't have half a tooth. $N_a - N_s$ must be even. <span class="back"><a href="#qA5">Back</a></span></li>
+
+<li id="sA6"><span class="n">A6</span><b>False.</b> $0.262 = \pi/12$. The formula is $V = \pi D\,\text{RPM}/12$ with $D$ in inches, which gives feet per minute. With $D$ in mm, the metric version is $V = \pi D\,\text{RPM}/1000$ in m/min, so the constant would have to be 0.00314. Plugging mm into 0.262 gives a number about 83 times too big. <span class="back"><a href="#qA6">Back</a></span></li>
+
+<li id="sA7"><span class="n">A7</span><b>True.</b> The input gear is always meshed with the countershaft, so the countershaft spins whenever the clutch is engaged. In direct drive the input shaft is locked straight to the output shaft, so all the torque bypasses the countershaft. Its gears just freewheel on the output shaft (only friction and churning losses). <span class="back"><a href="#qA7">Back</a></span></li>
+
+<li id="sA8"><span class="n">A8</span><b>True</b>, and that is the problem. An open differential splits torque equally. The wheel on ice can only react a tiny torque before it spins, so the wheel on pavement gets the same tiny torque and the car doesn't move. <span class="back"><a href="#qA8">Back</a></span></li>
+
+<li id="sA9"><span class="n">A9</span><b>False.</b> The overall ratio is $i_t = i_g\, i_f = 0.84 \times 3.91 = 3.28$. The wheels still turn 3.28 times slower than the engine. Only the gearbox output shaft turns faster than the engine. <span class="back"><a href="#qA9">Back</a></span></li>
+
+<li id="sA10"><span class="n">A10</span><b>False.</b> Gears must share both the pitch and the pressure angle. With different pressure angles the involute profiles and base circles don't match, so the teeth won't keep a constant velocity ratio. Expect noise, vibration and fast wear. <span class="back"><a href="#qA10">Back</a></span></li>
+
+<li id="sA11"><span class="n">A11</span><b>True.</b> It is the area under the elastic part of the stress strain curve, a triangle:
+$$U_r = \tfrac12 S_y \varepsilon_y = \frac{S_y^2}{2E}$$ <span class="back"><a href="#qA11">Back</a></span></li>
+
+<li id="sA12"><span class="n">A12</span><b>False.</b> In a class 3 lever the effort sits between the fulcrum and the load, so the effort arm $a$ is always shorter than the load arm $b$ and $MA = a/b &lt; 1$. Moving the effort further out only works until it passes the load, and then it is a class 2 lever. <span class="back"><a href="#qA12">Back</a></span></li>
+
+<li id="sA13"><span class="n">A13</span><b>True.</b> From the formula sheet, $HP = T(\text{lb}\cdot\text{ft})\cdot\text{RPM}/5252$. At 5252 rpm, HP = T numerically. Below 5252 the torque number is bigger, above it the hp number is bigger. In metric, kW and N·m cross at $60\,000/(2\pi) = 9549$ rpm. <span class="back"><a href="#qA13">Back</a></span></li>
+
+<li id="sA14"><span class="n">A14</span><b>True.</b> For a Cardan joint at angle $\beta$ the output speed swings between $\omega\cos\beta$ and $\omega/\cos\beta$ twice per revolution.
+$$\cos 30° = 0.866 \qquad 1/\cos 30° = 1.155$$
+That is about −13% to +15%. This is why single U-joints are kept to small angles and why pairs are phased (see B10). <span class="back"><a href="#qA14">Back</a></span></li>
+
+<li id="sA15"><span class="n">A15</span><b>False.</b> At stall the turbine is stopped and fluid leaves it heading against the impeller's rotation. The stator's one-way clutch locks it, and the stator turns the fluid round to help the impeller. That is where torque multiplication is largest. The stator only freewheels near the coupling point, when the turbine speed approaches the impeller speed. <span class="back"><a href="#qA15">Back</a></span></li>
+
+<li id="sA16"><span class="n">A16</span><b>True.</b> $m = 25.4/P = 25.4/6 = 4.23$ mm, which is bigger than 4 mm. Remember a <em>larger</em> $P$ means <em>smaller</em> teeth, but a larger module means larger teeth. <span class="back"><a href="#qA16">Back</a></span></li>
+
+<li id="sA17"><span class="n">A17</span><b>True.</b> A double start worm advances the wheel 2 teeth per turn, so $i = 50/2 = 25$ and $1450/25 = 58$ rpm. <span class="back"><a href="#qA17">Back</a></span></li>
+
+<li id="sA18"><span class="n">A18</span><b>False.</b> $S F Y/P$ does go up by 4. But at the same tooth count, halving $P$ doubles the pitch diameter $D = N/P$, which doubles the pitch line velocity $V$, which lowers the velocity factor $600/(600+V)$. The net gain is less than 4. <span class="back"><a href="#qA18">Back</a></span></li>
+
+<li id="sA19"><span class="n">A19</span><b>False.</b> The idler's net torque is zero, but each mesh pushes on it with a tangential force. When the driver and driven gears sit on opposite sides, the two tangential forces point the same way and add, so the shaft sees about $2W_t$ of bending load (see C11). <span class="back"><a href="#qA19">Back</a></span></li>
+
+<li id="sA20"><span class="n">A20</span><b>False.</b> A rigid coupling forces the shafts to be collinear. Any misalignment becomes a bending moment that cycles every revolution and fatigues the shafts and bearings. Use a flexible coupling (jaw, disc, bellows) for angular misalignment, an Oldham coupling for parallel offset, or a U-joint for large angles. <span class="back"><a href="#qA20">Back</a></span></li>
+</ol>
+
+<h3>Part B</h3>
+<ol class="q">
+<li id="sB1"><span class="n">B1</span><b>b) 3.75, opposite direction.</b> Gear 2 is an idler, so it cancels out of the ratio:
+$$i = \frac{N_2}{N_1}\cdot\frac{N_3}{N_2}\cdot\frac{N_5}{N_4} = \frac{36}{24}\cdot\frac{50}{20} = 1.5 \times 2.5 = 3.75$$
+Direction: 1 CW, 2 CCW, 3 CW, 4 CW (same shaft as 3), 5 CCW. So gear 5 turns opposite to gear 1. <span class="trap">Trap: the idler drops out of the ratio but still adds a reversal.</span> Without it, gear 5 would turn the same way as gear 1. <span class="back"><a href="#qB1">Back</a></span></li>
+
+<li id="sB2"><span class="n">B2</span><b>b) 90 rpm.</b> A triple start worm advances the wheel 3 teeth per turn, so $i = 60/3 = 20$ and $1800/20 = 90$ rpm. Answer a) (30 rpm) is what you get if you treat the worm as single start. <span class="back"><a href="#qB2">Back</a></span></li>
+
+<li id="sB3"><span class="n">B3</span><b>b) 3 and 4.</b> For equal spacing, $(N_s + N_a)/n$ must be a whole number. $N_s + N_a = 96$, and $96/3 = 32$, $96/4 = 24$, but $96/5 = 19.2$. The planets do act as idlers for the ratio, but they all mesh with the same sun and ring, so their teeth have to line up with both at once. <span class="back"><a href="#qB3">Back</a></span></li>
+
+<li id="sB4"><span class="n">B4</span><b>b).</b> $W \propto 1/P$, so a larger diametral pitch means smaller, weaker teeth. a) raises $F$, c) raises $Y$, d) raises $S$, and e) lowers $V$, which raises $600/(600+V)$. <span class="back"><a href="#qB4">Back</a></span></li>
+
+<li id="sB5"><span class="n">B5</span><b>d) 0.87.</b> $1 - 0.6^4 = 1 - 0.1296 = 0.870$. Choice b) is $1-0.6^2$, the mass ratio, which is the trap. <span class="back"><a href="#qB5">Back</a></span></li>
+
+<li id="sB6"><span class="n">B6</span><b>c) 0.79.</b> Same power at twice the speed means half the torque. For a solid shaft $\tau = 16T/(\pi d^3)$, so at the same $\tau$, $d \propto T^{1/3}$:
+$$\frac{d_2}{d_1} = \left(\tfrac12\right)^{1/3} = 0.794$$
+This is why high speed shafts can be thinner. <span class="back"><a href="#qB6">Back</a></span></li>
+
+<li id="sB7"><span class="n">B7</span><b>e) +41%.</b> $W_r = W_t \tan\phi$ and $W_t$ is fixed by the torque:
+$$\frac{\tan 20°}{\tan 14.5°} = \frac{0.364}{0.259} = 1.41$$ <span class="back"><a href="#qB7">Back</a></span></li>
+
+<li id="sB8"><span class="n">B8</span><b>b).</b> Near the coupling point the fluid leaving the turbine hits the back of the stator blades, the one-way clutch releases and the stator spins with the fluid. The converter then acts as a plain fluid coupling, torque ratio about 1. Choice e) describes the lockup clutch, which locks the turbine to the impeller, not the stator. <span class="back"><a href="#qB8">Back</a></span></li>
+
+<li id="sB9"><span class="n">B9</span><b>b).</b> Odd gears (1, 3, 5, 7) are on one clutch and input shaft, even gears (2, 4, 6) on the other, usually concentric shafts. A normal shift is just one clutch releasing as the other engages. 3 to 5 needs the odd shaft to drop 3rd and engage 5th, which can't happen while it carries torque, so the box has to go through 4th or interrupt torque. <span class="back"><a href="#qB9">Back</a></span></li>
+
+<li id="sB10"><span class="n">B10</span><b>b).</b> The second joint undoes the first joint's speed variation only if the two angles are equal and the intermediate shaft's yokes are in phase (in the same plane). Then the intermediate shaft still speeds up and slows down, but the output follows the input exactly. With yokes at 90°, the errors add instead. <span class="back"><a href="#qB10">Back</a></span></li>
+
+<li id="sB11"><span class="n">B11</span><b>c).</b> MA = $a/b$ = 3. Class 1 (fulcrum in the middle) works with the effort arm 3 times the load arm. Class 2 (load in the middle) works with the load at one third of the way from the fulcrum. Class 3 always has MA &lt; 1. <span class="back"><a href="#qB11">Back</a></span></li>
+
+<li id="sB12"><span class="n">B12</span><b>b).</b> $m = 25.4/8 = 3.175$ mm. A 3 mm gear has a circular pitch of 9.42 mm against 9.97 mm here, a 5.5% mismatch, so the teeth would bind within a few teeth. Diametral pitch gears only mesh with diametral pitch gears of the same $P$. <span class="back"><a href="#qB12">Back</a></span></li>
+</ol>
+
+<h3>Part C</h3>
+<ol class="q">
+<li id="sC1"><span class="n">C1</span>
+<p><b>a)</b> <span class="trap">Trap: use the lead, not the pitch.</span> Lead $= 2 \times 6 = 12$ mm.
+$$IMA = \frac{2\pi r}{\text{lead}} = \frac{2\pi(350)}{12} = 183.3 \qquad F_\text{ideal} = \frac{20\,000}{183.3} = 109\ \text{N}$$
+Using the 6 mm pitch gives 366.5 and 54.6 N, which is wrong.</p>
+<p><b>b)</b> Actual MA = efficiency × IMA $= 0.30 \times 183.3 = 55.0$, so
+$$F = \frac{20\,000}{55.0} = 364\ \text{N}$$</p>
+<p><b>c)</b> Turns $= 150/12 = 12.5$. Useful work $= 20\,000 \times 0.150 = 3000$ J. The person puts in $3000/0.30 = 10\,000$ J. Check: $364 \times 2\pi(0.35) \times 12.5 = 10\,000$ J. ✓</p>
+<p><b>d)</b> Yes. A simple rule of thumb is that a screw with efficiency below 50% is self-locking. Friction loses more than half the input, which is more than the load's own "push back" through the thread can overcome, so the load can't drive the screw backwards.</p>
+<div class="ans">IMA 183, ideal 109 N, actual 364 N, 12.5 turns, 10 kJ, self-locking.</div>
+<span class="back"><a href="#qC1">Back</a></span></li>
+
+<li id="sC2"><span class="n">C2</span>
+<p><b>a)</b> <span class="trap">Trap: the lower block's mass is lifted too.</span> Rope tension:
+$$T = \frac{(240 + 10)(9.81)}{4} = 613\ \text{N}$$
+The windlass has $MA = R/r = 400/80 = 5$, so the crank force is $613/5 = 122.6$ N. The overall MA is $4 \times 5 = 20$ against the total lifted weight.</p>
+<p><b>b)</b> Lifting 0.5 m pulls in $4 \times 0.5 = 2.0$ m of rope. One crank turn winds $2\pi(0.08) = 0.503$ m. Turns $= 2.0/0.503 = 3.98$, about 4.</p>
+<p><b>c)</b> <span class="trap">Trap: the anchor carries more than the load.</span> The upper block holds the four supporting segments plus the free end, which also pulls down on it towards the floor:
+$$F_\text{anchor} = 5T = 5(613) = 3066\ \text{N}$$
+That is more than the 2453 N being lifted.</p>
+<div class="ans">122.6 N at the crank, about 4 turns, 3.07 kN on the anchor.</div>
+<span class="back"><a href="#qC2">Back</a></span></li>
+
+<li id="sC3"><span class="n">C3</span>
+<p><b>a)</b> The slope length is $s = \sqrt{4.0^2 + 1.2^2} = 4.176$ m.
+$$MA = \frac{s}{h} = \frac{4.176}{1.2} = 3.48 \qquad F = \frac{300(9.81)}{3.48} = 846\ \text{N}$$
+With the run: $MA = 4.0/1.2 = 3.33$ and $F = 883$ N, about 4.4% too high. The error grows as the ramp gets steeper.</p>
+<p><b>b)</b> The effort (biceps) is between the fulcrum (elbow) and the load (hand), so it is <b>class 3</b>.
+$$MA = \frac{40}{350} = 0.114 \qquad F_\text{biceps} = \frac{5(9.81)(350)}{40} = 429\ \text{N}$$
+The muscle pulls almost 9 times the weight. The pay-off is speed and range: a 1 cm contraction of the muscle moves the hand about 8.75 cm. Class 3 levers trade force for distance.</p>
+<span class="back"><a href="#qC3">Back</a></span></li>
+
+<li id="sC4"><span class="n">C4</span>
+<p><b>Torque.</b> <span class="trap">Trap: convert rpm to rad/s.</span>
+$$\omega = 600 \cdot \frac{2\pi}{60} = 62.83\ \text{rad/s} \qquad T = \frac{P}{\omega} = \frac{15\,000}{62.83} = 238.7\ \text{N}\cdot\text{m}$$</p>
+<p><b>a) Strength.</b> $\tau = \dfrac{Tr}{J} = \dfrac{16T}{\pi d^3}$, so
+$$d = \left(\frac{16T}{\pi\tau}\right)^{1/3} = \left(\frac{16(238.7)}{\pi(40\times10^6)}\right)^{1/3} = 0.0312\ \text{m} = 31.2\ \text{mm}$$
+<b>Stiffness.</b> <span class="trap">Trap: the limit is in degrees, the formula wants radians.</span> $\theta/L = 1° = 0.01745$ rad per metre.
+$$J \ge \frac{T}{G(\theta/L)} = \frac{238.7}{80\times10^9 (0.01745)} = 1.710\times10^{-7}\ \text{m}^4$$
+$$d = \left(\frac{32J}{\pi}\right)^{1/4} = 0.0363\ \text{m} = 36.3\ \text{mm}$$
+<b>Stiffness governs</b>: $d = 36.3$ mm. At that size the stress is only 25.4 MPa.</p>
+<p><b>b)</b> With $k = 0.75$, $1 - k^4 = 0.6836$.
+$$\text{Stiffness: } d_o = \left(\frac{32J}{\pi(0.6836)}\right)^{1/4} = 39.95\ \text{mm}$$
+$$\text{Strength: } d_o = \left(\frac{16T}{\pi\tau(0.6836)}\right)^{1/3} = 35.4\ \text{mm}$$
+Stiffness governs again: $d_o = 40.0$ mm, $d_i = 30.0$ mm.</p>
+<p><b>c)</b>
+$$\frac{m_h}{m_s} = \frac{d_o^2 - d_i^2}{d_s^2} = \frac{39.95^2(1-0.75^2)}{36.33^2} = 0.529$$
+The hollow shaft saves about <b>47%</b> of the mass.</p>
+<div class="ans">Solid 36.3 mm (stiffness governs). Hollow 40.0/30.0 mm. 47% lighter.</div>
+<span class="back"><a href="#qC4">Back</a></span></li>
+
+<li id="sC5"><span class="n">C5</span>
+<p>$J_1 = \tfrac{\pi}{32}(0.060)^4 = 1.272\times10^{-6}\ \text{m}^4$ and $J_2 = \tfrac{\pi}{32}(0.040)^4 = 2.513\times10^{-7}\ \text{m}^4$.</p>
+<p><b>a)</b> The sections are in series: same torque, twists add.
+$$\theta_1 = \frac{TL_1}{GJ_1} = \frac{1200(0.5)}{80\times10^9(1.272\times10^{-6})} = 5.89\times10^{-3}\ \text{rad} = 0.338°$$
+$$\theta_2 = \frac{1200(0.4)}{80\times10^9(2.513\times10^{-7})} = 0.02387\ \text{rad} = 1.368°$$
+$$\theta = 0.338 + 1.368 = 1.71°$$</p>
+<p><b>b)</b> $\tau_1 = \dfrac{1200(0.030)}{1.272\times10^{-6}} = 28.3$ MPa and $\tau_2 = \dfrac{1200(0.020)}{2.513\times10^{-7}} = 95.5$ MPa. The maximum is <b>95.5 MPa</b> at the surface of the 40 mm section (in practice worst at the shoulder fillet, where there is also a stress concentration).</p>
+<p><b>c)</b> $1.368/1.71 = 80\%$. Twist goes as $L/d^4$, and $(60/40)^4 = 5.06$, so the thin section is 5 times more flexible per metre, which beats being 0.8 times as long.</p>
+<span class="back"><a href="#qC5">Back</a></span></li>
+
+<li id="sC6"><span class="n">C6</span>
+<p>$I = \tfrac{\pi}{64}(0.030)^4 = 3.976\times10^{-8}\ \text{m}^4$.</p>
+<p><b>a)</b>
+$$\omega_c = \sqrt{\frac{48EI}{mL^3}} = \sqrt{\frac{48(200\times10^9)(3.976\times10^{-8})}{20(0.8)^3}} = 193.1\ \text{rad/s}$$
+$$n_c = 193.1\cdot\frac{60}{2\pi} = 1844\ \text{rpm}$$</p>
+<p><b>b)</b> $a = 0.2$ m, $b = 0.6$ m:
+$$\omega_c = \sqrt{\frac{3EIL}{m a^2 b^2}} = \sqrt{\frac{3(200\times10^9)(3.976\times10^{-8})(0.8)}{20(0.2)^2(0.6)^2}} = 257.4\ \text{rad/s} = 2458\ \text{rpm}$$
+Moving the mass towards a bearing makes the shaft stiffer under the mass, so the critical speed goes <b>up</b>. Check: with $a = b = L/2$ the second formula reduces to the first.</p>
+<p><b>c)</b> Required critical speed $= 1.25 \times 2400 = 3000$ rpm. Since $\omega_c \propto d^2$:
+$$\text{Mid-span: } d = 30\sqrt{\frac{3000}{1844}} = 38.3\ \text{mm}$$
+$$\text{At 0.2 m: } d = 30\sqrt{\frac{3000}{2458}} = 33.1\ \text{mm}$$</p>
+<span class="back"><a href="#qC6">Back</a></span></li>
+
+<li id="sC7"><span class="n">C7</span>
+<p><b>a)</b> $F = \dfrac{T}{d/2} = \dfrac{900}{0.025} = 36.0$ kN.</p>
+<p><b>b)</b> Shear acts on the key's mid-plane, width × length. Crushing acts on half the key height × length.
+$$\tau = \frac{F}{wL} = \frac{36\,000}{14(50)} = 51.4\ \text{MPa} \qquad \sigma_c = \frac{F}{(h/2)L} = \frac{36\,000}{4.5(50)} = 160\ \text{MPa}$$
+Crushing is the more severe stress.</p>
+<p><b>c)</b> $L = \dfrac{36\,000}{4.5(100)} = 80$ mm, which is longer than the 60 mm hub. Fixes: use two keys at 180° (each needs 40 mm), use a taller key, a larger shaft, or a spline. A spline spreads the load over many teeth, centres the hub, and lets the gear slide axially while still transmitting torque, which a normal key can't do (a feather key can, but carries much less).</p>
+<span class="back"><a href="#qC7">Back</a></span></li>
+
+<li id="sC8"><span class="n">C8</span>
+<p><b>a)</b> Reverted means the input and output shafts are coaxial, so $r_1 + r_2 = r_3 + r_4$. With one module this becomes
+$$N_1 + N_2 = N_3 + N_4 = S \qquad \text{and} \qquad \frac{N_2}{N_1}\cdot\frac{N_4}{N_3} = 12$$</p>
+<p><b>b)</b> Split 12 into two stage ratios that keep $S$ small, such as $3 \times 4$. Stage 1: $N_2 = 3N_1$ so $S = 4N_1$. Stage 2: $N_4 = 4N_3$ so $S = 5N_3$. $S$ must be a multiple of 20, and $N_3 = S/5 \ge 15$ needs $S \ge 75$, so $S = 80$:
+$$N_1 = 20,\ N_2 = 60,\ N_3 = 16,\ N_4 = 64 \qquad \frac{60}{20}\cdot\frac{64}{16} = 3\times4 = 12\ ✓$$
+$$C = \frac{m S}{2} = \frac{1(80)}{2} = 40\ \text{mm}$$
+A search of all splits confirms 80 is the smallest tooth sum (the next is 88, with 16/72 and 24/64).</p>
+<p><b>c)</b> $\sqrt{12} = 3.464$ is irrational, so no whole numbers of teeth give it exactly. A clock must be exact or it drifts.</p>
+<span class="back"><a href="#qC8">Back</a></span></li>
+
+<li id="sC9"><span class="n">C9</span>
+<p><span class="trap">Trap: with different modules, the tooth sums are not equal, the radii sums are.</span></p>
+$$C = \frac{m_1(N_1+N_2)}{2} = \frac{2.5(72)}{2} = 90\ \text{mm} \quad\Rightarrow\quad N_3 + N_4 = \frac{2C}{m_2} = \frac{180}{4} = 45$$
+<p>Stage 1 gives $54/18 = 3$, so stage 2 needs $6/3 = 2$: $N_4 = 2N_3$, so $3N_3 = 45$.</p>
+<div class="ans">$N_3 = 15$, $N_4 = 30$, centre distance 90 mm.</div>
+<span class="back"><a href="#qC9">Back</a></span></li>
+
+<li id="sC10"><span class="n">C10</span>
+<p><b>a)</b> $D = N/P = 36/8 = 4.5$ in = 114.3 mm. $p = \pi/P = 0.3927$ in = 9.97 mm. $m = D/N = 114.3/36 = 3.175$ mm.</p>
+<p><b>b)</b> $D_2 = 20/8 = 2.5$ in = 63.5 mm. $C = (114.3 + 63.5)/2 = 88.9$ mm (3.5 in).</p>
+<p><b>c)</b> One turn of the pinion moves the rack one pitch circumference, $\pi D = \pi(63.5) = 199.5$ mm. For 1.5 turns: $299.2$ mm. (Check with teeth: $1.5 \times 20 \times 9.97 = 299.2$ mm.)</p>
+<span class="back"><a href="#qC10">Back</a></span></li>
+
+<li id="sC11"><span class="n">C11</span>
+<p><b>a)</b> The idler drops out of the ratio:
+$$i = \frac{N_C}{N_A}\cdot\frac{N_E}{N_D} = \frac{30}{20}\cdot\frac{60}{15} = 6 \qquad n_E = \frac{1800}{6} = 300\ \text{rpm}$$
+Direction: A CW, B CCW, C CW, D CW (same shaft), E <b>CCW</b>.</p>
+<p><b>b)</b> $$T_E = \frac{5000}{300(2\pi/60)} = 159.2\ \text{N}\cdot\text{m}$$</p>
+<p><b>c)</b> The idler's net torque is <b>zero</b>: it receives and passes on the same tangential force at the same radius. The tangential force:
+$$T_A = \frac{5000}{1800(2\pi/60)} = 26.53\ \text{N}\cdot\text{m} \qquad D_A = 3(20) = 60\ \text{mm} \qquad W_t = \frac{26.53}{0.030} = 884\ \text{N}$$
+The meshes with A and C are on opposite sides of B. At the A mesh, A pushes B along B's surface motion. At the C mesh, C resists B against B's surface motion, and B's surface moves the opposite way on that side. So both forces point the same way:
+$$F_\text{shaft} = 2W_t = 1768\ \text{N}$$
+The radial components point away from A and away from C, so they cancel when the centres are in line.</p>
+<span class="back"><a href="#qC11">Back</a></span></li>
+
+<li id="sC12"><span class="n">C12</span>
+<p>Pinion: $D = 18/8 = 2.25$ in (57.15 mm).
+$$V = 0.262(2.25)(1200) = 707\ \text{ft/min}\ (3.59\ \text{m/s}) \qquad K = \frac{600}{600+707} = 0.459$$
+Both gears share this $V$, since it is a pitch line velocity.</p>
+<p><b>a)</b>
+$$W = \frac{S F Y}{P}\cdot K = \frac{30\,000(1.25)(0.308)}{8}(0.459) = 663\ \text{lbf} = 2.95\ \text{kN}$$
+$$P_\text{power} = W V = 2947(3.59) = 10.6\ \text{kW}\ (14.2\ \text{hp})$$</p>
+<p><b>b)</b> Same $F$, $P$ and $V$, so compare $S \times Y$: pinion $30\,000(0.308) = 9240$, gear $8000(0.415) = 3320$. The <b>big cast iron gear</b> governs, even though its teeth have the better form factor.
+$$W = \frac{8000(1.25)(0.415)}{8}(0.459) = 238\ \text{lbf} = 1.06\ \text{kN} \qquad P = 1059(3.59) = 3.81\ \text{kW}\ (5.1\ \text{hp})$$
+<span class="trap">Trap: "always check the pinion" only holds when both gears are the same material.</span></p>
+<p><b>c)</b> The cheapest fix is a steel gear: with $S$ = 30 000 psi the gear's $S\cdot Y = 12\,450 &gt; 9240$, and the pinion governs at 10.6 kW. (Making both faces wider by $9240/3320 = 2.8$ times also works, but a 3.5 in face on a 2.25 in pinion invites misalignment problems.)</p>
+<span class="back"><a href="#qC12">Back</a></span></li>
+
+<li id="sC13"><span class="n">C13</span>
+<p><b>a)</b> $i = 45/3 = 15$, $n = 1500/15 = 100$ rpm.
+$$T_\text{out} = \frac{\eta P}{\omega} = \frac{0.7(2200)}{100(2\pi/60)} = 147\ \text{N}\cdot\text{m}$$</p>
+<p><b>b)</b> $i = 45$, $n = 33.3$ rpm, $T = 3 \times 147 = 441$ N·m. In practice a single start worm is also less efficient than a triple start, so the torque would be lower than that.</p>
+<p><b>c)</b> The <b>single start</b>. It has a smaller lead angle, so friction is more likely to stop the wheel from driving the worm backwards (self-locking). The triple start's steeper lead makes it more efficient but more likely to back-drive. A hoist should still have a brake, because vibration can let a "self-locking" worm creep.</p>
+<span class="back"><a href="#qC13">Back</a></span></li>
+
+<li id="sC14"><span class="n">C14</span>
+<p><b>a)</b> $i_t = i_g i_f$. Wheel speed = engine speed / $i_t$, road speed $v = \pi D n/60$.</p>
+<table><tr><th>Gear</th><th>$i_t$</th><th>Wheel rpm</th><th>$v$ (m/s)</th><th>$v$ (km/h)</th></tr>
+<tr><td>1st</td><td>$3.59 \times 3.91 = 14.04$</td><td>299.2</td><td>10.34</td><td>37.2</td></tr>
+<tr><td>5th</td><td>$0.84 \times 3.91 = 3.28$</td><td>1279</td><td>44.19</td><td>159.1</td></tr></table>
+<p><b>b)</b>
+$$T_\text{wheels} = 250(14.04)(0.90) = 3158\ \text{N}\cdot\text{m} \qquad F = \frac{3158}{0.33} = 9571\ \text{N}$$
+<span class="trap">Trap: divide by the radius (0.33 m), not the diameter.</span></p>
+<p><b>c)</b> On a slope, $F = mg\sin\theta$:
+$$\sin\theta = \frac{9571}{1500(9.81)} = 0.650 \qquad \theta = 40.6°$$
+This assumes the tyres can grip. Only the driven wheels carry part of the weight, and on a 40° slope that needs a friction coefficient well over 1, so in reality the tyres would spin first. Traction, not the engine, limits the climb.</p>
+<p><b>d)</b> Road speed doesn't change during the shift, so engine speed scales with the gear ratio:
+$$n = 6000\cdot\frac{1.38}{2.06} = 4019\ \text{rpm}$$</p>
+<span class="back"><a href="#qC14">Back</a></span></li>
+
+<li id="sC15"><span class="n">C15</span>
+<p><b>a)</b> The carrier (ring gear) turns at the average of the wheels:
+$$n_c = \frac{620+540}{2} = 580\ \text{rpm} \qquad n_\text{driveshaft} = 3.73(580) = 2163\ \text{rpm}$$</p>
+<p><b>b)</b> Both wheels turn about the same centre, so wheel speed ∝ radius: $R_o/R_i = 620/540$ and $R_o - R_i = 1.55$ m.
+$$R_i\left(\frac{620}{540} - 1\right) = 1.55 \Rightarrow R_i = 10.46\ \text{m} \qquad R_\text{centre} = R_i + 0.775 = 11.24\ \text{m}$$</p>
+<p><b>c)</b> Carrier $= 1000/4.0 = 250$ rpm. The parked wheel is stopped, so $0 + n_\text{ice} = 2(250)$ and the ice wheel spins at <b>500 rpm</b>, twice the carrier speed. The open differential splits torque equally, so the dry wheel also gets only <b>40 N·m</b>, and the car doesn't move.</p>
+<span class="back"><a href="#qC15">Back</a></span></li>
+
+<li id="sC16"><span class="n">C16</span>
+<p><b>a)</b> $N_p = (N_a - N_s)/2 = (78-30)/2 = 24$. $D_s = 2(30) = 60$ mm, $D_p = 48$ mm, $D_a = 156$ mm. Check $60 + 2(48) = 156$ ✓. Carrier "teeth" $N_c = 30 + 78 = 108$.</p>
+<p><b>b)</b> With one member held, the ratio is $N_\text{out}/N_\text{in}$ using $N_c = 108$ for the carrier. A negative sign when the carrier is held means reverse.</p>
+<table>
+<tr><th>Held</th><th>Input</th><th>Output</th><th>$i$</th><th>Output at 2000 rpm</th><th></th></tr>
+<tr><td>Ring</td><td>Sun</td><td>Carrier</td><td>$108/30 = 3.60$</td><td>556 rpm</td><td>largest reduction</td></tr>
+<tr><td>Ring</td><td>Carrier</td><td>Sun</td><td>$30/108 = 0.278$</td><td>7200 rpm</td><td>overdrive</td></tr>
+<tr><td>Sun</td><td>Ring</td><td>Carrier</td><td>$108/78 = 1.385$</td><td>1444 rpm</td><td>reduction</td></tr>
+<tr><td>Sun</td><td>Carrier</td><td>Ring</td><td>$78/108 = 0.722$</td><td>2769 rpm</td><td>overdrive</td></tr>
+<tr><td>Carrier</td><td>Sun</td><td>Ring</td><td>$-78/30 = -2.60$</td><td>−769 rpm</td><td>reverse, reduction</td></tr>
+<tr><td>Carrier</td><td>Ring</td><td>Sun</td><td>$-30/78 = -0.385$</td><td>−5200 rpm</td><td>reverse, overdrive</td></tr>
+</table>
+<p>Locking any two members together gives 1:1. Holding nothing gives neutral.</p>
+<p><b>c)</b> $(N_s + N_a)/n = 108/n$: 3 → 36 ✓, 4 → 27 ✓, 5 → 21.6 ✗, 6 → 18 ✓. For 6 planets the planet centres sit on a circle of radius $r = m(N_s+N_p)/2 = 2(54)/2 = 54$ mm. Adjacent centres are $2r\sin(180°/6) = 54$ mm apart. The planet outside diameter is $2(24+2) = 52$ mm. 54 &gt; 52, so they fit with only 2 mm between tips, which is very tight.</p>
+<p><b>d)</b> The general relation (the same tooth-weighting the course uses for $N_c$) is
+$$N_s\,\omega_s + N_a\,\omega_a = (N_s + N_a)\,\omega_c$$
+$$\omega_c = \frac{30(3000) + 78(-500)}{108} = \frac{90\,000 - 39\,000}{108} = 472\ \text{rpm}$$
+Check: with the ring held ($\omega_a = 0$) this gives $\omega_c = 3000/3.6$, the first row of the table. ✓</p>
+<span class="back"><a href="#qC16">Back</a></span></li>
+
+<li id="sC17"><span class="n">C17</span>
+<p><b>a)</b> $i = r_\text{driven}/r_\text{drive}$. Lowest gear: drive 30 mm, driven 75 mm, $i = 2.5$. Highest: drive 75 mm, driven 30 mm, $i = 0.4$. Span $= 2.5/0.4 = 6.25$.</p>
+<p><b>b)</b>
+$$n_\text{wheel} = \frac{3000}{2.5(4.0)} = 300\ \text{rpm} \Rightarrow v = \frac{\pi(0.60)(300)}{60} = 9.42\ \text{m/s} = 33.9\ \text{km/h}$$
+$$n_\text{wheel} = \frac{3000}{0.4(4.0)} = 1875\ \text{rpm} \Rightarrow v = 58.9\ \text{m/s} = 212\ \text{km/h}$$</p>
+<p><b>c)</b> 1:1 when the radii are equal: $105/2 = 52.5$ mm.</p>
+<p><b>d)</b> The ratio changes continuously instead of in steps, so the controller can hold the engine at its best speed (peak power or best efficiency) while the ratio climbs from 2.5 to 0.4. Torque is limited by belt friction on the pulley faces: too much torque and the belt slips. That is why CVTs need high clamping forces and are mostly used on smaller, lower torque cars.</p>
+<span class="back"><a href="#qC17">Back</a></span></li>
+</ol>
+</div>
+</div>
+<script>
+(function(){var b=document.querySelectorAll('.theme-toggle');function lab(){var d=document.documentElement.dataset.theme==='dark';b.forEach(function(x){x.textContent=d?'Light mode':'Dark mode';});}
+b.forEach(function(x){x.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab();});});lab();})();
+</script>
+</body>
+</html>
