@@ -95,7 +95,8 @@ th{font:600 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;c
 .menu-btn{display:none}
 footer{color:var(--muted);font-size:.88rem;font-style:italic;margin-top:80px;border-top:1px solid var(--rule);padding-top:18px}
 @media (max-width:860px){
-  .layout{grid-template-columns:1fr}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main table{display:block;overflow-x:auto}
   nav.side{position:fixed;inset:0 25% 0 0;z-index:10;background:var(--paper);transform:translateX(-105%);transition:transform .2s}
   nav.side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.25)}
   .menu-btn{display:inline-block;position:fixed;bottom:16px;right:16px;z-index:11;background:var(--paper)}
@@ -105,8 +106,10 @@ footer{color:var(--muted);font-size:.88rem;font-style:italic;margin-top:80px;bor
 }
 @media print{nav.side,.toolbar,.menu-btn,.known-btn{display:none!important}.layout{display:block}}
 </style>
+<link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
+<script src="../../assets/site.js" data-root="../../" data-course="3c03" data-title="Study guide"></script>
 <div class="layout">
 <nav class="side" id="side">
   <h1>MECHENG 3C03</h1>
@@ -133,7 +136,7 @@ footer{color:var(--muted);font-size:.88rem;font-style:italic;margin-top:80px;bor
   <div class="progress">Questions marked known: <b id="pcount">0</b>/<span id="ptotal">0</span></div>
   <div class="bar"><span id="pbar"></span></div>
   <button class="theme-toggle">Dark mode</button>
-  <div style="margin-top:14px"><a href="/" style="font-size:.85rem">← All study pages</a></div>
+  <div style="margin-top:14px"><a href="../../courses/3c03/" style="font-size:.85rem">← All 3C03 pages</a></div>
 </nav>
 
 <main>

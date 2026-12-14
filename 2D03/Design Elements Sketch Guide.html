@@ -21,8 +21,16 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--pen);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
 </head>
 <body>
+<script src="../assets/site.js" data-root="../" data-course="2d03" data-title="Sketch guide"></script>
 <svg width="0" height="0" style="position:absolute;color:var(--ink)" aria-hidden="true"><defs>
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--paper)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ink);stroke-width:1;opacity:.55"/></pattern>
 <pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" style="fill:var(--paper)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ink);stroke-width:1;opacity:.45"/></pattern>
@@ -587,5 +595,12 @@ document.getElementById('filter').addEventListener('click',e=>{const b=e.target.
 render();
 }
 </script>
+<style>
+/* Site-wide look: same paper, ink and serif type as the rest of the site */
+:root{--bg:#fbfaf7;--paper:#fbfaf7;--ink:#1f1f1f;--mute:#6f6d67;--rule:#e4e1da;--note:#f3f1ea}
+html[data-theme=dark]{--bg:#161616;--paper:#161616;--ink:#e6e3dc;--mute:#8d897f;--rule:#2b2a27;--note:#1f1e1b}
+body{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:17px;-webkit-font-smoothing:antialiased}
+.sheet{border:none!important;margin-top:0!important}
+</style>
 </body>
 </html>
