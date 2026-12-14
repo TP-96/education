@@ -8,91 +8,38 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
-<script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+
 <title>Education</title>
-<style>
-:root{
-  --paper:#fbfaf7;--ink:#1f1f1f;--soft:#4a4a4a;--muted:#77756f;--rule:#e4e1da;--rule-strong:#cfcbc2;
-  --accent:#1f4f99;--accent-faint:#eef2f8;--good:#2d6a3e;--bad:#a1322a;
-  --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
-}
-html[data-theme="dark"]{
-  --paper:#161616;--ink:#e6e3dc;--soft:#c2beb5;--muted:#8d897f;--rule:#2b2a27;--rule-strong:#3c3a36;
-  --accent:#9db7e6;--accent-faint:#1d2230;--good:#8cc59b;--bad:#e59a8f;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
-a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.25}
-.label{font:600 11px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-button,.btn{font:500 13px/1 var(--sans);color:var(--soft);background:none;border:1px solid var(--rule-strong);border-radius:3px;padding:7px 11px;cursor:pointer;text-decoration:none;display:inline-block}
-button:hover,.btn:hover{color:var(--ink);border-color:var(--ink)}
-.theme-toggle{border:none;padding:4px 0;color:var(--muted)}
-.theme-toggle:hover{color:var(--ink)}
-.katex{font-size:1.05em}
-::selection{background:var(--accent-faint)}
-.wrap{max-width:760px;margin:0 auto;padding:72px 24px 100px}
-.top{display:flex;justify-content:space-between;align-items:baseline}
-h1{font-size:2.6rem;margin:0 0 10px}
-.sub{color:var(--soft);margin:0 0 56px;max-width:52ch}
-section{margin:0 0 48px}
-h2{font-size:1.2rem;margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
-ul{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--rule)}
-li a{color:var(--ink);text-decoration:none;font-size:1.05rem}
-li a:hover{color:var(--accent);text-decoration:underline}
-li .kind{grid-row:1;grid-column:2;font:600 11px/2.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-li .desc{grid-column:1;color:var(--muted);font-size:.93rem;font-style:italic}
-footer{color:var(--muted);font-size:.85rem;font-style:italic;margin-top:64px}
-</style>
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/hub.css">
 </head>
 <body>
+<script src="./assets/site.js" data-root="./" data-course="" data-title=""></script>
 <div class="wrap">
-  <div class="top"><span class="label">Study notes</span><button class="theme-toggle">Dark mode</button></div>
-  <h1>Education</h1>
-  <p class="sub">A collection of HTML, PDF and other pages to help with learning.</p>
-  <section>
-    <h2>MECHENG 3C03: Manufacturing</h2>
-    <ul>
-      <li><a href="manufacturing/3c03-study/">3C03 Study Guide</a><span class="desc">Summaries, key equations, force glossary and worked practice questions</span><span class="kind">Study guide</span></li>
-      <li><a href="manufacturing/3c03-study/quiz.html">3C03 Concept Quiz</a><span class="desc">281 multiple-choice and true/false questions</span><span class="kind">Quiz</span></li>
-      <li><a href="manufacturing/3c03-study/tool-wear.html">3C03 Tool Wear Question Set</a><span class="desc">18 exam-style questions with hidden answers</span><span class="kind">Practice</span></li>
-      <li><a href="manufacturing/3c03-study/3C03-formula-sheet.pdf">3C03 Formula Sheet</a><span class="desc">One-page exam formula sheet</span><span class="kind">PDF</span></li>
-      <li><a href="manufacturing/3c03-study/3C03-force-notation-and-Q1.pdf">Cutting Force Notation</a><span class="desc">Merchant circle forces explained, with a worked question</span><span class="kind">PDF</span></li>
-      <li><a href="manufacturing/index.html">Cutting Tool 3D Tutorial</a><span class="desc">Explore cutting tool geometry in 3D</span><span class="kind">Interactive</span></li>
-      <li><a href="manufacturing/Manufacturing%20Worked%20Out%20by%20Hand.pdf">Manufacturing Worked Out by Hand</a><span class="desc">Handwritten worked solutions</span><span class="kind">PDF</span></li>
-    </ul>
-  </section>
-  <section>
-    <h2>MATH 2Z03</h2>
-    <ul>
-      <li><a href="calc-textbook/index.html">MATH 2Z03 Textbook</a><span class="desc">Interactive course textbook</span><span class="kind">Textbook</span></li>
-      <li><a href="calc-textbook/laplace.html">Laplace Transform Practice</a><span class="desc">Practice problems</span><span class="kind">Practice</span></li>
-      <li><a href="calc-textbook/pde.html">PDE Practice</a><span class="desc">Practice problems</span><span class="kind">Practice</span></li>
-      <li><a href="calc-textbook/test2.html">Test 2 Practice</a><span class="desc">Practice test</span><span class="kind">Practice</span></li>
-      <li><a href="calc-textbook/MATH2Z03-Textbook.pdf">MATH 2Z03 Textbook (PDF)</a><span class="desc">Printable version</span><span class="kind">PDF</span></li>
-    </ul>
-  </section>
-  <section>
-    <h2>MECHENG 2Q04</h2>
-    <ul>
-      <li><a href="2Q04/MECHENG%202Q04%20HW07%20HW08%20Worked%20Solutions.pdf">HW07 &amp; HW08 Worked Solutions</a><span class="desc">Homework solutions</span><span class="kind">PDF</span></li>
-    </ul>
-  </section>
-  <section>
-    <h2>MECHENG 2D03: Mechanical Engineering Design Elements</h2>
-    <ul>
-      <li><a href="2D03/First%20Half%20Hard%20Practice.html">First Half Hard Practice Set</a><span class="desc">Clickable true/false and multiple choice on Units 1 to 4 (simple machines, shafts, gears, transmissions), with worked solutions after each answer</span><span class="kind">Quiz</span></li>
-      <li><a href="2D03/Clutches%20and%20Transmissions%20Quiz.html">Clutches and Transmissions Quiz</a><span class="desc">100 true/false and 100 multiple-choice questions, plus calculations and sketch questions</span><span class="kind">Quiz</span></li>
-      <li><a href="2D03/Design%20Elements%20Sketch%20Guide.html">Sketch Guide</a><span class="desc">50 labelled diagrams you might be asked to draw, with past-test ones flagged</span><span class="kind">Study guide</span></li>
-    </ul>
-  </section>
+<p class="label">Study notes</p>
+<h1>Education</h1>
+<p class="sub">Notes, quizzes and practice sets for each course. Pick a course to see everything for it in one place.</p>
+<section>
+<h2>Courses</h2>
+<a class="course" href="courses/3c03/"><div class="code">MECHENG 3C03 · 7 items</div><div class="name">Manufacturing Engineering</div><div class="d">Machining, cutting tool geometry and mechanics, friction, tool wear, surface integrity, phase diagrams and heat treatment.</div></a>
+<a class="course" href="courses/2d03/"><div class="code">MECHENG 2D03 · 3 items</div><div class="name">Mechanical Engineering Design Elements</div><div class="d">Simple machines, shafts and couplings, gears, transmissions, clutches and brakes.</div></a>
+<a class="course" href="courses/2z03/"><div class="code">MATH 2Z03 · 5 items</div><div class="name">Engineering Mathematics III</div><div class="d">Differential equations, Laplace transforms, Fourier series and partial differential equations.</div></a>
+<a class="course" href="courses/2q04/"><div class="code">MECHENG 2Q04 · 1 item</div><div class="name">Mechanical Engineering</div><div class="d">Homework solutions.</div></a>
+</section>
+<section class="quick">
+<h2>All quizzes and practice</h2>
+<ul class="items">
+  <li><a href="manufacturing/3c03-study/quiz.html"><span class="t">3C03: Concept quiz</span><span class="d">281 multiple-choice and true/false questions, filter by topic and set</span><span class="k">Quiz</span></a></li>
+  <li><a href="manufacturing/3c03-study/tool-wear.html"><span class="t">3C03: Tool wear question set</span><span class="d">18 exam-style questions with hidden answers</span><span class="k">Practice</span></a></li>
+  <li><a href="2D03/First%20Half%20Hard%20Practice.html"><span class="t">2D03: First half hard practice set</span><span class="d">Units 1 to 4: clickable true/false and multiple choice with worked solutions</span><span class="k">Quiz</span></a></li>
+  <li><a href="2D03/Clutches%20and%20Transmissions%20Quiz.html"><span class="t">2D03: Clutches and transmissions quiz</span><span class="d">Units 4 and 5: 126 true/false and 120 multiple-choice questions, plus calculations and sketches</span><span class="k">Quiz</span></a></li>
+  <li><a href="calc-textbook/test2.html"><span class="t">2Z03: Test 2 practice</span><span class="d">Formula checklist, drills by section and a timed mock test</span><span class="k">Practice</span></a></li>
+  <li><a href="calc-textbook/laplace.html"><span class="t">2Z03: Laplace transform practice</span><span class="d">4.1 to 4.5 explained, with 50 problems and full solutions</span><span class="k">Practice</span></a></li>
+  <li><a href="calc-textbook/pde.html"><span class="t">2Z03: PDE practice</span><span class="d">Fourier series and 13.1 to 13.5, with 50 problems and full solutions</span><span class="k">Practice</span></a></li>
+</ul>
+</section>
+
 </div>
-<script>
-(function(){var b=document.querySelectorAll('.theme-toggle');function lab(){var d=document.documentElement.dataset.theme==='dark';b.forEach(function(x){x.textContent=d?'Light mode':'Dark mode';});}
-b.forEach(function(x){x.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);lab();});});lab();})();
-</script>
 </body>
 </html>

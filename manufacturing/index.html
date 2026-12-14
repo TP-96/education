@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:"Source Serif 4",Georgia,serif;color:var(--ink);background:#fff}
 .sans{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:100vh}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:calc(100vh - 45px)}
 @media (max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:58vh auto;height:auto}}
 #view{position:relative;overflow:hidden;background:linear-gradient(#fbfcfe,#eef1f6)}
 #view canvas{display:block}
@@ -58,8 +58,26 @@ input[type=range]{width:100%;accent-color:var(--blue);margin:4px 0 0}
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Dark mode for the side panel (the 3D view stays light so the model reads clearly) */
+html[data-theme=dark]{--ink:#e6e3dc;--grey:#8d897f;--line:#2b2a27;--blue:#9db7e6;--bluebg:#1d2230}
+html[data-theme=dark] body{background:#161616}
+html[data-theme=dark] .side{background:#161616}
+html[data-theme=dark] .modes{background:#232220}
+html[data-theme=dark] .modes button{color:#c2beb5}
+html[data-theme=dark] .modes button.on{background:#34322e;color:#e6e3dc;box-shadow:none}
+html[data-theme=dark] .bar{background:#2b2a27}
+html[data-theme=dark] .btn:not(.main){background:transparent}
+html[data-theme=dark] .btn.main{color:#161616}
+html[data-theme=dark] .views button{background:transparent;border-color:#3c3a36;color:#c2beb5}
+html[data-theme=dark] .views button.on{background:#e6e3dc;color:#161616;border-color:#e6e3dc}
+html[data-theme=dark] .opts{color:#c2beb5}
+</style>
 </head>
 <body>
+<script src="../assets/site.js" data-root="../" data-course="3c03" data-title="Cutting tool 3D tutorial"></script>
 <div class="app">
   <div id="view">
     <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
