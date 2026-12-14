@@ -554,6 +554,18 @@ lab:['Inner and outer rings, rolling element shape','For plain bearings: the bus
 say:['Plain: sliding, highest friction, lowest speed, cheapest. Ball: rolling point contact, low friction. Roller: line contact, more load capacity.','Tapered rollers take radial and axial loads. Needle rollers fit tight spaces.']});
 }
 
+{
+let u=G('146,30 170,30 170,66 400,66 400,104 340,104 340,94 214,94 214,84 170,84 170,96 146,96','h')+R(132,45,8,9,'f')+L(140,49,214,49,'th');
+u+=G('170,84 214,84 214,103 170,95','h2')+G('170,122 214,122 214,118 170,110','h2')+G('176,97 208,103 208,116 176,110','w');
+u+=G('340,104 376,104 376,110 340,117','h2')+G('340,134 376,134 376,122 340,129','h2')+G('345,117 371,112 371,123 345,127.5','w');
+u+=R(150,97,18,17,'w')+P('M150 114 L156 108 L162 114','t')+R(377,112,6,22,'w')+R(383,116,20,18,'w')+L(390,116,390,124,'t')+L(396,116,396,124,'t')+P('M392 106 H434 Q446 106 446 118 V160','t2')+L(406,138,432,138,'d t');
+let b=R(40,50,50,220,'h2')+P('M90 114 H170 V122 H250 V134 H432 V186 H250 V198 H170 V206 H90 Z','h')+u+`<g transform="matrix(1 0 0 -1 0 320)">${u}</g>`+L(20,160,470,160,'d t')+L(399,110,399,210,'t2');
+b+=lab(300,72,330,20,'Hub')+lab(196,49,230,20,'Wheel stud')+lab(399,112,470,84,'Cotter pin')+lab(446,140,470,128,'Dust cap')+lab(120,195,120,232,'Spindle','middle')+lab(65,262,65,290,'Steering knuckle','middle')+lab(159,220,180,286,'Grease seal','middle')+lab(192,214,240,300,'Inner tapered roller bearing')+lab(358,200,410,270,'Outer tapered roller bearing')+lab(393,196,470,210,'Castle nut')+lab(380,200,470,235,'Washer');
+add({u:8,t:'Wheel bearing (hub)',ref:'Unit 8, bearing applications',past:'',h:320,b,
+lab:['Spindle (stub axle) fixed to the steering knuckle, with the centreline','Hub turning on two tapered roller bearings: large inner and small outer. Cups pressed into the hub, cones on the spindle','Grease seal on the inboard side. Washer, castle nut, cotter pin and dust cap on the outboard side','Wheel studs in the hub flange'],
+say:['The two tapered roller bearings face opposite ways, so together they carry the radial load (vehicle weight) and the axial (thrust) load from cornering in both directions.','The castle nut sets the bearing end play (preload) and the cotter pin locks it. The seal keeps grease in and dirt and water out.','Many modern cars use a sealed hub unit instead: a double-row angular contact ball (or tapered roller) bearing bolted to the knuckle as one part.']});
+}
+
 /* ---------- Unit 9 ---------- */
 {
 let b=R(20,110,60,60,'w',4)+T(50,145,'Motor','middle','sm')+L(80,140,110,140,'th')+L(20,60,420,60);
